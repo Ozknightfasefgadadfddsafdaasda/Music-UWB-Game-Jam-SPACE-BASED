@@ -8,7 +8,10 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	self.position = chaseTarget.position
+	if(chaseTarget):
+		self.position = chaseTarget.position
+	else:
+		global_position += Input.get_vector("left","right","up","down") * 100
 
 var zoom_step: float = 0.05
 var zoom_min: float = 0.05
@@ -25,9 +28,11 @@ func _zoom_camera(zoom_factor: float) -> void:
 	var new_zoom: Vector2 = zoom * zoom_factor
 	new_zoom = new_zoom.clamp(Vector2(zoom_min, zoom_min), Vector2(zoom_max, zoom_max))
 	
-	#var mouse_position: Vector2 = get_global_mouse_position()
-	zoom = new_zoom
-	#var new_mouse_position: Vector2 = get_global_mouse_position()
-	
-	# Adjust position so the mouse remains over the same world point
-	#global_position += mouse_position - new_mouse_position
+	if(chaseTarget):
+		zoom = new_zoom
+	else:
+		var mouse_position: Vector2 = get_global_mouse_position()
+		zoom = new_zoom
+		var new_mouse_position: Vector2 = get_global_mouse_position()
+		# Adjust position so the mouse remains over the same world point
+		global_position += mouse_position - new_mouse_position

@@ -4,23 +4,45 @@
 [ext_resource type="PackedScene" uid="uid://jlgr2852mgra" path="res://ship.tscn" id="2_tlwt5"]
 [ext_resource type="Script" uid="uid://c8oybdifqutqp" path="res://orbital_body.gd" id="3_tlwt5"]
 [ext_resource type="Script" uid="uid://db2d7snggjbya" path="res://chase_camera.gd" id="4_aqk2v"]
-[ext_resource type="Script" uid="uid://yxs4pbchcc84" path="res://line_2d.gd" id="5_036b0"]
+[ext_resource type="Script" uid="uid://bmisi1emp1d2l" path="res://track.gd" id="4_dwbse"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_036b0"]
+radius = 81.841644
 
 [node name="World" type="Node2D" unique_id=180386370]
 
 [node name="Planet" type="Sprite2D" parent="." unique_id=1064481494]
-scale = Vector2(27.117565, 27.11756)
+scale = Vector2(7.808, 7.808)
 texture = ExtResource("1_fj7yv")
 
-[node name="ship" parent="." unique_id=1500435665 instance=ExtResource("2_tlwt5")]
+[node name="StaticBody2D" type="StaticBody2D" parent="Planet" unique_id=1490444623]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet/StaticBody2D" unique_id=1791877557]
+shape = SubResource("CircleShape2D_036b0")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=889572057]
+position = Vector2(5964, 48)
+script = ExtResource("4_aqk2v")
+
+[node name="LineDrawer" type="Node2D" parent="." unique_id=1913611162]
+script = ExtResource("4_dwbse")
+
+[node name="Track" type="Node2D" parent="LineDrawer" unique_id=255538878]
+
+[node name="ship" parent="LineDrawer/Track" unique_id=1500435665 instance=ExtResource("2_tlwt5")]
 position = Vector2(5478, -48)
 script = ExtResource("3_tlwt5")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=889572057 node_paths=PackedStringArray("chaseTarget")]
-position = Vector2(5964, 48)
-script = ExtResource("4_aqk2v")
-chaseTarget = NodePath("../ship")
+[node name="ship2" parent="LineDrawer/Track" unique_id=847452682 instance=ExtResource("2_tlwt5")]
+position = Vector2(7654, -48)
+script = ExtResource("3_tlwt5")
 
-[node name="Line2D" type="Line2D" parent="." unique_id=1212916348 node_paths=PackedStringArray("shipTarget")]
-script = ExtResource("5_036b0")
-shipTarget = NodePath("../ship")
+[node name="ship3" parent="LineDrawer/Track" unique_id=800427622 instance=ExtResource("2_tlwt5")]
+position = Vector2(3970, -48)
+script = ExtResource("3_tlwt5")
+
+[node name="ship4" parent="LineDrawer/Track" unique_id=286643570 instance=ExtResource("2_tlwt5")]
+position = Vector2(9448, -96)
+script = ExtResource("3_tlwt5")
+
+[node name="Line" type="Node2D" parent="LineDrawer" unique_id=803896609]
