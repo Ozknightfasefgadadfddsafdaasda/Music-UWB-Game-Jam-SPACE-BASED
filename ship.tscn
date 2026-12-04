@@ -11,6 +11,7 @@ z_index = 1
 
 [node name="Ship" type="Sprite2D" parent="." unique_id=1826287070]
 z_as_relative = false
+rotation = 3.1415927
 texture = ExtResource("1_f50pn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1396610839]

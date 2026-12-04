@@ -4,6 +4,7 @@ const DISTANCE_SCALAR = 10000
 const GRAV = 100
 var grav_effect : Vector2 = Vector2.ZERO
 var targetOrbit : float = 0
+var debug_draw : Vector2 = Vector2.ZERO
 
 var gravLoc : Vector2 = Vector2(0,0)
 var displacment : Vector2 = (gravLoc-self.position)
@@ -17,6 +18,7 @@ func _ready() -> void:
 	self.set_linear_velocity(tangential_vec)
 	
 func _physics_process(_delta: float) -> void:
+	self.inertia = 0.001
 	self.apply_central_force(calc_grav())
 
 func calc_grav():
@@ -32,8 +34,11 @@ func _process(_delta):
 		queue_redraw()
 
 func _draw():
+	draw_set_transform_matrix(self.global_transform.affine_inverse())
 	if(debug):
-		draw_line(Vector2.ZERO, grav_effect, Color.BLUE, 2.0)   
-		draw_line(Vector2.ZERO, self.get_linear_velocity(), Color.YELLOW, 2.0)   
-		draw_circle(to_local(Vector2.ZERO), targetOrbit, Color.ORANGE, false, 2.0)
-		draw_circle(to_local(Vector2.ZERO), distance, Color.CRIMSON, false, 2.0)
+		var forward := global_transform.x.rotated(-PI/2).normalized()
+		draw_line(global_position, global_position + forward * 60.0, Color.GREEN, 2.0)
+		draw_line(global_position, global_position + debug_draw, Color.BLUE, 2.0)
+		draw_line(global_position, global_position + self.get_linear_velocity(), Color.YELLOW, 2.0)
+		draw_circle(Vector2.ZERO, targetOrbit, Color.ORANGE, false, 2.0)
+		draw_circle(Vector2.ZERO, distance, Color.CRIMSON, false, 2.0)
