@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://c8oybdifqutqp" path="res://orbital_body.gd" id="3_tlwt5"]
 [ext_resource type="Script" uid="uid://db2d7snggjbya" path="res://chase_camera.gd" id="4_aqk2v"]
 [ext_resource type="Script" uid="uid://bmisi1emp1d2l" path="res://track.gd" id="4_dwbse"]
+[ext_resource type="Script" uid="uid://datcfrdqlr0to" path="res://player_ship.gd" id="6_dwbse"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_036b0"]
 radius = 81.841644
@@ -20,9 +21,10 @@ texture = ExtResource("1_fj7yv")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Planet/StaticBody2D" unique_id=1791877557]
 shape = SubResource("CircleShape2D_036b0")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=889572057]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=889572057 node_paths=PackedStringArray("chaseTarget")]
 position = Vector2(5964, 48)
 script = ExtResource("4_aqk2v")
+chaseTarget = NodePath("../LineDrawer/Track/playership")
 
 [node name="LineDrawer" type="Node2D" parent="." unique_id=1913611162]
 script = ExtResource("4_dwbse")
@@ -44,5 +46,10 @@ script = ExtResource("3_tlwt5")
 [node name="ship4" parent="LineDrawer/Track" unique_id=286643570 instance=ExtResource("2_tlwt5")]
 position = Vector2(9448, -96)
 script = ExtResource("3_tlwt5")
+
+[node name="playership" parent="LineDrawer/Track" unique_id=1062083554 instance=ExtResource("2_tlwt5")]
+position = Vector2(5399, 2858)
+script = ExtResource("6_dwbse")
+debug = true
 
 [node name="Line" type="Node2D" parent="LineDrawer" unique_id=803896609]
