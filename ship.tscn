@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://jlgr2852mgra"]
+
+[ext_resource type="Texture2D" uid="uid://cofqby8pindey" path="res://ship.png" id="1_f50pn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f50pn"]
+radius = 68.0
+height = 426.0
+
+[node name="ship" type="RigidBody2D" unique_id=847452682]
+z_index = 1
+
+[node name="Ship" type="Sprite2D" parent="." unique_id=1826287070]
+z_as_relative = false
+texture = ExtResource("1_f50pn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1396610839]
+shape = SubResource("CapsuleShape2D_f50pn")

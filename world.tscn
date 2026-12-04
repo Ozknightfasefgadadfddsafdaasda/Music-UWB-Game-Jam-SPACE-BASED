@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://csvurvt1860sv"]
+
+[ext_resource type="Texture2D" uid="uid://ebydpd3tvki1" path="res://planet.svg" id="1_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://jlgr2852mgra" path="res://ship.tscn" id="2_tlwt5"]
+[ext_resource type="Script" uid="uid://c8oybdifqutqp" path="res://orbital_body.gd" id="3_tlwt5"]
+[ext_resource type="Script" uid="uid://db2d7snggjbya" path="res://chase_camera.gd" id="4_aqk2v"]
+[ext_resource type="Script" uid="uid://yxs4pbchcc84" path="res://line_2d.gd" id="5_036b0"]
+
+[node name="World" type="Node2D" unique_id=180386370]
+
+[node name="Planet" type="Sprite2D" parent="." unique_id=1064481494]
+scale = Vector2(27.117565, 27.11756)
+texture = ExtResource("1_fj7yv")
+
+[node name="ship" parent="." unique_id=1500435665 instance=ExtResource("2_tlwt5")]
+position = Vector2(5478, -48)
+script = ExtResource("3_tlwt5")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=889572057 node_paths=PackedStringArray("chaseTarget")]
+position = Vector2(5964, 48)
+script = ExtResource("4_aqk2v")
+chaseTarget = NodePath("../ship")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1212916348 node_paths=PackedStringArray("shipTarget")]
+script = ExtResource("5_036b0")
+shipTarget = NodePath("../ship")
