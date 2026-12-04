@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="spacemusicjam"
-run/main_scene="uid://csvurvt1860sv"
-config/features=PackedStringArray("4.6", "GL Compatibility")
+run/main_scene="uid://k1jr8awlm0na"
+config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [input]

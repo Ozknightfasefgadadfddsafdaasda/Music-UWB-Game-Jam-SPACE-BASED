@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://k1jr8awlm0na"]
+
+[ext_resource type="Script" uid="uid://b2mlflmfqar3q" path="res://start_game.gd" id="1_i26rj"]
+
+[node name="Main Menu" type="Control" unique_id=1811288923]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=415386064]
+layout_mode = 0
+offset_left = 326.0
+offset_top = 24.0
+offset_right = 1041.0
+offset_bottom = 64.0
+text = " HATE SPACE "
+
+[node name="StartGame" type="Button" parent="." unique_id=1765018788]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 71.0
+offset_right = 271.0
+offset_bottom = 102.0
+scale = Vector2(4.1410728, 4.741262)
+text = "START GAME"
+script = ExtResource("1_i26rj")
+
+[connection signal="pressed" from="StartGame" to="StartGame" method="_on_pressed"]
