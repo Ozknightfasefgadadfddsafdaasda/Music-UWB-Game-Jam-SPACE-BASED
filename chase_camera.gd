@@ -1,6 +1,7 @@
 extends Camera2D
 @export var chaseTarget : Node2D
-
+@export var unhook : bool = false
+const UNHOOK_CAM_SPEED = 5000
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -8,10 +9,10 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if(chaseTarget):
+	if(chaseTarget && !unhook):
 		self.position = chaseTarget.position
 	else:
-		global_position += Input.get_vector("left","right","up","down") * 100
+		global_position += Input.get_vector("left","right","up","down") * UNHOOK_CAM_SPEED * delta
 
 var zoom_step: float = 0.05
 var zoom_min: float = 0.05

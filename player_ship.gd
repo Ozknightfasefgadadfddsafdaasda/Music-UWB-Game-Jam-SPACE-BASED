@@ -27,7 +27,8 @@ func calc_torque(error : float): #error in rads
 	var kd := 2.0 * sqrt(kp)
 	var accel := kp * error - kd * angular_velocity
 	var torque := clampf(accel * inertia, -max_torque, max_torque)
-	print("error: ", rad_to_deg(error), " w: ", angular_velocity, " torque: ", torque)
+	if(self.debug && false):
+		print("line 31 player_ship: ","error: ", rad_to_deg(error), " w: ", angular_velocity, " torque: ", torque)
 	return torque
 
 func _process(_delta):
