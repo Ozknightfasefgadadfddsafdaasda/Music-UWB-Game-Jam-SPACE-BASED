@@ -21,7 +21,7 @@ offset_left = -0.016021729
 offset_top = 0.024000168
 offset_right = 8.591919
 offset_bottom = 185.84799
-text = " HATE SPACE "
+text = "title to be decided"
 
 [node name="StartGame" type="Button" parent="." unique_id=1765018788]
 layout_mode = 1

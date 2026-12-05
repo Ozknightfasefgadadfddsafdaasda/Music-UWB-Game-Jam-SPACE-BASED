@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://db2d7snggjbya" path="res://chase_camera.gd" id="4_aqk2v"]
 [ext_resource type="Script" uid="uid://bmisi1emp1d2l" path="res://track.gd" id="4_dwbse"]
 [ext_resource type="Script" uid="uid://datcfrdqlr0to" path="res://player_ship.gd" id="6_dwbse"]
+[ext_resource type="PackedScene" uid="uid://haadkcrk56wg" path="res://pause_menu.tscn" id="7_pkg7o"]
+[ext_resource type="Script" uid="uid://b521bqkw71wh1" path="res://pause_menu.gd" id="8_gbfbk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_036b0"]
 radius = 81.841644
@@ -119,3 +121,7 @@ sim_gravity_N_vec = Vector2(-944.0326, -499.73053)
 sim_gravity_GN = 10.681424
 
 [node name="Line" type="Node2D" parent="LineDrawer" unique_id=803896609]
+
+[node name="PauseMenu" parent="." unique_id=2113582021 instance=ExtResource("7_pkg7o")]
+visible = false
+script = ExtResource("8_gbfbk")
