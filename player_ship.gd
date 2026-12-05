@@ -1,5 +1,6 @@
 extends "res://orbital_body.gd"
-
+#need to draw sphere of influence
+#in sphere of influence predict orbit based on your velocity
 @export var kp := 40.0
 @export var max_torque := 5000.0
 @export var throttle = 0
@@ -7,27 +8,22 @@ extends "res://orbital_body.gd"
 
 func _physics_process(_delta: float) -> void:
 	var ship_displacment = Input.get_vector("up","down","right","left")
-	#self.apply_torque(Vector2(0,-1).angle_to(self.displacment.normalized()) * 50)
-	#Vector2(-1,0) front
-	var front := global_transform.x.rotated(-PI/2).normalized()
-	var distance_to_goal : float = front.normalized().angle_to(to_global(ship_displacment).normalized())
-	#print(rad_to_deg(goal_rotate))
+	var global_front_dir := global_transform.x.rotated(-PI/2).normalized()
+	var angle_error_to_goal : float = global_front_dir.normalized().angle_to(to_global(ship_displacment).normalized())
 	var local_direction = Vector2.UP.rotated(rotation)
-	#var global_direction = to_global(local_direction) - to_global(Vector2.ZERO)
-	var global_direction := front
-	debug_draw = to_global(Vector2(0,-1) * 100)
-	#print(rad_to_deg(Vector2(-1,0).angle_to(self.displacment.normalized())))
-	self.inertia = 1#0.001
+	
+	debug_draw = to_global(local_direction * 10)
+	self.inertia = 1
+	
 	if Input.get_axis("turn_left","turn_right"):
 		self.apply_torque(Input.get_axis("turn_left","turn_right"))
 	else:
-		#self.apply_torque(calc_torque(distance_to_goal))
+		self.apply_torque(calc_torque(angle_error_to_goal))
 		pass
-	self.apply_central_force(calc_grav() + (throttle*front)) #global_direction * ship_displacment * 100
+	self.apply_central_force(calc_grav() + (throttle*global_front_dir)) #global_direction * ship_displacment * 100
 
 
-func calc_torque(distance_to_goal : float):
-	var error := distance_to_goal
+func calc_torque(error : float): #error in rads
 	var kd := 2.0 * sqrt(kp)
 	var accel := kp * error - kd * angular_velocity
 	var torque := clampf(accel * inertia, -max_torque, max_torque)

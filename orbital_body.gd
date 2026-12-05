@@ -4,13 +4,13 @@ var grav_effect : Vector2 = Vector2.ZERO
 var targetOrbit : float = 0
 var debug_draw : Vector2 = Vector2.ZERO
 
-var displacment : Vector2 = (global.GRAVLOC-self.position)
+var displacment : Vector2 = (GLOBAL.GRAVLOC-self.position)
 var distance : float = displacment.length()
 @export var debug : bool = false
 	
 func _ready() -> void:
-	self.targetOrbit = (global.GRAVLOC-self.position).length()
-	var tangential_speed : float = sqrt((global.GRAV*(1.0 / pow(distance/global.DISTANCE_SCALAR, 2)))*(targetOrbit))
+	self.targetOrbit = (GLOBAL.GRAVLOC-self.position).length()
+	var tangential_speed : float = sqrt((GLOBAL.GRAV*(1.0 / pow(distance/GLOBAL.DISTANCE_SCALAR, 2)))*(targetOrbit))
 	var tangential_vec = displacment.normalized().rotated(PI/2)*tangential_speed
 	self.set_linear_velocity(tangential_vec)
 	
@@ -19,10 +19,10 @@ func _physics_process(_delta: float) -> void:
 	self.apply_central_force(calc_grav())
 
 func calc_grav():
-	displacment  = (global.GRAVLOC-self.position)
+	displacment  = (GLOBAL.GRAVLOC-self.position)
 	distance = displacment.length()
-	var falloff = 1.0 / pow(distance/global.DISTANCE_SCALAR, 2)
-	grav_effect = displacment.normalized() * global.GRAV * falloff
+	var falloff = 1.0 / pow(distance/GLOBAL.DISTANCE_SCALAR, 2)
+	grav_effect = displacment.normalized() * GLOBAL.GRAV * falloff
 	return grav_effect
 
 func _process(_delta):
