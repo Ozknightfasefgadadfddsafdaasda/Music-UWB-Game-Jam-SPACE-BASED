@@ -33,19 +33,39 @@ script = ExtResource("4_dwbse")
 
 [node name="ship" parent="LineDrawer/Track" unique_id=1500435665 instance=ExtResource("2_tlwt5")]
 position = Vector2(5478, -48)
+inertia = 1.0
+linear_velocity = Vector2(-2363.475, -269732.94)
 script = ExtResource("3_tlwt5")
+displacment = Vector2(-5478, 48)
+distance = 5478.2104
+sim_distance = 54782104.4921875
 
 [node name="ship2" parent="LineDrawer/Track" unique_id=847452682 instance=ExtResource("2_tlwt5")]
 position = Vector2(7654, -48)
+inertia = 1.0
+linear_velocity = Vector2(-1431.0762, -228198.61)
 script = ExtResource("3_tlwt5")
+displacment = Vector2(-7654, 48)
+distance = 7654.1504
+sim_distance = 0.7654150390625001
 
 [node name="ship3" parent="LineDrawer/Track" unique_id=800427622 instance=ExtResource("2_tlwt5")]
 position = Vector2(3970, -48)
+inertia = 1.0
+linear_velocity = Vector2(-3830.6838, -316830.6)
 script = ExtResource("3_tlwt5")
+displacment = Vector2(-3970, 48)
+distance = 3970.2903
+sim_distance = 39702902.83203125
 
 [node name="ship4" parent="LineDrawer/Track" unique_id=286643570 instance=ExtResource("2_tlwt5")]
 position = Vector2(9448, -96)
+inertia = 1.0
+linear_velocity = Vector2(-2086.8728, -205383.94)
 script = ExtResource("3_tlwt5")
+displacment = Vector2(-9448, 96)
+distance = 9448.487
+sim_distance = 0.9448487304687501
 
 [node name="playership" parent="LineDrawer/Track" unique_id=1062083554 instance=ExtResource("2_tlwt5")]
 position = Vector2(5399, 2858)
