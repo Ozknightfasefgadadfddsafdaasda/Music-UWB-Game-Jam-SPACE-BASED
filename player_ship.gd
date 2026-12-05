@@ -18,7 +18,7 @@ func _physics_process(_delta: float) -> void:
 	if Input.get_axis("turn_left","turn_right"):
 		self.apply_torque(Input.get_axis("turn_left","turn_right"))
 	else:
-		self.apply_torque(calc_torque(angle_error_to_goal))
+		#self.apply_torque(calc_torque(angle_error_to_goal))
 		pass
 	self.apply_central_force(calc_grav() + (throttle*global_front_dir)) #global_direction * ship_displacment * 100
 
