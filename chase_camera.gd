@@ -15,7 +15,7 @@ func _process(delta: float) -> void:
 		global_position += Input.get_vector("left","right","up","down") * UNHOOK_CAM_SPEED * delta
 
 var zoom_step: float = 0.05
-var zoom_min: float = 0.05
+var zoom_min: float = 0.005 #0.05
 var zoom_max: float = 10.0
 
 func _unhandled_input(event: InputEvent) -> void:

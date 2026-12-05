@@ -7,7 +7,7 @@ const GRAV = 6.67430 * pow(10,-11)
 const EARTH_MASS_KG : float = 5.9722 * pow(10,24)
 const GRAV_LOC_PX : Vector2 = Vector2(0,0)
 const GRAV_INFLUENCE = GRAV*EARTH_MASS_KG
-const PLANET_RADIUS_PX = 81.84
+const PLANET_RADIUS_PX = 84*17
 #endregion
 
 #region DEBUG
@@ -48,7 +48,7 @@ var debug_draw : Vector2 = Vector2.ZERO #UNSET
 	
 ## distance from planet in pixels
 @export var distance_px: float:
-	get: return displacement_px.length()
+	get: return displacement_px.length() - PLANET_RADIUS_PX
 
 ## calulated orbital speed in px/s 
 @export var sim_orbital_speed_px: float:

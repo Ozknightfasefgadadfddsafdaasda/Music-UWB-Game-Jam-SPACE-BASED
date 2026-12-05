@@ -17,7 +17,7 @@ func _physics_process(_delta: float) -> void:
 	var angle_error_to_goal : float = global_front_dir.normalized().angle_to(to_global(ship_displacment).normalized())
 	var local_direction = Vector2.UP.rotated(rotation)
 	
-	debug_draw = to_global(local_direction * 10)
+	debug_draw = local_direction * 10
 	
 	if Input.get_axis("turn_left","turn_right"):
 		self.apply_torque(Input.get_axis("turn_left","turn_right"))
