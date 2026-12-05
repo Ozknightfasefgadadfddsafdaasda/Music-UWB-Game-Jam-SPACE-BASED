@@ -2,11 +2,12 @@
 class_name OrbitalBody extends RigidBody2D
 
 #region CONSTANTS
-const DISTANCE_SCALAR = 100.0 #works like 1 pixel in godot = DISTANCE_SCALAR meters irl
+const DISTANCE_SCALAR := 100.0 #works like 1 pixel in godot = DISTANCE_SCALAR meters irl
 const GRAV = 6.67430 * pow(10,-11)
-const EARTHMASS = 5.9722 * pow(10,24)
-const GRAVLOC : Vector2 = Vector2(0,0)
-const GRAVINFLUENCE = GRAV*EARTHMASS
+const EARTH_MASS_KG : float = 5.9722 * pow(10,24)
+const GRAV_LOC_PX : Vector2 = Vector2(0,0)
+const GRAV_INFLUENCE = GRAV*EARTH_MASS_KG
+const PLANET_RADIUS_PX = 81.84
 #endregion
 
 #region DEBUG
@@ -73,10 +74,10 @@ var debug_draw : Vector2 = Vector2.ZERO #UNSET
 
 #region MATH
 func get_displacmentVec_px() -> Vector2:
-	return GRAVLOC - position
+	return GRAV_LOC_PX - position
 
 func get_sim_orbital_speed_m(radius_m : float):
-	return sqrt(GRAVINFLUENCE / radius_m) if (radius_m > 0.0) else 0.0
+	return sqrt(GRAV_INFLUENCE / radius_m) if (radius_m > 0.0) else 0.0
 	
 func m_to_km(value_m : float):
 	return value_m / 1000.0
@@ -91,7 +92,7 @@ func px_to_m(value_px : float):
 	return value_px * DISTANCE_SCALAR
 
 func calc_grav_N(distance_from_center_px : float) -> Vector2:
-	var grav_strength_N = GRAVINFLUENCE / pow(px_to_m(distance_from_center_px), 2)
+	var grav_strength_N = GRAV_INFLUENCE / pow(px_to_m(distance_from_center_px), 2)
 	var grav_effect_N = displacement_px.normalized() * grav_strength_N
 	return grav_effect_N
 

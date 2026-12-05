@@ -27,7 +27,6 @@ shape = SubResource("CircleShape2D_036b0")
 position = Vector2(6496, 58)
 script = ExtResource("4_aqk2v")
 chaseTarget = NodePath("../LineDrawer/Track/playership")
-unhook = true
 
 [node name="LineDrawer" type="Node2D" parent="." unique_id=1913611162]
 script = ExtResource("4_dwbse")
