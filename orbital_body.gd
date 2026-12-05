@@ -1,60 +1,130 @@
 @tool
 class_name OrbitalBody extends RigidBody2D
 
-#works like 1 pixel in godot = DISTANC_SCALAR meters irl
-const DISTANCE_SCALAR = 10000.0
+#region CONSTANTS
+const DISTANCE_SCALAR = 100.0 #works like 1 pixel in godot = DISTANCE_SCALAR meters irl
 const GRAV = 6.67430 * pow(10,-11)
 const EARTHMASS = 5.9722 * pow(10,24)
 const GRAVLOC : Vector2 = Vector2(0,0)
 const GRAVINFLUENCE = GRAV*EARTHMASS
+#endregion
 
-var grav_effect : Vector2 = Vector2.ZERO
-var targetOrbit : float = 0
-var debug_draw : Vector2 = Vector2.ZERO
+#region DEBUG
+var grav_effect : Vector2 = Vector2.ZERO #UNSET
+var targetOrbit : float = 0 #UNSET
+var debug_draw : Vector2 = Vector2.ZERO #UNSET
 
 @export var debug : bool = false
+#endregion
 
-@export_group("ORBITAL STATS")
-@export var displacment : Vector2 = (GRAVLOC-self.position):
-	set(new_displacment):
-		displacment = (GRAVLOC-self.position)
-		
-@export var distance : float = displacment.length():
-	set(new_distance):
-		distance = displacment.length()
-		
-@export var sim_distance : float = distance*DISTANCE_SCALAR:
-	set(new_sim_distance):
-		sim_distance = distance*DISTANCE_SCALAR
+#region TOOL EXPORTS
+@export_group("Orbital Stats")
 
-@export var sim_orbital_speed : float = distance*DISTANCE_SCALAR:
-	set(new_sim_distance):
-		sim_distance = distance*DISTANCE_SCALAR
+@export_subgroup("Kilometers km")
+## sim_distance from planet in km
+@export var sim_distance_km: float:
+	get: return m_to_km(sim_distance_m)
 
+## calulated orbital speed in km/s 
+@export var sim_orbital_speed_km: float:
+	get: return m_to_km(sim_orbital_speed_m)
+
+
+@export_subgroup("Meters m")
+## distance from planet in meters
+@export var sim_distance_m: float:
+	get: return px_to_m(distance_px)
 	
+## calulated orbital speed in km/s 
+@export var sim_orbital_speed_m: float:
+	get: return get_sim_orbital_speed_m(sim_distance_m)
+
+
+@export_subgroup("Pixels px")
+## vector from planet in pixels
+@export var displacement_px: Vector2:
+	get: return get_displacmentVec_px()
+	
+## distance from planet in pixels
+@export var distance_px: float:
+	get: return displacement_px.length()
+
+## calulated orbital speed in px/s 
+@export var sim_orbital_speed_px: float:
+	get: return m_to_px(sim_orbital_speed_m)
+
+@export var acc_grav_px : float:
+	get: return sim_gravity_GN / self.mass
+
+@export_subgroup("Forces Newtons N")
+## calulated gravity effect in N
+@export var sim_gravity_N: float:
+	get: return sim_gravity_N_vec.length()
+
+@export var sim_gravity_N_vec: Vector2:
+	get: return calc_grav_N(get_displacmentVec_px().length())
+
+@export_subgroup("Forces Godot Newtons (GN)")
+## calulated gravity effect in GN
+@export var sim_gravity_GN: float:
+	get: return n_to_gn(sim_gravity_N_vec).length()
+
+#endregion
+
+#region MATH
+func get_displacmentVec_px() -> Vector2:
+	return GRAVLOC - position
+
+func get_sim_orbital_speed_m(radius_m : float):
+	return sqrt(GRAVINFLUENCE / radius_m) if (radius_m > 0.0) else 0.0
+	
+func m_to_km(value_m : float):
+	return value_m / 1000.0
+
+func m_to_px(value_m : float):
+	return value_m / DISTANCE_SCALAR
+
+func m_to_px_vec(value_m : Vector2):
+	return value_m / DISTANCE_SCALAR
+
+func px_to_m(value_px : float):
+	return value_px * DISTANCE_SCALAR
+
+func calc_grav_N(distance_from_center_px : float) -> Vector2:
+	var grav_strength_N = GRAVINFLUENCE / pow(px_to_m(distance_from_center_px), 2)
+	var grav_effect_N = displacement_px.normalized() * grav_strength_N
+	return grav_effect_N
+
+func n_to_gn(value_N : Vector2): #godot N are mass(kg) * px/s², while real life N are mass(kg) * m/s²
+	return m_to_px_vec(value_N)
+	
+func get_stable_tan_speed_m(orbit_rad_m : float) -> float:
+	return get_sim_orbital_speed_m(orbit_rad_m)
+#endregion
+
+#region GAME LOGIC
 func _ready() -> void:
-	self.targetOrbit = (GRAVLOC-self.position).length()
-	#var tangential_speed : float = sqrt((GRAV*(1.0 / pow(distance/DISTANCE_SCALAR, 2)))*(targetOrbit))
-	var tangential_speed : float = sqrt((GRAVINFLUENCE)/(targetOrbit))
-	var tangential_vec = displacment.normalized().rotated(PI/2)*tangential_speed
-	self.set_linear_velocity(tangential_vec)
-	
-func _physics_process(_delta: float) -> void:
 	self.inertia = 1
-	self.apply_central_force(calc_grav())
+	set_velocity_to_stable()
 
-func calc_grav():
-	displacment  = (GRAVLOC-self.position)
-	distance = displacment.length()
-	var falloff = 1.0 / pow(distance*DISTANCE_SCALAR, 2)
-	grav_effect = displacment.normalized() * GRAV * falloff
-	return grav_effect
+func _physics_process(_delta: float) -> void:
+	apply_gravity()
 
 func _process(_delta):
 	if Engine.is_editor_hint():
 		pass
 	if(debug):
 		queue_redraw()
+		
+func apply_gravity():
+	#godot assumes its mass(kg) * px/s² going into apply_central_force
+	self.apply_central_force(n_to_gn(calc_grav_N(get_displacmentVec_px().length())))
+
+func set_velocity_to_stable():
+	var current_orbit_radius_px : float = get_displacmentVec_px().length()
+	var tangential_speed_m : float = get_stable_tan_speed_m(px_to_m(current_orbit_radius_px))
+	var tangential_vec_px = (displacement_px.normalized().rotated(PI/2))*m_to_px(tangential_speed_m)
+	self.set_linear_velocity(tangential_vec_px) #sets in px/sec
 
 func _draw():
 	draw_set_transform_matrix(self.global_transform.affine_inverse())
@@ -64,4 +134,5 @@ func _draw():
 		draw_line(global_position, global_position + debug_draw, Color.BLUE, 2.0)
 		draw_line(global_position, global_position + self.get_linear_velocity(), Color.YELLOW, 2.0)
 		draw_circle(Vector2.ZERO, targetOrbit, Color.ORANGE, false, 2.0)
-		draw_circle(Vector2.ZERO, distance, Color.CRIMSON, false, 2.0)
+		draw_circle(Vector2.ZERO, distance_px, Color.CRIMSON, false, 2.0)
+#endregion
