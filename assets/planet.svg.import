@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://faae3dnt3chr"
-path="res://.godot/imported/solar.svg-36ed78cb20fd6697568fc50ee4dae7cb.ctex"
+uid="uid://ebydpd3tvki1"
+path="res://.godot/imported/planet.svg-ffba44a43f78e833de375616862a41cc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://solar.svg"
-dest_files=["res://.godot/imported/solar.svg-36ed78cb20fd6697568fc50ee4dae7cb.ctex"]
+source_file="res://assets/planet.svg"
+dest_files=["res://.godot/imported/planet.svg-ffba44a43f78e833de375616862a41cc.ctex"]
 
 [params]
 

@@ -1,5 +1,5 @@
 @tool
-extends "res://orbital_body.gd"
+extends OrbitalBody
 #need to draw sphere of influence
 #in sphere of influence predict orbit based on your velocity
 @export var kp := 40.0

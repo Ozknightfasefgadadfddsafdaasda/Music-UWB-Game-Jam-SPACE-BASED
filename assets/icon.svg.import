@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ebydpd3tvki1"
-path="res://.godot/imported/planet.svg-d6b253b2c1f2eed36c5c9ae6feff3822.ctex"
+uid="uid://dscyktrlelmsu"
+path="res://.godot/imported/icon.svg-56083ea2a1f1a4f1e49773bdc6d7826c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://planet.svg"
-dest_files=["res://.godot/imported/planet.svg-d6b253b2c1f2eed36c5c9ae6feff3822.ctex"]
+source_file="res://assets/icon.svg"
+dest_files=["res://.godot/imported/icon.svg-56083ea2a1f1a4f1e49773bdc6d7826c.ctex"]
 
 [params]
 

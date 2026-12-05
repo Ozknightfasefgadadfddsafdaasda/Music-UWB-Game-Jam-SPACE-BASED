@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://yf4i8xn1vnld"]
+
+[node name="OrbitUi" type="CanvasLayer" unique_id=999697578]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1009224927]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=15602716]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Panel" type="Panel" parent="VBoxContainer" unique_id=262286789]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.18
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Panel" unique_id=1433415704]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Panel/MarginContainer" unique_id=468340285]
+layout_mode = 2
+
+[node name="CheckButton" type="CheckButton" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1816619582]
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=833130197]
+layout_mode = 2

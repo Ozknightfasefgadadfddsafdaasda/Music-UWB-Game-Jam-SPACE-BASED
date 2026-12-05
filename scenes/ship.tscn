@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://jlgr2852mgra"]
 
-[ext_resource type="Texture2D" uid="uid://05cb5lhp8ihd" path="res://ship2.svg" id="1_l3rv8"]
-[ext_resource type="Texture2D" uid="uid://faae3dnt3chr" path="res://solar.svg" id="2_4cq66"]
+[ext_resource type="Texture2D" uid="uid://05cb5lhp8ihd" path="res://assets/ship2.svg" id="1_2gnfn"]
+[ext_resource type="Texture2D" uid="uid://faae3dnt3chr" path="res://assets/solar.svg" id="2_4tobq"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f50pn"]
 radius = 68.0
@@ -19,11 +19,11 @@ shape = SubResource("CapsuleShape2D_f50pn")
 
 [node name="Ship2" type="Sprite2D" parent="." unique_id=376193012]
 position = Vector2(1, 4)
-texture = ExtResource("1_l3rv8")
+texture = ExtResource("1_2gnfn")
 
 [node name="Solar" type="Sprite2D" parent="." unique_id=2115724737]
 position = Vector2(-211, -19)
-texture = ExtResource("2_4cq66")
+texture = ExtResource("2_4tobq")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Solar" unique_id=331902574]
 rotation = 1.5707964
@@ -31,7 +31,7 @@ shape = SubResource("CapsuleShape2D_doxr8")
 
 [node name="Solar2" type="Sprite2D" parent="." unique_id=1606651172]
 position = Vector2(218, -22)
-texture = ExtResource("2_4cq66")
+texture = ExtResource("2_4tobq")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Solar2" unique_id=616389271]
 rotation = 1.5707964

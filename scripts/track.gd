@@ -1,6 +1,6 @@
 extends Node2D
 
-var track = preload("res://line_2d_track.tscn")
+var track = preload("res://scenes/line_2d_track.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
