@@ -5,8 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://chkg6l6h0l1uj" path="res://assets/retrograde.svg" id="2_vbuyp"]
 [ext_resource type="Texture2D" uid="uid://d3o3gj5p6or86" path="res://assets/radial_out.svg" id="3_vbuyp"]
 [ext_resource type="Texture2D" uid="uid://ofo4q3no4w75" path="res://assets/radial_in.svg" id="4_m6xo2"]
-[ext_resource type="Script" uid="uid://bgrhhx4ahuu4k" path="res://scripts/acceleration.gd" id="6_4508n"]
-[ext_resource type="Script" uid="uid://cnyrpv31vqytj" path="res://scripts/speed.gd" id="7_3ob2f"]
+[ext_resource type="Script" uid="uid://bqg6fygv2yacy" path="res://scripts/acceleration_speed.gd" id="6_pas1b"]
 
 [node name="OrbitUi" type="CanvasLayer" unique_id=999697578]
 script = ExtResource("1_0p0rl")
@@ -103,42 +102,16 @@ unique_name_in_owner = true
 layout_mode = 2
 icon = ExtResource("4_m6xo2")
 
-[node name="Ship stats" type="MarginContainer" parent="VBoxContainer/Panel" unique_id=379309679]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.80700004
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 0.3359375
-
-[node name="Acceleration Speed" type="Label" parent="VBoxContainer/Panel/Ship stats" unique_id=1167943081]
+[node name="Control" type="Control" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=235908684]
 layout_mode = 2
-text = "Throttle:
-Speed:
+size_flags_horizontal = 3
+
+[node name="Ship stats" type="MarginContainer" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=379309679]
+layout_mode = 2
+
+[node name="Acceleration Speed" type="Label" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer/Ship stats" unique_id=1167943081]
+layout_mode = 2
+text = "Throttle: 00 %
+Speed: 00 km/s
 "
-
-[node name="Acceleration" type="Label" parent="VBoxContainer/Panel/Ship stats/Acceleration Speed" unique_id=325620144]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.333
-anchor_right = 0.63100004
-anchor_bottom = 0.333
-offset_left = 0.0739975
-offset_top = 2.0
-offset_right = -0.08201599
-offset_bottom = 0.024999619
-text = "0%"
-script = ExtResource("6_4508n")
-
-[node name="Speed" type="Label" parent="VBoxContainer/Panel/Ship stats/Acceleration Speed" unique_id=1475825054]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.252
-anchor_top = 0.37300003
-anchor_right = 0.432
-anchor_bottom = 0.68
-offset_left = 0.055999756
-offset_top = 0.024997711
-offset_right = 0.09600067
-text = "0 km/s"
-script = ExtResource("7_3ob2f")
+script = ExtResource("6_pas1b")
