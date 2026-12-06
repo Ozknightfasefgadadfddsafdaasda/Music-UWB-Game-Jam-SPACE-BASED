@@ -15,15 +15,15 @@ grow_vertical = 2
 
 [node name="StartGame" type="Button" parent="." unique_id=1765018788]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -44.0
-offset_top = -11.5
-offset_right = 44.0
-offset_bottom = 11.5
+anchors_preset = -1
+anchor_left = 0.35900003
+anchor_top = 0.30200002
+anchor_right = 0.642
+anchor_bottom = 0.43100002
+offset_left = -0.5680237
+offset_top = 0.3039856
+offset_right = 0.4159546
+offset_bottom = -0.2880249
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 60
@@ -34,14 +34,14 @@ script = ExtResource("1_i26rj")
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2052022583]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.395
-anchor_right = 0.66800004
+anchor_left = 0.342
+anchor_right = 0.813
 anchor_bottom = 0.156
-offset_left = -0.040008545
-offset_right = -0.5360718
+offset_left = 0.015991211
+offset_right = 0.4239502
 offset_bottom = -0.088005066
 grow_horizontal = 2
-theme_override_font_sizes/normal_font_size = 45
+theme_override_font_sizes/normal_font_size = 67
 text = "Hate Space"
 
 [connection signal="pressed" from="StartGame" to="StartGame" method="_on_pressed"]
