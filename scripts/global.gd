@@ -58,7 +58,7 @@ func attempt_dock() -> String:
 			if(between(rel_distance_px, 0, DOCK_DISTANCE_MAX_PX) and between(rel_speed_px, 0, DOCK_REL_SPEED_MAX_PX)):
 				return "Successful dock!"
 			else:
-				return "Too far away from target by: %02d km, and going too fast relative to target by: %02d km/s" % []
+				return "Too far away from target by %02d km, and going too fast relative to target by %02d km/s" % [OrbitalBody.px_to_km(rel_distance_px-DOCK_DISTANCE_MAX_PX),OrbitalBody.px_to_km(rel_speed_px-DOCK_REL_SPEED_MAX_PX)]
 		return "Untracked target mid dock!"
 	elif(trackedObjects.keys().size() > 1):
 		return "Too many targets selected!"

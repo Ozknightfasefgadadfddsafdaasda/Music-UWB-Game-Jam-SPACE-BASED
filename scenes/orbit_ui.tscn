@@ -127,6 +127,7 @@ offset_left = 0.0739975
 offset_top = 2.0
 offset_right = -0.08201599
 offset_bottom = 0.024999619
+text = "0%"
 script = ExtResource("6_4508n")
 
 [node name="Speed" type="Label" parent="VBoxContainer/Panel/Ship stats/Acceleration Speed" unique_id=1475825054]
@@ -139,4 +140,5 @@ anchor_bottom = 0.68
 offset_left = 0.055999756
 offset_top = 0.024997711
 offset_right = 0.09600067
+text = "0 km/s"
 script = ExtResource("7_3ob2f")
