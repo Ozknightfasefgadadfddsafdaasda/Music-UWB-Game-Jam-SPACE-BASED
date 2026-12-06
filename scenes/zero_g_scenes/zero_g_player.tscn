@@ -7,7 +7,7 @@
 size = Vector2(7.9, 7.9)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t4m5e"]
-size = Vector2(7.9, 7.9)
+size = Vector2(8.1, 8.1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1a7c6"]
 size = Vector2(7.9, 7.9)

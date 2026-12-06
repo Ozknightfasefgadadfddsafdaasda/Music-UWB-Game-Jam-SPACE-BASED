@@ -26,4 +26,7 @@ tile_map_data = PackedByteArray("AAD2//n/AAAAAAAAAAD2//r/AAAAAAAAAAD2//v/AAAAAAA
 tile_set = SubResource("TileSet_1nhsu")
 
 [node name="ZeroGPlayer" parent="." unique_id=1160251829 instance=ExtResource("2_skby4")]
-position = Vector2(12, -4)
+position = Vector2(17, -3)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1670652188]
+zoom = Vector2(4, 4)
