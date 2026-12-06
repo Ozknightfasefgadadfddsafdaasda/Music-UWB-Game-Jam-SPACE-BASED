@@ -13,6 +13,7 @@ func _ready() -> void:
 
 func _process(_delta):
 	if ui_enabled:
+		rotation = -owner.rotation #as a child need to be opposite of parent to stay upright
 		border.visible = is_mouse_inside or tracked
 		info.visible = is_mouse_inside or tracked
 		if is_mouse_inside or tracked:

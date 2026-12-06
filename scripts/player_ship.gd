@@ -69,11 +69,13 @@ func _process(_delta):
 		change_throttle(100)
 	if Input.is_action_pressed("throttle_zero"):
 		change_throttle(-100)
+	GLOBAL.update_ship_info_display.emit(throttle, self.get_linear_speed_km())
 
 func _ready() -> void:
 	GLOBAL.player_ship = self
 	GLOBAL.new_ship_dir.connect(_on_ship_dir_target_change)
 	GLOBAL.sas_toggle.connect(_on_sas_toggle)
+	self.find_child("ShipUI").ui_enabled = false
 
 func _on_ship_dir_target_change(new_dir : GLOBAL.SHIP_GOAL_DIR) -> void:
 	goal_dir = new_dir

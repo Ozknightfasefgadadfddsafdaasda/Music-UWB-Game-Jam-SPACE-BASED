@@ -78,7 +78,10 @@ func get_displacmentVec_px() -> Vector2:
 
 func get_sim_orbital_speed_m(radius_m : float) -> float:
 	return sqrt(GRAV_INFLUENCE / radius_m) if (radius_m > 0.0) else 0.0
-	
+
+func get_linear_speed_km() -> float:
+	return px_to_km(self.linear_velocity.length())
+
 func m_to_km(value_m : float) -> float:
 	return value_m / 1000.0
 
@@ -102,7 +105,7 @@ func calc_grav_N(distance_from_center_px : float) -> Vector2:
 func n_to_gn(value_N : Vector2): #godot N are mass(kg) * px/s², while real life N are mass(kg) * m/s²
 	return m_to_px_vec(value_N)
 	
-func get_stable_tan_speed_m(orbit_rad_m : float) -> float:
+func calc_stable_tan_speed_m(orbit_rad_m : float) -> float:
 	return get_sim_orbital_speed_m(orbit_rad_m)
 
 func calc_distance_km(orbital_body : OrbitalBody) -> float:
@@ -142,7 +145,7 @@ func apply_gravity():
 
 func set_velocity_to_stable():
 	var current_orbit_radius_px : float = get_displacmentVec_px().length()
-	var tangential_speed_m : float = get_stable_tan_speed_m(px_to_m(current_orbit_radius_px))
+	var tangential_speed_m : float = calc_stable_tan_speed_m(px_to_m(current_orbit_radius_px))
 	var tangential_vec_px = (displacement_px.normalized().rotated(PI/2))*m_to_px(tangential_speed_m)
 	self.set_linear_velocity(tangential_vec_px) #sets in px/sec
 
