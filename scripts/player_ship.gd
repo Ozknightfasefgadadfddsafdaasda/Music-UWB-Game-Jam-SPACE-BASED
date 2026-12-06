@@ -71,6 +71,7 @@ func _process(_delta):
 		change_throttle(-100)
 
 func _ready() -> void:
+	GLOBAL.player_ship = self
 	GLOBAL.new_ship_dir.connect(_on_ship_dir_target_change)
 	GLOBAL.sas_toggle.connect(_on_sas_toggle)
 

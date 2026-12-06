@@ -42,13 +42,13 @@ texture = ExtResource("2_4tobq")
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_doxr8")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=866232492]
+[node name="ShipUI" type="Area2D" parent="." unique_id=866232492]
 script = ExtResource("3_4tobq")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1133034525]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShipUI" unique_id=1133034525]
 shape = SubResource("CircleShape2D_doxr8")
 
-[node name="BorderUI" type="Control" parent="Area2D" unique_id=496699232]
+[node name="BorderUI" type="Control" parent="ShipUI" unique_id=496699232]
 visible = false
 layout_mode = 3
 anchors_preset = 8
@@ -64,7 +64,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Area2D/BorderUI" unique_id=1411262887]
+[node name="HBoxContainer" type="HBoxContainer" parent="ShipUI/BorderUI" unique_id=1411262887]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -72,47 +72,47 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Area2D/BorderUI/HBoxContainer" unique_id=33137017]
+[node name="VBoxContainer" type="VBoxContainer" parent="ShipUI/BorderUI/HBoxContainer" unique_id=33137017]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TextureRect" type="TextureRect" parent="Area2D/BorderUI/HBoxContainer/VBoxContainer" unique_id=1072923945]
+[node name="TextureRect" type="TextureRect" parent="ShipUI/BorderUI/HBoxContainer/VBoxContainer" unique_id=1072923945]
 layout_mode = 2
 texture = ExtResource("4_tfsc7")
 
-[node name="Control" type="Control" parent="Area2D/BorderUI/HBoxContainer/VBoxContainer" unique_id=710301848]
+[node name="Control" type="Control" parent="ShipUI/BorderUI/HBoxContainer/VBoxContainer" unique_id=710301848]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="TextureRect2" type="TextureRect" parent="Area2D/BorderUI/HBoxContainer/VBoxContainer" unique_id=770687997]
+[node name="TextureRect2" type="TextureRect" parent="ShipUI/BorderUI/HBoxContainer/VBoxContainer" unique_id=770687997]
 layout_mode = 2
 texture = ExtResource("4_tfsc7")
 flip_v = true
 
-[node name="Control" type="Control" parent="Area2D/BorderUI/HBoxContainer" unique_id=751933870]
+[node name="Control" type="Control" parent="ShipUI/BorderUI/HBoxContainer" unique_id=751933870]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="Area2D/BorderUI/HBoxContainer" unique_id=1184342248]
+[node name="VBoxContainer2" type="VBoxContainer" parent="ShipUI/BorderUI/HBoxContainer" unique_id=1184342248]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TextureRect" type="TextureRect" parent="Area2D/BorderUI/HBoxContainer/VBoxContainer2" unique_id=657423587]
+[node name="TextureRect" type="TextureRect" parent="ShipUI/BorderUI/HBoxContainer/VBoxContainer2" unique_id=657423587]
 layout_mode = 2
 texture = ExtResource("4_tfsc7")
 flip_h = true
 
-[node name="Control" type="Control" parent="Area2D/BorderUI/HBoxContainer/VBoxContainer2" unique_id=742828039]
+[node name="Control" type="Control" parent="ShipUI/BorderUI/HBoxContainer/VBoxContainer2" unique_id=742828039]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="TextureRect2" type="TextureRect" parent="Area2D/BorderUI/HBoxContainer/VBoxContainer2" unique_id=1239770623]
+[node name="TextureRect2" type="TextureRect" parent="ShipUI/BorderUI/HBoxContainer/VBoxContainer2" unique_id=1239770623]
 layout_mode = 2
 texture = ExtResource("4_tfsc7")
 flip_h = true
 flip_v = true
 
-[node name="InfoUI" type="Control" parent="Area2D" unique_id=1051200978]
+[node name="InfoUI" type="Control" parent="ShipUI" unique_id=1051200978]
 visible = false
 layout_mode = 3
 anchors_preset = 8
@@ -128,7 +128,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="Area2D/InfoUI" unique_id=1496956357]
+[node name="MarginContainer" type="MarginContainer" parent="ShipUI/InfoUI" unique_id=1496956357]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -140,19 +140,19 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Area2D/InfoUI/MarginContainer" unique_id=1717712124]
+[node name="VBoxContainer" type="VBoxContainer" parent="ShipUI/InfoUI/MarginContainer" unique_id=1717712124]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Area2D/InfoUI/MarginContainer/VBoxContainer" unique_id=243408622]
+[node name="Label" type="Label" parent="ShipUI/InfoUI/MarginContainer/VBoxContainer" unique_id=243408622]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_font_sizes/font_size = 67
 text = "DIST: 10km
 REL: 0 km/s"
 
-[node name="Control2" type="Control" parent="Area2D/InfoUI/MarginContainer/VBoxContainer" unique_id=612829484]
+[node name="Control2" type="Control" parent="ShipUI/InfoUI/MarginContainer/VBoxContainer" unique_id=612829484]
 layout_mode = 2
 size_flags_vertical = 3
 
-[connection signal="mouse_entered" from="Area2D" to="Area2D" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Area2D" to="Area2D" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="ShipUI" to="ShipUI" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="ShipUI" to="ShipUI" method="_on_mouse_exited"]

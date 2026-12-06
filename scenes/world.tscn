@@ -111,7 +111,6 @@ position = Vector2(5399, 2858)
 inertia = 1.0
 linear_velocity = Vector2(119.508575, -225.76164)
 script = ExtResource("6_dwbse")
-debug = true
 sim_distance_km = 468.07939453125
 sim_orbital_speed_km = 29.181678721614976
 sim_distance_m = 468079.39453125

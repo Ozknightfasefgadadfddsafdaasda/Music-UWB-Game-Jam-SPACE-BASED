@@ -1,4 +1,4 @@
-extends Area2D
+class_name OrbitalObjectUI extends Area2D
 var is_mouse_inside = false
 var ui_enabled = true
 @onready var border = $BorderUI

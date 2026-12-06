@@ -7,6 +7,7 @@ enum SHIP_GOAL_DIR { PRO, RET, RAD_IN, RAD_OUT }
 signal new_ship_dir(new_dir : SHIP_GOAL_DIR)
 @warning_ignore("unused_signal")
 signal sas_toggle(state : bool)
+var player_ship #set from the player on ready
 
 signal play_soundtrack()
 signal change_timer_text(newtext : String)
@@ -25,6 +26,14 @@ func _ready():
 
 func _process(_delta: float) -> void:
 	update_timer_text_display()
+	
+#region TRACKING
+func add_to_tracking(objectToTrack : TrackedObject):
+	pass
+
+func remove_from_track(objectToUntrack : TrackedObject):
+	pass
+#endregion
 
 #region TIMERS
 func update_timer_text_display():
