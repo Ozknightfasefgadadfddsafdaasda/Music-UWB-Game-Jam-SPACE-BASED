@@ -2,10 +2,59 @@ extends Node
 signal show_pause_menu(status: bool)
 var showing_pause = false
 
+enum SHIP_GOAL_DIR { PRO, RET, RAD_IN, RAD_OUT }
+@warning_ignore("unused_signal")
+signal new_ship_dir(new_dir : SHIP_GOAL_DIR)
+@warning_ignore("unused_signal")
+signal sas_toggle(state : bool)
+
+signal change_timer_text(newtext : String)
+var total_timer: Timer
+var song_start_timer: Timer
+const TOTAL_TIME = 8*60
+const SONG_TIME = 3*60
+
 func _input(event: InputEvent) -> void:
 	if(event.is_action_pressed("escape")):
 		showing_pause = not showing_pause
 		show_pause_menu.emit(showing_pause)
 
-func _ready() -> void:
-	get_window().size
+func _ready():
+	create_all_timers()
+
+func _process(_delta: float) -> void:
+	update_timer_text_display()
+
+#region TIMERS
+func update_timer_text_display():
+	change_timer_text.emit(format_time(total_timer.time_left))
+
+func create_all_timers():
+	total_timer = create_timer(TOTAL_TIME)
+	total_timer.timeout.connect(_on_timer_timeout)
+	song_start_timer = create_timer(TOTAL_TIME - SONG_TIME)
+	song_start_timer.timeout.connect(_on_song_timer_timeout)
+
+func create_timer(time : float):
+	var timer: Timer = Timer.new()
+	timer.wait_time = time
+	timer.one_shot = true
+	add_child(timer)
+	timer.start()
+	return timer
+
+func format_time(total_seconds: float) -> String:
+	@warning_ignore("integer_division")
+	var minutes: int = int(total_seconds) / 60
+	@warning_ignore("narrowing_conversion")
+	var seconds: int = fmod(total_seconds, 60)
+	@warning_ignore("narrowing_conversion")
+	var milliseconds: int = fmod(total_seconds, 1) * 100
+	return "%02d:%02d:%02d" % [minutes, seconds, milliseconds]   
+
+func _on_timer_timeout():
+	print("your dead")
+
+func _on_song_timer_timeout():
+	print("start song")
+#endregion

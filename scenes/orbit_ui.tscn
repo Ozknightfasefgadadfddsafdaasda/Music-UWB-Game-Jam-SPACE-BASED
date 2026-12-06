@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://yf4i8xn1vnld"]
 
+[ext_resource type="Script" uid="uid://c72486mdb5vf2" path="res://scripts/orbit_ui.gd" id="1_0p0rl"]
+[ext_resource type="Texture2D" uid="uid://c75klv2mwb8hc" path="res://assets/prograde.svg" id="1_idwc4"]
+[ext_resource type="Texture2D" uid="uid://chkg6l6h0l1uj" path="res://assets/retrograde.svg" id="2_vbuyp"]
+[ext_resource type="Texture2D" uid="uid://d3o3gj5p6or86" path="res://assets/radial_out.svg" id="3_vbuyp"]
+[ext_resource type="Texture2D" uid="uid://ofo4q3no4w75" path="res://assets/radial_in.svg" id="4_m6xo2"]
+
 [node name="OrbitUi" type="CanvasLayer" unique_id=999697578]
+script = ExtResource("1_0p0rl")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1009224927]
 anchors_preset = 15
@@ -9,6 +16,40 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=126919922]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.19
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=582088728]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="Panel" type="Panel" parent="VBoxContainer/HBoxContainer" unique_id=599625853]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer/Panel" unique_id=1901775496]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="TimerLabel" type="Label" parent="VBoxContainer/HBoxContainer/Panel/MarginContainer" unique_id=290952823]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 54
+text = "02 : 12 : 25"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Control" type="Control" parent="VBoxContainer" unique_id=15602716]
 layout_mode = 2
@@ -34,8 +75,27 @@ theme_override_constants/margin_bottom = 5
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Panel/MarginContainer" unique_id=468340285]
 layout_mode = 2
 
-[node name="CheckButton" type="CheckButton" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1816619582]
+[node name="SASToggle" type="CheckButton" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1816619582]
+unique_name_in_owner = true
 layout_mode = 2
+text = "turn on SAS"
 
-[node name="TextureButton" type="TextureButton" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=833130197]
+[node name="Prograde" type="Button" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1987778413]
+unique_name_in_owner = true
 layout_mode = 2
+icon = ExtResource("1_idwc4")
+
+[node name="Retrograde" type="Button" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1883466873]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("2_vbuyp")
+
+[node name="RadialOut" type="Button" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=457360117]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("3_vbuyp")
+
+[node name="RadialIn" type="Button" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1274988505]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("4_m6xo2")

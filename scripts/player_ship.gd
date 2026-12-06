@@ -6,25 +6,47 @@ extends OrbitalBody
 @export var max_torque := 5000.0
 var throttle = 0
 @export var max_throttle = 100
+var goal_dir : GLOBAL.SHIP_GOAL_DIR = GLOBAL.SHIP_GOAL_DIR.PRO
+var goal_status : bool = false
 
 func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
 	self.inertia = 1
 	apply_gravity()
-	var ship_displacment = Input.get_vector("up","down","right","left")
 	var global_front_dir := global_transform.x.rotated(-PI/2).normalized()
-	var angle_error_to_goal : float = global_front_dir.normalized().angle_to(to_global(ship_displacment).normalized())
-	var local_direction = Vector2.UP.rotated(rotation)
 	
-	debug_draw = local_direction * 10
+	var local_direction = Vector2.UP.rotated(rotation)
+	#debug_draw = local_direction * 10
 	
 	if Input.get_axis("turn_left","turn_right"):
 		self.apply_torque(Input.get_axis("turn_left","turn_right"))
-	else:
-		#self.apply_torque(calc_torque(angle_error_to_goal))
-		pass
+
+	if goal_status:
+		self.apply_torque(calc_torque(calc_angle_error(goal_dir, local_direction, displacement_px.normalized()))) #angle_error_to_goal
+		
 	self.apply_central_force(throttle*global_front_dir)
+
+func calc_angle_error(new_goal_dir : GLOBAL.SHIP_GOAL_DIR, global_front_dir, dir_toward_planet):
+	
+	#var ship_displacment = Input.get_vector("up","down","right","left")
+	var global_goal_dir = Vector2.ZERO
+	match new_goal_dir:
+		GLOBAL.SHIP_GOAL_DIR.PRO:
+			global_goal_dir = self.linear_velocity.normalized()
+		GLOBAL.SHIP_GOAL_DIR.RET:
+			global_goal_dir = -self.linear_velocity.normalized()
+		GLOBAL.SHIP_GOAL_DIR.RAD_IN:
+			global_goal_dir = dir_toward_planet
+		GLOBAL.SHIP_GOAL_DIR.RAD_OUT:
+			global_goal_dir = dir_toward_planet.rotated(PI)
+		_:
+			print("unknown goal dir")
+	#debug_draw = global_goal_dir * 10
+	debug_draw = global_front_dir
+	var angle_error_to_goal : float = global_front_dir.normalized().angle_to(global_goal_dir.normalized())
+	#print("global_goal_dir: ",global_goal_dir," global_front_dir: ", global_front_dir, "angle_error_to_goal: ", rad_to_deg(angle_error_to_goal))
+	return angle_error_to_goal
 
 func calc_torque(error : float): #error in rads
 	var kd := 2.0 * sqrt(kp)
@@ -47,6 +69,20 @@ func _process(_delta):
 		change_throttle(100)
 	if Input.is_action_pressed("throttle_zero"):
 		change_throttle(-100)
+
+func _ready() -> void:
+	GLOBAL.new_ship_dir.connect(_on_ship_dir_target_change)
+	GLOBAL.sas_toggle.connect(_on_sas_toggle)
+
+func _on_ship_dir_target_change(new_dir : GLOBAL.SHIP_GOAL_DIR) -> void:
+	goal_dir = new_dir
+
+func _on_sas_toggle(new_state : bool):
+	goal_status = new_state
+
+func _on_pause_menu_signal(status : bool):
+	self.visible = status
+
 
 func change_throttle(delta):
 	self.throttle = clamp(self.throttle + delta, 0, 100)
