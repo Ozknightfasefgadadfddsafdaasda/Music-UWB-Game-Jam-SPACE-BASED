@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://b2mlflmfqar3q" path="res://scripts/start_game.gd" id="1_i26rj"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0, 0.031666636, 0.95, 1)
+
 [node name="Main Menu" type="Control" unique_id=1811288923]
 layout_mode = 3
 anchors_preset = 15
@@ -10,33 +13,35 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=415386064]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.28300002
-anchor_top = 0.037
-anchor_right = 0.90400004
-anchor_bottom = 0.09900001
-offset_left = -0.016021729
-offset_top = 0.024000168
-offset_right = 8.591919
-offset_bottom = 185.84799
-text = "title to be decided"
-
 [node name="StartGame" type="Button" parent="." unique_id=1765018788]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.25
-anchor_top = 0.455
-anchor_right = 0.63100004
-anchor_bottom = 0.68200004
-offset_top = 0.16000366
-offset_right = -332.91205
-offset_bottom = -115.936035
+anchor_left = 0.35900003
+anchor_top = 0.30200002
+anchor_right = 0.642
+anchor_bottom = 0.43100002
+offset_left = -0.5680237
+offset_top = 0.3039856
+offset_right = 0.4159546
+offset_bottom = -0.2880249
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(4.1410728, 4.741262)
-text = "Start Game	"
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_yf5fn")
+text = "Start Game"
 script = ExtResource("1_i26rj")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2052022583]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.342
+anchor_right = 0.813
+anchor_bottom = 0.156
+offset_left = 0.015991211
+offset_right = 0.4239502
+offset_bottom = -0.088005066
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 67
+text = "Hate Space"
 
 [connection signal="pressed" from="StartGame" to="StartGame" method="_on_pressed"]
