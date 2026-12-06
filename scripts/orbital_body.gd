@@ -76,20 +76,23 @@ var debug_draw : Vector2 = Vector2.ZERO #UNSET
 func get_displacmentVec_px() -> Vector2:
 	return GRAV_LOC_PX - position
 
-func get_sim_orbital_speed_m(radius_m : float):
+func get_sim_orbital_speed_m(radius_m : float) -> float:
 	return sqrt(GRAV_INFLUENCE / radius_m) if (radius_m > 0.0) else 0.0
 	
-func m_to_km(value_m : float):
+func m_to_km(value_m : float) -> float:
 	return value_m / 1000.0
 
-func m_to_px(value_m : float):
+func m_to_px(value_m : float) -> float:
 	return value_m / DISTANCE_SCALAR
 
 func m_to_px_vec(value_m : Vector2):
 	return value_m / DISTANCE_SCALAR
 
-func px_to_m(value_px : float):
+func px_to_m(value_px : float) -> float:
 	return value_px * DISTANCE_SCALAR
+
+func px_to_km(value_px : float) -> float:
+	return m_to_km(px_to_m(value_px))
 
 func calc_grav_N(distance_from_center_px : float) -> Vector2:
 	var grav_strength_N = GRAV_INFLUENCE / pow(px_to_m(distance_from_center_px), 2)
@@ -101,6 +104,22 @@ func n_to_gn(value_N : Vector2): #godot N are mass(kg) * px/s², while real life
 	
 func get_stable_tan_speed_m(orbit_rad_m : float) -> float:
 	return get_sim_orbital_speed_m(orbit_rad_m)
+
+func calc_distance_km(orbital_body : OrbitalBody) -> float:
+	return px_to_km((self.global_position - orbital_body.global_position).length())
+
+func calc_relative_speed_km(orbital_body : OrbitalBody) -> float:
+	return px_to_km((self.linear_velocity - orbital_body.linear_velocity).length())
+
+##pos is closing, neg is separating
+func calc_closing_speed_km(orbital_body : OrbitalBody) -> float:
+	var to_other_px := orbital_body.global_position - global_position
+	var distance_to_other_px := to_other_px.length()
+	if distance_to_other_px == 0.0:
+		return 0.0
+	var rel_velocity_px := linear_velocity - orbital_body.linear_velocity
+	return px_to_km(rel_velocity_px.dot(to_other_px / distance_to_other_px))
+
 #endregion
 
 #region GAME LOGIC
