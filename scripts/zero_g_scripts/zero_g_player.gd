@@ -9,6 +9,10 @@ extends CharacterBody2D
 @onready var grabbable_detector: Area2D = %GrabbableDetector
 @onready var hazard_detector: Area2D = %HazardDetector#not implemented yet
 
+@onready var last_player_collision_debug: Sprite2D = %LastPlayerCollisionDebug
+
+@onready var grab_phys_layer_mask: int = 1 << 5 # layer 6 "zero_g_grabbable"
+
 
 func _physics_process(delta: float) -> void:
 	
@@ -17,7 +21,22 @@ func _physics_process(delta: float) -> void:
 	player_sprite_2d.look_at(get_global_mouse_position())
 	player_sprite_2d.rotate(PI/2)
 	
-	var can_grab: bool = grabbable_detector.has_overlapping_areas() or grabbable_detector.has_overlapping_bodies()
+	
+	var touching_wall: bool = is_on_wall()
+	var can_grab_wall: bool = false
+	
+	last_player_collision_debug.position = Vector2.ZERO
+	
+	for i in get_slide_collision_count():
+		var collision: = get_slide_collision(i)
+		var rid: = collision.get_collider_rid()
+		var phys_layers: = PhysicsServer2D.body_get_collision_layer(rid)
+		if phys_layers & grab_phys_layer_mask:
+			last_player_collision_debug.global_position = collision.get_position()
+			can_grab_wall = true
+	
+	var can_grab: bool = grabbable_detector.has_overlapping_areas() or can_grab_wall
+	
 	
 	if Input.is_action_just_pressed("zero_g_grab") and can_grab:
 		velocity = Vector2.ZERO
@@ -27,7 +46,7 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-	if is_on_wall():
+	if touching_wall:
 		velocity = velocity.slide(get_wall_normal())
 	
 	if not velocity.is_zero_approx():
