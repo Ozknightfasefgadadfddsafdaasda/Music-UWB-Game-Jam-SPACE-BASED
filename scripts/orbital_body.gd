@@ -109,10 +109,16 @@ func calc_stable_tan_speed_m(orbit_rad_m : float) -> float:
 	return get_sim_orbital_speed_m(orbit_rad_m)
 
 func calc_distance_km(orbital_body : OrbitalBody) -> float:
-	return px_to_km((self.global_position - orbital_body.global_position).length())
+	return px_to_km(calc_distance_px(orbital_body))
 
 func calc_relative_speed_km(orbital_body : OrbitalBody) -> float:
-	return px_to_km((self.linear_velocity - orbital_body.linear_velocity).length())
+	return px_to_km(calc_relative_speed_px(orbital_body))
+
+func calc_relative_speed_px(orbital_body : OrbitalBody) -> float:
+	return (self.linear_velocity - orbital_body.linear_velocity).length()
+
+func calc_distance_px(orbital_body : OrbitalBody) -> float:
+	return (self.global_position - orbital_body.global_position).length()
 
 ##pos is closing, neg is separating
 func calc_closing_speed_km(orbital_body : OrbitalBody) -> float:

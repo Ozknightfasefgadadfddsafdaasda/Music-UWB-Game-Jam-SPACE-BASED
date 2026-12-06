@@ -7,6 +7,7 @@ enum SHIP_GOAL_DIR { PRO, RET, RAD_IN, RAD_OUT }
 signal new_ship_dir(new_dir : SHIP_GOAL_DIR)
 @warning_ignore("unused_signal")
 signal sas_toggle(state : bool)
+@warning_ignore("unused_signal")
 signal update_ship_info_display(throttle : int, speed_km : int)
 
 var player_ship : OrbitalBody#set from the player on ready
@@ -23,6 +24,8 @@ func _input(event: InputEvent) -> void:
 	if(event.is_action_pressed("escape")):
 		showing_pause = not showing_pause
 		show_pause_menu.emit(showing_pause)
+	if(event.is_action_pressed("interact_orbital")):
+		attempt_dock()
 
 func _ready():
 	create_all_timers()
@@ -42,6 +45,25 @@ func update_tracked_objects():
 	for key in trackedObjects.keys():
 		key.update_text(player_ship)
 
+#endregion
+
+#region DOCKING
+func attempt_dock():
+	if(trackedObjects.keys().size() == 1):
+		for i in trackedObjects.keys():
+			if(can_dock(i)):
+				print("Successful dock!")
+			else:
+				print("Need to be between x and y and y and x")
+	elif(trackedObjects.keys().size() > 1):
+		print("Too many targets selected!")
+	else:
+		print("Cannot dock without target!")
+
+func can_dock(other : TrackedObject) -> bool:
+	player_ship.calc_relative_speed_px(other.orbital_body)
+	player_ship.calc_distance_px(other.orbital_body)
+	return false
 #endregion
 
 #region TIMERS
