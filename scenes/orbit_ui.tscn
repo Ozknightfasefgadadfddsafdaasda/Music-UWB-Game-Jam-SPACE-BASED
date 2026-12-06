@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://c72486mdb5vf2" path="res://scripts/orbit_ui.gd" id="1_0p0rl"]
 [ext_resource type="Texture2D" uid="uid://c75klv2mwb8hc" path="res://assets/prograde.svg" id="1_idwc4"]
+[ext_resource type="Script" uid="uid://cedyxttla7uy" path="res://scripts/docking_label.gd" id="2_4508n"]
 [ext_resource type="Texture2D" uid="uid://chkg6l6h0l1uj" path="res://assets/retrograde.svg" id="2_vbuyp"]
 [ext_resource type="Texture2D" uid="uid://d3o3gj5p6or86" path="res://assets/radial_out.svg" id="3_vbuyp"]
 [ext_resource type="Texture2D" uid="uid://ofo4q3no4w75" path="res://assets/radial_in.svg" id="4_m6xo2"]
 [ext_resource type="Script" uid="uid://bqg6fygv2yacy" path="res://scripts/acceleration_speed.gd" id="6_pas1b"]
+[ext_resource type="Script" uid="uid://cmg7687lxthgf" path="res://scenes/earth_radio_msg.gd" id="7_3ob2f"]
 
 [node name="OrbitUi" type="CanvasLayer" unique_id=999697578]
 script = ExtResource("1_0p0rl")
@@ -57,6 +59,24 @@ layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 1
 
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/Control" unique_id=786046246]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DockingLabel" type="Label" parent="VBoxContainer/Control/CenterContainer" unique_id=2113286524]
+visible = false
+custom_minimum_size = Vector2(1000, 200)
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "WARNING!!! CANNOT DOCK BECAUSE LMFAO"
+horizontal_alignment = 1
+autowrap_mode = 2
+script = ExtResource("2_4508n")
+
 [node name="Panel" type="Panel" parent="VBoxContainer" unique_id=262286789]
 layout_mode = 2
 size_flags_vertical = 3
@@ -105,6 +125,17 @@ icon = ExtResource("4_m6xo2")
 [node name="Control" type="Control" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=235908684]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="EarthRadioMsg" type="RichTextLabel" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer/Control" unique_id=103388769]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scroll_following = true
+vertical_alignment = 2
+script = ExtResource("7_3ob2f")
 
 [node name="Ship stats" type="MarginContainer" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=379309679]
 layout_mode = 2

@@ -14,6 +14,9 @@ var player_ship : OrbitalBody#set from the player on ready
 var trackedObjects : Dictionary[TrackedObject, int]
 const DOCK_DISTANCE_MAX_PX = 600
 const DOCK_REL_SPEED_MAX_PX = 100
+signal docking_display(msg : String, clr : Color, fadeout_time : float)
+var dock_count = 0
+var radio_msg : RichTextLabel
 
 signal play_soundtrack()
 signal change_timer_text(newtext : String)
@@ -27,7 +30,16 @@ func _input(event: InputEvent) -> void:
 		showing_pause = not showing_pause
 		show_pause_menu.emit(showing_pause)
 	if(event.is_action_pressed("interact_orbital")):
-		print(attempt_dock())
+		var dock_result = attempt_dock()
+		var msg = dock_result["msg"]
+		print(msg)
+		if(msg=="Successful dock!"):
+			docking_display.emit(msg,Color.GREEN,0.5)
+			dock_count += 1
+			var docked_obj = dock_result["docked_obj"]
+			load_zero_g_game(dock_count, docked_obj)
+		else:
+			docking_display.emit(msg,Color.DARK_RED,0.5)
 
 func _ready():
 	create_all_timers()
@@ -35,7 +47,19 @@ func _ready():
 func _process(_delta: float) -> void:
 	update_timer_text_display()
 	update_tracked_objects()
-	
+
+#region ZERO_G_GAME
+@warning_ignore("unused_parameter")
+func load_zero_g_game(count : int, docked_obj : TrackedObject):
+	print("try loading succesful docking game")
+	pass
+#endregion
+
+#region RADIO
+func new_radio_msg(msg : String):
+	radio_msg.text += msg
+#endregion
+
 #region TRACKING
 func add_to_tracking(objectToTrack : TrackedObject):
 	trackedObjects[objectToTrack] = 1
@@ -50,20 +74,24 @@ func update_tracked_objects():
 #endregion
 
 #region DOCKING
-func attempt_dock() -> String:
+func attempt_dock() -> Dictionary:
+	var out = Dictionary()
 	if(trackedObjects.keys().size() == 1):
 		for other in trackedObjects.keys():
+			out["docked_obj"] = other
 			var rel_distance_px = player_ship.calc_distance_px(other.orbital_body)
 			var rel_speed_px = player_ship.calc_relative_speed_px(other.orbital_body)
 			if(between(rel_distance_px, 0, DOCK_DISTANCE_MAX_PX) and between(rel_speed_px, 0, DOCK_REL_SPEED_MAX_PX)):
-				return "Successful dock!"
+				out["msg"] =  "Successful dock!"
 			else:
-				return "Too far away from target by %02d km, and going too fast relative to target by %02d km/s" % [OrbitalBody.px_to_km(rel_distance_px-DOCK_DISTANCE_MAX_PX),OrbitalBody.px_to_km(rel_speed_px-DOCK_REL_SPEED_MAX_PX)]
-		return "Untracked target mid dock!"
+				out["msg"] = "Too fast or Too far!"
+				#out["msg"] =  "Too far away from target by %02d km, and going too fast relative to target by %02d km/s" % [OrbitalBody.px_to_km(rel_distance_px-DOCK_DISTANCE_MAX_PX),OrbitalBody.px_to_km(rel_speed_px-DOCK_REL_SPEED_MAX_PX)]
+		out.get_or_add("msg","Untracked target mid dock!")
 	elif(trackedObjects.keys().size() > 1):
-		return "Too many targets selected!"
+		out["msg"] =  "Too many targets selected!"
 	else:
-		return "Cannot dock without target!"
+		out["msg"] = "Cannot dock without target!"
+	return out
 
 ##is x between a and b inclusive (best function lmao)
 func between(x,min_val,max_val):
