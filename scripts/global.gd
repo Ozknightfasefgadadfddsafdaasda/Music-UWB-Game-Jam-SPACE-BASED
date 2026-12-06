@@ -12,6 +12,8 @@ signal update_ship_info_display(throttle : int, speed_km : int)
 
 var player_ship : OrbitalBody#set from the player on ready
 var trackedObjects : Dictionary[TrackedObject, int]
+const DOCK_DISTANCE_MAX_PX = 600
+const DOCK_REL_SPEED_MAX_PX = 100
 
 signal play_soundtrack()
 signal change_timer_text(newtext : String)
@@ -25,7 +27,7 @@ func _input(event: InputEvent) -> void:
 		showing_pause = not showing_pause
 		show_pause_menu.emit(showing_pause)
 	if(event.is_action_pressed("interact_orbital")):
-		attempt_dock()
+		print(attempt_dock())
 
 func _ready():
 	create_all_timers()
@@ -48,22 +50,25 @@ func update_tracked_objects():
 #endregion
 
 #region DOCKING
-func attempt_dock():
+func attempt_dock() -> String:
 	if(trackedObjects.keys().size() == 1):
-		for i in trackedObjects.keys():
-			if(can_dock(i)):
-				print("Successful dock!")
+		for other in trackedObjects.keys():
+			var rel_distance_px = player_ship.calc_distance_px(other.orbital_body)
+			var rel_speed_px = player_ship.calc_relative_speed_px(other.orbital_body)
+			if(between(rel_distance_px, 0, DOCK_DISTANCE_MAX_PX) and between(rel_speed_px, 0, DOCK_REL_SPEED_MAX_PX)):
+				return "Successful dock!"
 			else:
-				print("Need to be between x and y and y and x")
+				return "Too far away from target by: %02d km, and going too fast relative to target by: %02d km/s" % []
+		return "Untracked target mid dock!"
 	elif(trackedObjects.keys().size() > 1):
-		print("Too many targets selected!")
+		return "Too many targets selected!"
 	else:
-		print("Cannot dock without target!")
+		return "Cannot dock without target!"
 
-func can_dock(other : TrackedObject) -> bool:
-	player_ship.calc_relative_speed_px(other.orbital_body)
-	player_ship.calc_distance_px(other.orbital_body)
-	return false
+##is x between a and b inclusive (best function lmao)
+func between(x,min_val,max_val):
+	return x >= min_val and x <= max_val
+
 #endregion
 
 #region TIMERS
