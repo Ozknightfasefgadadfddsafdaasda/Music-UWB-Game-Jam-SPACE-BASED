@@ -34,10 +34,10 @@ script = ExtResource("1_i26rj")
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2052022583]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.356
+anchor_left = 0.342
 anchor_right = 0.813
 anchor_bottom = 0.156
-offset_left = -0.11199951
+offset_left = 16.015991
 offset_right = 0.4239502
 offset_bottom = -0.088005066
 grow_horizontal = 2
