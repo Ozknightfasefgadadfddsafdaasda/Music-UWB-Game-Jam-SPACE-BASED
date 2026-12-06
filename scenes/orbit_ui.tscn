@@ -54,6 +54,7 @@ vertical_alignment = 1
 [node name="Control" type="Control" parent="VBoxContainer" unique_id=15602716]
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 1
 
 [node name="Panel" type="Panel" parent="VBoxContainer" unique_id=262286789]
 layout_mode = 2

@@ -34,6 +34,8 @@ chaseTarget = NodePath("../LineDrawer/Track/playership")
 [node name="LineDrawer" type="Node2D" parent="." unique_id=1913611162]
 script = ExtResource("4_dwbse")
 
+[node name="Line" type="Node2D" parent="LineDrawer" unique_id=803896609]
+
 [node name="Track" type="Node2D" parent="LineDrawer" unique_id=255538878]
 
 [node name="ship" parent="LineDrawer/Track" unique_id=1500435665 instance=ExtResource("2_tlwt5")]
@@ -121,8 +123,6 @@ acc_grav_px = 10.681424
 sim_gravity_N = 1068.1423
 sim_gravity_N_vec = Vector2(-944.0326, -499.73053)
 sim_gravity_GN = 10.681424
-
-[node name="Line" type="Node2D" parent="LineDrawer" unique_id=803896609]
 
 [node name="PauseMenu" parent="." unique_id=2113582021 instance=ExtResource("7_pkg7o")]
 visible = false
