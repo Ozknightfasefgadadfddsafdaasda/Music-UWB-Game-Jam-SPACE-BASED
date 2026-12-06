@@ -19,8 +19,6 @@ func _physics_process(delta: float) -> void:
 	
 	var can_grab: bool = grabbable_detector.has_overlapping_areas() or grabbable_detector.has_overlapping_bodies()
 	
-	print("zero_g debug - can_grab: ", can_grab, "  is_on_wall(): ", is_on_wall())
-	
 	if Input.is_action_just_pressed("zero_g_grab") and can_grab:
 		velocity = Vector2.ZERO
 		
