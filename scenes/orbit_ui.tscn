@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://chkg6l6h0l1uj" path="res://assets/retrograde.svg" id="2_vbuyp"]
 [ext_resource type="Texture2D" uid="uid://d3o3gj5p6or86" path="res://assets/radial_out.svg" id="3_vbuyp"]
 [ext_resource type="Texture2D" uid="uid://ofo4q3no4w75" path="res://assets/radial_in.svg" id="4_m6xo2"]
-[ext_resource type="Script" uid="uid://bgrhhx4ahuu4k" path="res://scenes/acceleration.gd" id="6_4508n"]
-[ext_resource type="Script" uid="uid://cnyrpv31vqytj" path="res://scenes/speed.gd" id="7_3ob2f"]
+[ext_resource type="Script" uid="uid://bgrhhx4ahuu4k" path="res://scripts/acceleration.gd" id="6_4508n"]
+[ext_resource type="Script" uid="uid://cnyrpv31vqytj" path="res://scripts/speed.gd" id="7_3ob2f"]
 
 [node name="OrbitUi" type="CanvasLayer" unique_id=999697578]
 script = ExtResource("1_0p0rl")

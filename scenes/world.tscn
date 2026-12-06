@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://haadkcrk56wg" path="res://scenes/pause_menu.tscn" id="7_pkg7o"]
 [ext_resource type="Script" uid="uid://b521bqkw71wh1" path="res://scripts/pause_menu.gd" id="8_gbfbk"]
 [ext_resource type="PackedScene" uid="uid://yf4i8xn1vnld" path="res://scenes/orbit_ui.tscn" id="9_ioo17"]
-[ext_resource type="Script" uid="uid://cqpq382iq2mgm" path="res://scenes/music_player.gd" id="10_e3hyu"]
+[ext_resource type="Script" uid="uid://cqpq382iq2mgm" path="res://scripts/music_player.gd" id="10_e3hyu"]
 [ext_resource type="AudioStream" uid="uid://ce15ioo7kd8td" path="res://assets/soundtrack_1_edit.mp3" id="10_w7kh3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_036b0"]

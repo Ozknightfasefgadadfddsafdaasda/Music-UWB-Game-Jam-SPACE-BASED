@@ -9,7 +9,7 @@ signal new_ship_dir(new_dir : SHIP_GOAL_DIR)
 signal sas_toggle(state : bool)
 signal update_ship_info_display(throttle : int, speed_km : int)
 
-var player_ship #set from the player on ready
+var player_ship : OrbitalBody#set from the player on ready
 var trackedObjects : Dictionary[TrackedObject, int]
 
 signal play_soundtrack()
