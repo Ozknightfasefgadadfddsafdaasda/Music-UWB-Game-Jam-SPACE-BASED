@@ -8,6 +8,7 @@ signal new_ship_dir(new_dir : SHIP_GOAL_DIR)
 @warning_ignore("unused_signal")
 signal sas_toggle(state : bool)
 
+signal play_soundtrack()
 signal change_timer_text(newtext : String)
 var total_timer: Timer
 var song_start_timer: Timer
@@ -57,4 +58,5 @@ func _on_timer_timeout():
 
 func _on_song_timer_timeout():
 	print("start song")
+	play_soundtrack.emit()
 #endregion
