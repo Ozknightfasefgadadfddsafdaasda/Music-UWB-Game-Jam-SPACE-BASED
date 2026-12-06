@@ -22,7 +22,6 @@ func _physics_process(delta: float) -> void:
 	player_sprite_2d.rotate(PI/2)
 	
 	
-	var touching_wall: bool = is_on_wall()
 	var can_grab_wall: bool = false
 	
 	last_player_collision_debug.position = Vector2.ZERO
@@ -46,7 +45,7 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
-	if touching_wall:
+	if is_on_wall():
 		velocity = velocity.slide(get_wall_normal())
 	
 	if not velocity.is_zero_approx():
