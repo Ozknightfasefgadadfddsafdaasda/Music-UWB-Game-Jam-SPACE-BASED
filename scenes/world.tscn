@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://c8oybdifqutqp" path="res://scripts/orbital_body.gd" id="3_tlwt5"]
 [ext_resource type="Script" uid="uid://db2d7snggjbya" path="res://scripts/chase_camera.gd" id="4_aqk2v"]
 [ext_resource type="Script" uid="uid://bmisi1emp1d2l" path="res://scripts/track.gd" id="4_dwbse"]
-[ext_resource type="Script" uid="uid://datcfrdqlr0to" path="res://scripts/player_ship.gd" id="6_dwbse"]
+[ext_resource type="PackedScene" uid="uid://pk6c6ayrh1t0" path="res://scenes/player_ship2.tscn" id="6_w7kh3"]
 [ext_resource type="PackedScene" uid="uid://haadkcrk56wg" path="res://scenes/pause_menu.tscn" id="7_pkg7o"]
 [ext_resource type="PackedScene" uid="uid://yf4i8xn1vnld" path="res://scenes/orbit_ui.tscn" id="9_ioo17"]
 [ext_resource type="Script" uid="uid://cqpq382iq2mgm" path="res://scripts/music_player.gd" id="10_e3hyu"]
@@ -28,7 +28,7 @@ shape = SubResource("CircleShape2D_036b0")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=889572057 node_paths=PackedStringArray("chaseTarget")]
 position = Vector2(6496, 58)
 script = ExtResource("4_aqk2v")
-chaseTarget = NodePath("../LineDrawer/Track/playership")
+chaseTarget = NodePath("../LineDrawer/Track/PlayerShip")
 
 [node name="LineDrawer" type="Node2D" parent="." unique_id=1913611162]
 script = ExtResource("4_dwbse")
@@ -117,11 +117,9 @@ sim_gravity_N = 177.72556
 sim_gravity_N_vec = Vector2(-177.64279, 5.423392)
 sim_gravity_GN = 1.7772555
 
-[node name="playership" parent="LineDrawer/Track" unique_id=1062083554 instance=ExtResource("2_tlwt5")]
+[node name="PlayerShip" parent="LineDrawer/Track" unique_id=1525662691 instance=ExtResource("6_w7kh3")]
 position = Vector2(14221, 2858)
 inertia = 1.0
-linear_velocity = Vector2(32.661816, -162.5205)
-script = ExtResource("6_dwbse")
 altitude_km = 550.534375
 sim_distance_km = 1450.534375
 sim_orbital_speed_km = 16.577003180241583

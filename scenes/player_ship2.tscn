@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://pk6c6ayrh1t0"]
+
+[ext_resource type="Script" uid="uid://datcfrdqlr0to" path="res://scripts/player_ship.gd" id="2_1bla7"]
+[ext_resource type="Texture2D" uid="uid://05cb5lhp8ihd" path="res://assets/ship2.svg" id="2_l8tc7"]
+[ext_resource type="Texture2D" uid="uid://faae3dnt3chr" path="res://assets/solar.svg" id="3_sdi4g"]
+[ext_resource type="Script" uid="uid://cuhksybn5vq0i" path="res://scripts/ship_ui.gd" id="4_4ubql"]
+[ext_resource type="Texture2D" uid="uid://bl6y70oox6i7q" path="res://assets/edge.svg" id="5_6dnrh"]
+[ext_resource type="Texture2D" uid="uid://dts4pyxfgxpdt" path="res://assets/player_icon.svg" id="6_p4ylp"]
+[ext_resource type="Script" uid="uid://ko3s1s40y5y5" path="res://scripts/ship_icon.gd" id="7_15taw"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f50pn"]
+radius = 34.0
+height = 242.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_doxr8"]
+radius = 42.0
+height = 288.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_doxr8"]
+radius = 406.0788
+
+[node name="PlayerShip" type="RigidBody2D" unique_id=847452682]
+z_index = 1
+inertia = 1.0
+script = ExtResource("2_1bla7")
+altitude_km = -900.0
+altitude_m = -900000.0
+altitude_px = -9000.0
+acc_grav_px = nan
+sim_gravity_N = nan
+sim_gravity_N_vec = Vector2(nan, nan)
+sim_gravity_GN = nan
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1396610839]
+shape = SubResource("CapsuleShape2D_f50pn")
+
+[node name="Ship2" type="Sprite2D" parent="." unique_id=376193012]
+position = Vector2(1, 4)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_l8tc7")
+
+[node name="Solar" type="Sprite2D" parent="." unique_id=2115724737]
+position = Vector2(-109, -5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_sdi4g")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Solar" unique_id=331902574]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_doxr8")
+
+[node name="Solar2" type="Sprite2D" parent="." unique_id=1606651172]
+position = Vector2(108, -6)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_sdi4g")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Solar2" unique_id=616389271]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_doxr8")
+
+[node name="ShipUI" type="Area2D" parent="." unique_id=866232492]
+script = ExtResource("4_4ubql")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShipUI" unique_id=1133034525]
+shape = SubResource("CircleShape2D_doxr8")
+
+[node name="BorderUI" type="Control" parent="ShipUI" unique_id=496699232]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 500.0
+offset_bottom = 500.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ShipUI/BorderUI" unique_id=1411262887]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ShipUI/BorderUI/HBoxContainer" unique_id=33137017]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="ShipUI/BorderUI/HBoxContainer/VBoxContainer" unique_id=1072923945]
+layout_mode = 2
+texture = ExtResource("5_6dnrh")
+
+[node name="Control" type="Control" parent="ShipUI/BorderUI/HBoxContainer/VBoxContainer" unique_id=710301848]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect2" type="TextureRect" parent="ShipUI/BorderUI/HBoxContainer/VBoxContainer" unique_id=770687997]
+layout_mode = 2
+texture = ExtResource("5_6dnrh")
+flip_v = true
+
+[node name="Control" type="Control" parent="ShipUI/BorderUI/HBoxContainer" unique_id=751933870]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="ShipUI/BorderUI/HBoxContainer" unique_id=1184342248]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="ShipUI/BorderUI/HBoxContainer/VBoxContainer2" unique_id=657423587]
+layout_mode = 2
+texture = ExtResource("5_6dnrh")
+flip_h = true
+
+[node name="Control" type="Control" parent="ShipUI/BorderUI/HBoxContainer/VBoxContainer2" unique_id=742828039]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect2" type="TextureRect" parent="ShipUI/BorderUI/HBoxContainer/VBoxContainer2" unique_id=1239770623]
+layout_mode = 2
+texture = ExtResource("5_6dnrh")
+flip_h = true
+flip_v = true
+
+[node name="InfoUI" type="Control" parent="ShipUI" unique_id=1051200978]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 500.0
+offset_top = -500.0
+offset_right = 1500.0
+offset_bottom = 500.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="ShipUI/InfoUI" unique_id=1496956357]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ShipUI/InfoUI/MarginContainer" unique_id=1717712124]
+layout_mode = 2
+
+[node name="InfoLabel" type="RichTextLabel" parent="ShipUI/InfoUI/MarginContainer/VBoxContainer" unique_id=1650468393]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/normal_font_size = 80
+bbcode_enabled = true
+text = "Dist: 10km
+Rel: 0 km/s"
+fit_content = true
+
+[node name="Control2" type="Control" parent="ShipUI/InfoUI/MarginContainer/VBoxContainer" unique_id=612829484]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ShipIcon" type="Sprite2D" parent="." unique_id=1188795900]
+visible = false
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("6_p4ylp")
+script = ExtResource("7_15taw")
+
+[connection signal="mouse_entered" from="ShipUI" to="ShipUI" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="ShipUI" to="ShipUI" method="_on_mouse_exited"]

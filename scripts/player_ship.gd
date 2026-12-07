@@ -10,7 +10,7 @@ var goal_dir : GLOBAL.SHIP_GOAL_DIR = GLOBAL.SHIP_GOAL_DIR.PRO
 var goal_status : bool = false
 const MAX_SHIP_THRUST_GN_EASY = 100
 const MAX_SHIP_THRUST_GN_HARD = 12
-var thrust_gn = MAX_SHIP_THRUST_GN_EASY
+var thrust_gn = MAX_SHIP_THRUST_GN_HARD
 
 func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint():
