@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://cuhksybn5vq0i" path="res://scripts/ship_ui.gd" id="3_4tobq"]
 [ext_resource type="Texture2D" uid="uid://bl6y70oox6i7q" path="res://assets/edge.svg" id="4_tfsc7"]
 [ext_resource type="Texture2D" uid="uid://dqw8d31ntvdbw" path="res://assets/ship_icon.svg" id="5_gudjc"]
-[ext_resource type="Script" uid="uid://ko3s1s40y5y5" path="res://scenes/ship_icon.gd" id="6_7j21i"]
+[ext_resource type="Script" uid="uid://ko3s1s40y5y5" path="res://scripts/ship_icon.gd" id="6_7j21i"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f50pn"]
 radius = 34.0

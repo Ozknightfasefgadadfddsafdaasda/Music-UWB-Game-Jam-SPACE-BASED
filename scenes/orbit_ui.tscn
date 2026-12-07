@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dihelltbj7sat" path="res://assets/warp_filled.svg" id="5_o4dgd"]
 [ext_resource type="Script" uid="uid://bqg6fygv2yacy" path="res://scripts/acceleration_speed.gd" id="6_pas1b"]
 [ext_resource type="Script" uid="uid://cmg7687lxthgf" path="res://scripts/earth_radio_msg.gd" id="7_3ob2f"]
+[ext_resource type="Texture2D" uid="uid://bxt18lkqtxeik" path="res://assets/stop.svg" id="11_o4dgd"]
 
 [node name="OrbitUi" type="CanvasLayer" unique_id=999697578]
 script = ExtResource("1_0p0rl")
@@ -224,28 +225,45 @@ layout_mode = 2
 
 [node name="SASToggle" type="CheckButton" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1816619582]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 text = "turn on SAS"
 
 [node name="Prograde" type="Button" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1987778413]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
 icon = ExtResource("1_idwc4")
+expand_icon = true
 
 [node name="Retrograde" type="Button" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1883466873]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
 icon = ExtResource("2_vbuyp")
+expand_icon = true
 
 [node name="RadialOut" type="Button" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=457360117]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
 icon = ExtResource("3_vbuyp")
+expand_icon = true
 
 [node name="RadialIn" type="Button" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1274988505]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
 icon = ExtResource("4_m6xo2")
+expand_icon = true
+
+[node name="SASStop" type="Button" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1023805531]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+icon = ExtResource("11_o4dgd")
+icon_alignment = 1
+expand_icon = true
 
 [node name="Radio" type="Control" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=235908684]
 layout_mode = 2
