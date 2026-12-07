@@ -6,6 +6,7 @@ var Difficulty_Hard: bool
 
 func _on_exit_settings_pressed() -> void:
 	self.visible = false
+	
 
 
 func _on_normal_difficulty_pressed() -> void:
