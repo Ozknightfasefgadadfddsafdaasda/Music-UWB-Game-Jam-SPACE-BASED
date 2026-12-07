@@ -105,7 +105,7 @@ offset_bottom = 106.0
 grow_horizontal = 0
 grow_vertical = 2
 text = "Hard Difficulty
-Ship thruster is realistc"
+Ship thruster is realistic"
 
 [node name="Soundtrack1Edit" type="AudioStreamPlayer" parent="." unique_id=1868103391]
 stream = ExtResource("3_ji3vv")
