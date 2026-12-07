@@ -46,6 +46,7 @@ signal change_ship_difficulty(is_hard_mode : bool)
 
 var player_ship : OrbitalBody#set from the player on ready
 var trackedObjects : Dictionary[TrackedObject, int]
+signal untrackAll()
 const DOCK_DISTANCE_MAX_PX = 600
 const DOCK_REL_SPEED_MAX_PX = 100
 signal docking_display(msg : String, clr : Color, fadeout_time : float)
@@ -82,6 +83,8 @@ signal zero_g_reload_current_scene_delayed(delay_time: float)
 signal zero_g_load_next_ordered_scene
 signal zero_g_level_finished
 signal zero_g_unload_current_scene
+
+var thrust_total_kmss : float = 0
 
 #Pause Game function
 func _input(event: InputEvent) -> void:
@@ -123,6 +126,8 @@ func _process(_delta: float) -> void:
 
 func ground_hit():
 	print("reload game")
+	clear_all_tracks()
+	get_tree().change_scene_to_file("res://scenes/end_screen_crash.tscn")
 
 #region TIMEWARP
 func toggle_pause_time():
@@ -154,6 +159,7 @@ func toggle_pause_menu():
 @warning_ignore("unused_parameter")
 func load_zero_g_game(count : int, docked_obj : TrackedObject):
 	print("try loading succesful docking game")
+	clear_all_tracks()
 	pass
 #endregion
 
@@ -171,6 +177,11 @@ func new_radio_msg(msg : String, is_from_mc: bool = true):
 #endregion
 
 #region TRACKING
+
+func clear_all_tracks():
+	untrackAll.emit()
+	trackedObjects.clear()
+
 func add_to_tracking(objectToTrack : TrackedObject):
 	trackedObjects[objectToTrack] = 1
 
@@ -239,6 +250,8 @@ func format_time(total_seconds: float) -> String:
 
 func _on_timer_timeout():
 	print("your dead")
+	clear_all_tracks()
+	get_tree().change_scene_to_file("res://scenes/end_screen_timeout.tscn")
 
 func _on_song_timer_timeout():
 	print("start song")

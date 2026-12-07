@@ -12,7 +12,11 @@ var tracked = false
 func _ready() -> void:
 	track = TrackedObject.new(orbital_info,self)
 	GLOBAL.cam_zoom_changed.connect(_on_cam_zoom_changed)
+	GLOBAL.untrackAll.connect(_on_untrackAll)
 	_on_cam_zoom_changed(1)
+
+func _on_untrackAll():
+	tracked = false
 
 func _process(_delta):
 	if ui_enabled and not ui_main_ship:

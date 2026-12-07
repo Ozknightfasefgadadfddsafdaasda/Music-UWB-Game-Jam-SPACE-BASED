@@ -26,8 +26,10 @@ func _physics_process(_delta: float) -> void:
 
 	if goal_status:
 		self.apply_torque(calc_torque(calc_angle_error(goal_dir, local_direction, displacement_px.normalized()))) #angle_error_to_goal
-		
-	self.apply_central_force((throttle/100.0)*thrust_gn*global_front_dir)
+	
+	var thrust_throttled_gn = (throttle/100.0)*thrust_gn
+	GLOBAL.thrust_total_kmss += px_to_km(thrust_throttled_gn)/self.mass
+	self.apply_central_force(thrust_throttled_gn*global_front_dir)
 	#print(OrbitalBody.gn_to_n(throttle*global_front_dir).length())
 
 func calc_angle_error(new_goal_dir : GLOBAL.SHIP_GOAL_DIR, global_front_dir, dir_toward_planet):
