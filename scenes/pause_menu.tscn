@@ -4,7 +4,7 @@
 [ext_resource type="Shader" uid="uid://bosmhce4hqhbm" path="res://scripts/pause_menu.gdshader" id="2_myx47"]
 [ext_resource type="Script" uid="uid://8f8k5bu67u1r" path="res://scripts/v_box_container.gd" id="3_kukqi"]
 [ext_resource type="Script" uid="uid://dpsjq6h76xxsb" path="res://scripts/resume.gd" id="4_5d2l8"]
-[ext_resource type="PackedScene" uid="uid://jwen43vtmisp" path="res://settings_tab.tscn" id="5_7l7mv"]
+[ext_resource type="PackedScene" uid="uid://jwen43vtmisp" path="res://scenes/settings_tab.tscn" id="5_7l7mv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
 shader = ExtResource("2_myx47")

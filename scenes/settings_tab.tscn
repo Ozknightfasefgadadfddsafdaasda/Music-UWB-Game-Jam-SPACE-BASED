@@ -1,11 +1,25 @@
 [gd_scene format=3 uid="uid://jwen43vtmisp"]
 
-[ext_resource type="Script" uid="uid://vkparyw6xdjr" path="res://settings_tab.gd" id="1_qajv2"]
-[ext_resource type="Script" uid="uid://c0kl1ogclrt0m" path="res://Volume.gd" id="1_x5sjh"]
-[ext_resource type="AudioStream" uid="uid://ce15ioo7kd8td" path="res://assets/soundtrack_1_edit.mp3" id="2_jc4sd"]
+[ext_resource type="Script" uid="uid://vkparyw6xdjr" path="res://scripts/settings_tab.gd" id="1_pfdp7"]
+[ext_resource type="Script" uid="uid://c0kl1ogclrt0m" path="res://scripts/Volume.gd" id="2_pfdp7"]
+[ext_resource type="AudioStream" uid="uid://ce15ioo7kd8td" path="res://assets/soundtrack_1_edit.mp3" id="3_ji3vv"]
+
+[sub_resource type="GDScript" id="GDScript_qajv2"]
+script/source = "extends Button
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
 
 [node name="SettingsTab" type="CanvasLayer" unique_id=1511979148]
-script = ExtResource("1_qajv2")
+script = ExtResource("1_pfdp7")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=121291572]
 anchors_preset = 15
@@ -62,14 +76,40 @@ size_flags_vertical = 4
 max_value = 10.0
 step = 0.001
 value = 10.0
-script = ExtResource("1_x5sjh")
+script = ExtResource("2_pfdp7")
 bus_name = "Master"
 
 [node name="Control2" type="Control" parent="MarginContainer/ColorRect/VBoxContainer" unique_id=2036555706]
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="Normal Difficulty" type="Button" parent="MarginContainer/ColorRect/VBoxContainer/Control2" unique_id=187028300]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -4.0
+offset_right = 8.0
+offset_bottom = 4.0
+grow_vertical = 2
+text = "Normal Difficulty
+Ship thruster Is Giga Powerful"
+script = SubResource("GDScript_qajv2")
+
+[node name="Hard Difficulty" type="Button" parent="MarginContainer/ColorRect/VBoxContainer/Control2" unique_id=1605561900]
+layout_mode = 0
+offset_left = 765.0
+offset_top = 52.0
+offset_right = 952.0
+offset_bottom = 106.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "Hard Difficulty
+Ship thruster is realistc"
+
 [node name="Soundtrack1Edit" type="AudioStreamPlayer" parent="." unique_id=1868103391]
-stream = ExtResource("2_jc4sd")
+stream = ExtResource("3_ji3vv")
 
 [connection signal="pressed" from="MarginContainer/ColorRect/VBoxContainer/Exit Settings" to="." method="_on_exit_settings_pressed"]
+[connection signal="pressed" from="MarginContainer/ColorRect/VBoxContainer/Control2/Normal Difficulty" to="." method="_on_normal_difficulty_pressed"]
+[connection signal="pressed" from="MarginContainer/ColorRect/VBoxContainer/Control2/Hard Difficulty" to="." method="_on_hard_difficulty_pressed"]
