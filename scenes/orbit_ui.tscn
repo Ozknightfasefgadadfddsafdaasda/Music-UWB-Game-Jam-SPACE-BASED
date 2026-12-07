@@ -224,16 +224,11 @@ theme_override_constants/margin_bottom = 5
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Panel/MarginContainer" unique_id=468340285]
 layout_mode = 2
 
-[node name="SASToggle" type="CheckButton" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1816619582]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-text = "turn on SAS"
-
 [node name="Prograde" type="Button" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1987778413]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
+tooltip_text = "Points the ship towards velocity"
 icon = ExtResource("1_idwc4")
 expand_icon = true
 
@@ -241,27 +236,31 @@ expand_icon = true
 unique_name_in_owner = true
 custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
+tooltip_text = "Points the ship away from velocity"
 icon = ExtResource("2_vbuyp")
-expand_icon = true
-
-[node name="RadialOut" type="Button" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=457360117]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(70, 0)
-layout_mode = 2
-icon = ExtResource("3_vbuyp")
 expand_icon = true
 
 [node name="RadialIn" type="Button" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1274988505]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
+tooltip_text = "Points the ship toward earth"
 icon = ExtResource("4_m6xo2")
+expand_icon = true
+
+[node name="RadialOut" type="Button" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=457360117]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+tooltip_text = "Points the ship away from earth"
+icon = ExtResource("3_vbuyp")
 expand_icon = true
 
 [node name="SASStop" type="Button" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=1023805531]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
+tooltip_text = "Disables SAS system (allows you to manually set direction with E and Q)"
 icon = ExtResource("11_o4dgd")
 icon_alignment = 1
 expand_icon = true
