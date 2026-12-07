@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dnwq0b1y81x4w"]
+
+[ext_resource type="Script" uid="uid://dpeln6kkgbumc" path="res://scripts/stats.gd" id="1_fh1rq"]
+[ext_resource type="Script" uid="uid://3p1uhx1tcjkk" path="res://scripts/re_start_game.gd" id="1_mfiub"]
+
+[node name="EndScreenFail" type="MarginContainer" unique_id=276587540]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=5448548]
+layout_mode = 2
+
+[node name="People" type="RichTextLabel" parent="VBoxContainer" unique_id=2052022583]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 67
+text = "You Crashed!"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stats" type="RichTextLabel" parent="VBoxContainer" unique_id=356914579]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 46
+text = "You used x deltaV.
+Which used x tons of fuel.
+Which cost x dollars.
+
+...so good job?"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1_fh1rq")
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=429255638]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ReStartGame" type="Button" parent="VBoxContainer" unique_id=1765018788]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 60
+text = "Restart"
+script = ExtResource("1_mfiub")
+
+[node name="Control3" type="Control" parent="VBoxContainer" unique_id=1711104423]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.1
+
+[node name="Control2" type="Control" parent="VBoxContainer" unique_id=799793846]
+layout_mode = 2
+size_flags_vertical = 3
+
+[connection signal="pressed" from="VBoxContainer/ReStartGame" to="VBoxContainer/ReStartGame" method="_on_pressed"]
