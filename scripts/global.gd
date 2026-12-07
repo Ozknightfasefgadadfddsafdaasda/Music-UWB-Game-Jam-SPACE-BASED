@@ -9,6 +9,7 @@ signal new_ship_dir(new_dir : SHIP_GOAL_DIR)
 signal sas_toggle(state : bool)
 @warning_ignore("unused_signal")
 signal update_ship_info_display(throttle : int, speed_km : int)
+signal change_ship_difficulty(is_hard_mode : bool)
 
 var player_ship : OrbitalBody#set from the player on ready
 var trackedObjects : Dictionary[TrackedObject, int]
@@ -94,7 +95,14 @@ func load_zero_g_game(count : int, docked_obj : TrackedObject):
 
 #region RADIO
 func new_radio_msg(msg : String):
-	radio_msg.text += msg
+	if(not radio_msg):
+		print("radio_msg isn't created yet")
+		return
+	radio_msg.push_color(Color.ROYAL_BLUE)
+	radio_msg.add_text("[" + format_time(total_timer.time_left) + "][MISSION CONTROL] ")
+	radio_msg.push_color(Color.WHITE)
+	radio_msg.add_text(msg)
+	radio_msg.pop_all()
 #endregion
 
 #region TRACKING
