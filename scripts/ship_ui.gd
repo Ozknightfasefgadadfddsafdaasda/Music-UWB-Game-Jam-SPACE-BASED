@@ -10,6 +10,8 @@ var tracked = false
 
 func _ready() -> void:
 	track = TrackedObject.new(orbital_info,self)
+	GLOBAL.cam_zoom_changed.connect(_on_cam_zoom_changed)
+	_on_cam_zoom_changed(1)
 
 func _process(_delta):
 	if ui_enabled:
@@ -19,6 +21,11 @@ func _process(_delta):
 		if is_mouse_inside or tracked:
 			GLOBAL.add_to_tracking(track)
 		
+		
+func _on_cam_zoom_changed(to : float):
+	var inv_zoom = Vector2(1.0 / to, 1.0 / to) * 0.07
+	self.scale = inv_zoom
+	
 func _on_mouse_entered() -> void:
 	is_mouse_inside = true
 

@@ -40,7 +40,7 @@ script = ExtResource("4_dwbse")
 [node name="ship" parent="LineDrawer/Track" unique_id=1500435665 instance=ExtResource("2_tlwt5")]
 position = Vector2(7806, -10183)
 inertia = 1.0
-linear_velocity = Vector2(-0.41999534, -163.93362)
+linear_velocity = Vector2(-139.88455, -107.23156)
 script = ExtResource("3_tlwt5")
 altitude_km = 383.07099609375
 sim_distance_km = 1283.07099609375
@@ -60,7 +60,7 @@ sim_gravity_GN = 2.4212449
 [node name="ship2" parent="LineDrawer/Track" unique_id=847452682 instance=ExtResource("2_tlwt5")]
 position = Vector2(19852, -15309)
 inertia = 1.0
-linear_velocity = Vector2(-0.34202954, -153.08823)
+linear_velocity = Vector2(-77.00249, -99.85326)
 script = ExtResource("3_tlwt5")
 altitude_km = 1606.9251953125
 sim_distance_km = 2506.9251953125
@@ -80,7 +80,7 @@ sim_gravity_GN = 0.6342454
 [node name="ship3" parent="LineDrawer/Track" unique_id=800427622 instance=ExtResource("2_tlwt5")]
 position = Vector2(-12249, -94)
 inertia = 1.0
-linear_velocity = Vector2(-0.49327877, -172.96176)
+linear_velocity = Vector2(-1.3843001, 180.38506)
 script = ExtResource("3_tlwt5")
 altitude_km = 324.93604
 sim_distance_km = 1224.936
@@ -100,7 +100,7 @@ sim_gravity_GN = 2.656521
 [node name="ship4" parent="LineDrawer/Track" unique_id=286643570 instance=ExtResource("2_tlwt5")]
 position = Vector2(14969, -457)
 inertia = 1.0
-linear_velocity = Vector2(-0.66596496, -145.59993)
+linear_velocity = Vector2(-4.9784365, -163.06854)
 script = ExtResource("3_tlwt5")
 altitude_km = 597.5974609375
 sim_distance_km = 1497.5974609375
