@@ -40,7 +40,7 @@ script = ExtResource("4_dwbse")
 [node name="ship" parent="LineDrawer/Track" unique_id=1500435665 instance=ExtResource("2_tlwt5")]
 position = Vector2(14832, -38)
 inertia = 1.0
-linear_velocity = Vector2(-1.628268, -257.5252)
+linear_velocity = Vector2(-0.41999534, -163.93362)
 script = ExtResource("3_tlwt5")
 sim_distance_km = 643.2048828125
 sim_orbital_speed_km = 24.89403908551568
@@ -57,7 +57,7 @@ sim_gravity_GN = 1.8119148
 [node name="ship2" parent="LineDrawer/Track" unique_id=847452682 instance=ExtResource("2_tlwt5")]
 position = Vector2(17008, -38)
 inertia = 1.0
-linear_velocity = Vector2(-1.0243182, -220.66179)
+linear_velocity = Vector2(-0.34202954, -153.08823)
 script = ExtResource("3_tlwt5")
 sim_distance_km = 860.804296875
 sim_orbital_speed_km = 21.518788661230346
@@ -74,7 +74,7 @@ sim_gravity_GN = 1.3779434
 [node name="ship3" parent="LineDrawer/Track" unique_id=800427622 instance=ExtResource("2_tlwt5")]
 position = Vector2(13324, -38)
 inertia = 1.0
-linear_velocity = Vector2(-2.5114238, -297.53915)
+linear_velocity = Vector2(-0.49327877, -172.96176)
 script = ExtResource("3_tlwt5")
 sim_distance_km = 492.40537109375
 sim_orbital_speed_km = 28.45172763886642
@@ -91,7 +91,7 @@ sim_gravity_GN = 2.2452633
 [node name="ship4" parent="LineDrawer/Track" unique_id=286643570 instance=ExtResource("2_tlwt5")]
 position = Vector2(18802, -86)
 inertia = 1.0
-linear_velocity = Vector2(-1.7220522, -199.83916)
+linear_velocity = Vector2(-0.66596496, -145.59993)
 script = ExtResource("3_tlwt5")
 sim_distance_km = 1040.2197
 sim_orbital_speed_km = 19.57525781882981
@@ -108,6 +108,7 @@ sim_gravity_GN = 1.1275164
 [node name="playership" parent="LineDrawer/Track" unique_id=1062083554 instance=ExtResource("2_tlwt5")]
 position = Vector2(14221, 2858)
 inertia = 1.0
+linear_velocity = Vector2(32.661816, -162.5205)
 script = ExtResource("6_dwbse")
 sim_distance_km = 610.534375
 sim_orbital_speed_km = 25.551416007622247

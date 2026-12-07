@@ -27,6 +27,8 @@ var total_timer: Timer
 var song_start_timer: Timer
 const TOTAL_TIME = 8*60
 const SONG_TIME = 3*60
+var time_mult = 0
+signal warp_mult_changed(to : int)
 
 #Pause Game function
 func _input(event: InputEvent) -> void:
@@ -64,7 +66,12 @@ func toggle_pause_time():
 	get_tree().paused = not get_tree().paused
 
 func edit_time(by : int):
-	pass
+	time_mult = clamp(time_mult+by,0,6)
+	warp_mult_changed.emit(time_mult)
+	if(time_mult == 0):
+		Engine.time_scale = 1
+	else:
+		Engine.time_scale = 2 * time_mult
 
 func toggle_pause_menu():
 	showing_pause = not showing_pause

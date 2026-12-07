@@ -3,9 +3,13 @@
 [ext_resource type="Script" uid="uid://c72486mdb5vf2" path="res://scripts/orbit_ui.gd" id="1_0p0rl"]
 [ext_resource type="Texture2D" uid="uid://c75klv2mwb8hc" path="res://assets/prograde.svg" id="1_idwc4"]
 [ext_resource type="Script" uid="uid://cedyxttla7uy" path="res://scripts/docking_label.gd" id="2_4508n"]
+[ext_resource type="Script" uid="uid://bkkxyl7yoxwdr" path="res://scenes/panel_2.gd" id="2_l1spm"]
 [ext_resource type="Texture2D" uid="uid://chkg6l6h0l1uj" path="res://assets/retrograde.svg" id="2_vbuyp"]
+[ext_resource type="Texture2D" uid="uid://brifmavwr8pkp" path="res://assets/warp.svg" id="2_yveed"]
 [ext_resource type="Texture2D" uid="uid://d3o3gj5p6or86" path="res://assets/radial_out.svg" id="3_vbuyp"]
+[ext_resource type="Script" uid="uid://dnj8t3rn7sb5w" path="res://scenes/warp_container.gd" id="4_8l2ry"]
 [ext_resource type="Texture2D" uid="uid://ofo4q3no4w75" path="res://assets/radial_in.svg" id="4_m6xo2"]
+[ext_resource type="Texture2D" uid="uid://dihelltbj7sat" path="res://assets/warp_filled.svg" id="5_o4dgd"]
 [ext_resource type="Script" uid="uid://bqg6fygv2yacy" path="res://scripts/acceleration_speed.gd" id="6_pas1b"]
 [ext_resource type="Script" uid="uid://cmg7687lxthgf" path="res://scripts/earth_radio_msg.gd" id="7_3ob2f"]
 
@@ -25,10 +29,128 @@ layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.19
 
+[node name="Panel2" type="Panel" parent="VBoxContainer/HBoxContainer" unique_id=576061066]
+custom_maximum_size = Vector2(286, 88)
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_l1spm")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer/Panel2" unique_id=1026711167]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/Panel2/MarginContainer" unique_id=1963407910]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/Panel2/MarginContainer/HBoxContainer" unique_id=490728960]
+custom_maximum_size = Vector2(42.855, -1)
+layout_mode = 2
+texture = ExtResource("2_yveed")
+stretch_mode = 3
+
+[node name="TextureRect2" type="TextureRect" parent="VBoxContainer/HBoxContainer/Panel2/MarginContainer/HBoxContainer" unique_id=1804352361]
+custom_maximum_size = Vector2(42.855, -1)
+layout_mode = 2
+texture = ExtResource("2_yveed")
+stretch_mode = 3
+
+[node name="TextureRect3" type="TextureRect" parent="VBoxContainer/HBoxContainer/Panel2/MarginContainer/HBoxContainer" unique_id=1988270523]
+custom_maximum_size = Vector2(42.855, -1)
+layout_mode = 2
+texture = ExtResource("2_yveed")
+stretch_mode = 3
+
+[node name="TextureRect4" type="TextureRect" parent="VBoxContainer/HBoxContainer/Panel2/MarginContainer/HBoxContainer" unique_id=656435244]
+custom_maximum_size = Vector2(42.855, -1)
+layout_mode = 2
+texture = ExtResource("2_yveed")
+stretch_mode = 3
+
+[node name="TextureRect5" type="TextureRect" parent="VBoxContainer/HBoxContainer/Panel2/MarginContainer/HBoxContainer" unique_id=1786074891]
+custom_maximum_size = Vector2(42.855, -1)
+layout_mode = 2
+texture = ExtResource("2_yveed")
+stretch_mode = 3
+
+[node name="TextureRect6" type="TextureRect" parent="VBoxContainer/HBoxContainer/Panel2/MarginContainer/HBoxContainer" unique_id=845528751]
+custom_maximum_size = Vector2(42.855, -1)
+layout_mode = 2
+texture = ExtResource("2_yveed")
+stretch_mode = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/HBoxContainer/Panel2" unique_id=369129512]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="WarpContainer" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/Panel2/MarginContainer2" unique_id=606952286]
+layout_mode = 2
+alignment = 1
+script = ExtResource("4_8l2ry")
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/Panel2/MarginContainer2/WarpContainer" unique_id=1873249621]
+modulate = Color(1, 1, 1, 0)
+custom_maximum_size = Vector2(42.855, -1)
+layout_mode = 2
+texture = ExtResource("5_o4dgd")
+stretch_mode = 3
+
+[node name="TextureRect2" type="TextureRect" parent="VBoxContainer/HBoxContainer/Panel2/MarginContainer2/WarpContainer" unique_id=1570423584]
+modulate = Color(1, 1, 1, 0)
+custom_maximum_size = Vector2(42.855, -1)
+layout_mode = 2
+texture = ExtResource("5_o4dgd")
+stretch_mode = 3
+
+[node name="TextureRect3" type="TextureRect" parent="VBoxContainer/HBoxContainer/Panel2/MarginContainer2/WarpContainer" unique_id=591013891]
+modulate = Color(1, 1, 1, 0)
+custom_maximum_size = Vector2(42.855, -1)
+layout_mode = 2
+texture = ExtResource("5_o4dgd")
+stretch_mode = 3
+
+[node name="TextureRect4" type="TextureRect" parent="VBoxContainer/HBoxContainer/Panel2/MarginContainer2/WarpContainer" unique_id=1208487443]
+modulate = Color(1, 1, 1, 0)
+custom_maximum_size = Vector2(42.855, -1)
+layout_mode = 2
+texture = ExtResource("5_o4dgd")
+stretch_mode = 3
+
+[node name="TextureRect5" type="TextureRect" parent="VBoxContainer/HBoxContainer/Panel2/MarginContainer2/WarpContainer" unique_id=1767785635]
+modulate = Color(1, 1, 1, 0)
+custom_maximum_size = Vector2(42.855, -1)
+layout_mode = 2
+texture = ExtResource("5_o4dgd")
+stretch_mode = 3
+
+[node name="TextureRect6" type="TextureRect" parent="VBoxContainer/HBoxContainer/Panel2/MarginContainer2/WarpContainer" unique_id=679078901]
+modulate = Color(1, 1, 1, 0)
+custom_maximum_size = Vector2(42.855, -1)
+layout_mode = 2
+texture = ExtResource("5_o4dgd")
+stretch_mode = 3
+
 [node name="Control" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=582088728]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 3.0
+size_flags_stretch_ratio = 2.0
 
 [node name="Panel" type="Panel" parent="VBoxContainer/HBoxContainer" unique_id=599625853]
 layout_mode = 2
