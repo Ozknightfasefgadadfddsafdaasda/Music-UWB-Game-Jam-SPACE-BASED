@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://bl6y70oox6i7q" path="res://assets/edge.svg" id="5_6dnrh"]
 [ext_resource type="Texture2D" uid="uid://dts4pyxfgxpdt" path="res://assets/player_icon.svg" id="6_p4ylp"]
 [ext_resource type="Script" uid="uid://ko3s1s40y5y5" path="res://scripts/ship_icon.gd" id="7_15taw"]
+[ext_resource type="Texture2D" uid="uid://c25cqo813e8s8" path="res://assets/atmo_effect_1.svg" id="8_4ubql"]
+[ext_resource type="Script" uid="uid://das4xp6oawhet" path="res://scripts/atmoeffect.gd" id="8_6dnrh"]
+[ext_resource type="Texture2D" uid="uid://csdyl8t738do7" path="res://assets/atmo_effect_2.svg" id="9_6dnrh"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f50pn"]
 radius = 34.0
@@ -21,6 +24,8 @@ radius = 406.0788
 
 [node name="PlayerShip" type="RigidBody2D" unique_id=847452682]
 z_index = 1
+collision_layer = 3
+collision_mask = 3
 inertia = 1.0
 script = ExtResource("2_1bla7")
 altitude_km = -900.0
@@ -177,6 +182,21 @@ visible = false
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("6_p4ylp")
 script = ExtResource("7_15taw")
+
+[node name="atmoeffect" type="Node2D" parent="." unique_id=716864338]
+visible = false
+script = ExtResource("8_6dnrh")
+
+[node name="Node2D" type="Node2D" parent="atmoeffect" unique_id=2121125433]
+position = Vector2(-100, 0)
+
+[node name="AtmoEffect1" type="Sprite2D" parent="atmoeffect/Node2D" unique_id=1460491864]
+position = Vector2(-8, 6)
+texture = ExtResource("8_4ubql")
+
+[node name="AtmoEffect2" type="Sprite2D" parent="atmoeffect/Node2D" unique_id=940997549]
+position = Vector2(-48, -27)
+texture = ExtResource("9_6dnrh")
 
 [connection signal="mouse_entered" from="ShipUI" to="ShipUI" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="ShipUI" to="ShipUI" method="_on_mouse_exited"]

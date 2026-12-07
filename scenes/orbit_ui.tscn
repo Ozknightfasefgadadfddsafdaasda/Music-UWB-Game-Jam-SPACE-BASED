@@ -282,6 +282,7 @@ vertical_alignment = 2
 script = ExtResource("7_3ob2f")
 
 [node name="Ship stats" type="MarginContainer" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=379309679]
+visible = false
 layout_mode = 2
 
 [node name="Acceleration Speed" type="Label" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer/Ship stats" unique_id=1167943081]

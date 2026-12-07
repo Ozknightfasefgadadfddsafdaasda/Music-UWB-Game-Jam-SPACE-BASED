@@ -68,6 +68,7 @@ signal lock_ship_rotation(to : bool)
 var space_pause : bool = false
 var settings_tab_visible : bool = false
 signal toggle_setting_visibility(to : bool)
+signal atmo_state_changed(inside : bool)
 
 var in_zero_g_game := false
 
@@ -119,6 +120,9 @@ func _process(_delta: float) -> void:
 		return
 	update_timer_text_display()
 	update_tracked_objects()
+
+func ground_hit():
+	print("reload game")
 
 #region TIMEWARP
 func toggle_pause_time():

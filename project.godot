@@ -130,6 +130,7 @@ debug_reload_scene={
 
 [layer_names]
 
+2d_physics/layer_2="atmo"
 2d_physics/layer_5="zero_g_wall"
 2d_physics/layer_6="zero_g_grabbable"
 2d_physics/layer_7="zero_g_hazard"

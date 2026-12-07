@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://csvurvt1860sv"]
 
 [ext_resource type="Texture2D" uid="uid://ebydpd3tvki1" path="res://assets/planet.svg" id="1_fj7yv"]
+[ext_resource type="Script" uid="uid://chh7xoyfm66eg" path="res://scripts/atmosphere.gd" id="2_e3hyu"]
+[ext_resource type="Script" uid="uid://bhayx2fhfbysi" path="res://scripts/zero_g_scripts/ground.gd" id="2_q5onr"]
 [ext_resource type="PackedScene" uid="uid://jlgr2852mgra" path="res://scenes/ship.tscn" id="2_tlwt5"]
 [ext_resource type="Script" uid="uid://c8oybdifqutqp" path="res://scripts/orbital_body.gd" id="3_tlwt5"]
 [ext_resource type="Script" uid="uid://db2d7snggjbya" path="res://scripts/chase_camera.gd" id="4_aqk2v"]
@@ -14,6 +16,12 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_036b0"]
 radius = 9000.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_q5onr"]
+radius = 10967.001
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w7kh3"]
+radius = 9174.698
+
 [node name="World" type="Node2D" unique_id=180386370]
 
 [node name="Planet2" type="StaticBody2D" parent="." unique_id=1490444623]
@@ -22,8 +30,33 @@ radius = 9000.0
 scale = Vector2(5.335, 5.335)
 texture = ExtResource("1_fj7yv")
 
+[node name="sky" type="Sprite2D" parent="Planet2" unique_id=1213006612]
+modulate = Color(0.35898855, 0.99999994, 0.9357898, 0.19215687)
+scale = Vector2(6.5, 6.5)
+texture = ExtResource("1_fj7yv")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Planet2" unique_id=1791877557]
 shape = SubResource("CircleShape2D_036b0")
+
+[node name="Atmosphere" type="Area2D" parent="Planet2" unique_id=332925680]
+collision_layer = 2
+collision_mask = 2
+linear_damp_space_override = 1
+linear_damp = 0.01
+script = ExtResource("2_e3hyu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet2/Atmosphere" unique_id=1110410558]
+shape = SubResource("CircleShape2D_q5onr")
+
+[node name="Ground" type="Area2D" parent="Planet2" unique_id=955307429]
+collision_layer = 2
+collision_mask = 2
+linear_damp_space_override = 1
+linear_damp = 0.01
+script = ExtResource("2_q5onr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet2/Ground" unique_id=737835865]
+shape = SubResource("CircleShape2D_w7kh3")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=889572057 node_paths=PackedStringArray("chaseTarget")]
 position = Vector2(6496, 58)
@@ -146,3 +179,7 @@ script = ExtResource("10_e3hyu")
 [node name="Soundtrack1" type="AudioStreamPlayer" parent="MusicPlayer" unique_id=159248458]
 unique_name_in_owner = true
 stream = ExtResource("10_w7kh3")
+
+[connection signal="body_entered" from="Planet2/Atmosphere" to="Planet2/Atmosphere" method="_on_body_entered"]
+[connection signal="body_exited" from="Planet2/Atmosphere" to="Planet2/Atmosphere" method="_on_body_exited"]
+[connection signal="body_entered" from="Planet2/Ground" to="Planet2/Ground" method="_on_body_entered"]
