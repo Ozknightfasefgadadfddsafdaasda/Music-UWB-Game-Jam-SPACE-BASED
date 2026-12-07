@@ -6,23 +6,24 @@ var showing_pause = false
 
 #Array for the Log
 var RadioIntro = [
-	"Mission Control: Temis GET UP!!",
+	"Temis GET UP!!",
 	"It seems that the starx sattelites (No correlation) are beginning to create the problem we feared most",
 	"KESSLER SYNDROME!",
-	"Your sector is about to be hit by a group of floating debris that launched 30 years ago that just collided together",
-	"Radio connection has been cutoff to the space stations",
-	"You're the only ship in the sector",
-	"Go get the others in the space stations",
-	"Go to the Cockpit and get as many survivors out of there as you can!"
+	"Your sector is about to be hit by a group of floating debris that launched 30 years ago",
+	"Our space stations cannot evacuate themselves fast enough",
+	"...And you're the only ship in the sector",
+	"Retrieve the others from the space stations",
+	"Go to your cockpit. Dock with the stations.",
+	"And get as many survivors out of there as you can!"
 ]
 var RadioMidGame = [
 	"It seems that many sectors have had the same problems with sattelites exploding",
 	"You can see far out in the distance all the sattelites coming down like stars",
-	"We thought this couldve happened but we thought we had a few years before Full Kessler",
-	"Something sped up this process we dont know what yet we are trying to figure it out",
+	"We thought this could've happened but we thought we had a few years before Full Kessler",
+	"Something sped up this process. We don't know the cause but we are trying to figure it out",
 	"Get as many as you can on your ship than deploy the launch module",
 	"Your ship wont survive reentry without detatching the boosters",
-	"We'll keep you posted go do your job",
+	"We'll keep you posted, go do your job",
 ]
 var RadioEndGame = [
 	"Temis To Mission Control: My Launch Module Computer is damaged.",
@@ -139,12 +140,13 @@ func load_zero_g_game(count : int, docked_obj : TrackedObject):
 #endregion
 
 #region RADIO
-func new_radio_msg(msg : String):
+func new_radio_msg(msg : String, is_from_mc: bool = true):
 	if(not radio_msg):
 		print("radio_msg isn't created yet")
 		return
-	radio_msg.push_color(Color.ROYAL_BLUE)
-	radio_msg.add_text("[" + format_time(total_timer.time_left) + "][MISSION CONTROL] ")
+	if is_from_mc:
+		radio_msg.push_color(Color.ROYAL_BLUE)
+		radio_msg.add_text("[" + format_time(total_timer.time_left) + "][MISSION CONTROL] ")
 	radio_msg.push_color(Color.WHITE)
 	radio_msg.add_text(msg)
 	radio_msg.pop_all()
