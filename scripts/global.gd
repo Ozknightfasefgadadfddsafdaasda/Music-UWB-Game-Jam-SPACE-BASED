@@ -30,8 +30,12 @@ const SONG_TIME = 3*60
 var time_mult = 0
 signal warp_mult_changed(to : int)
 
+var in_zero_g_game = false
+
 #Pause Game function
 func _input(event: InputEvent) -> void:
+	if in_zero_g_game:
+		return
 	if(event.is_action_pressed("escape")):
 		toggle_pause_menu()
 		toggle_pause_time()
@@ -58,6 +62,8 @@ func _ready():
 	create_all_timers()
 
 func _process(_delta: float) -> void:
+	if in_zero_g_game:
+		return
 	update_timer_text_display()
 	update_tracked_objects()
 

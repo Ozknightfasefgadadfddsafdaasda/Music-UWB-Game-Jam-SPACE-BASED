@@ -55,6 +55,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="Settings_Canvas" parent="." unique_id=216176343 instance=ExtResource("3_2wh52")]
+visible = false
 
 [connection signal="pressed" from="VBoxContainer/StartGame" to="VBoxContainer/StartGame" method="_on_pressed"]
 [connection signal="pressed" from="VBoxContainer/Settings" to="VBoxContainer/Settings" method="_on_pressed"]
