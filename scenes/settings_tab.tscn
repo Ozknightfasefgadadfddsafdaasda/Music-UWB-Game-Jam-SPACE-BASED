@@ -19,11 +19,12 @@ theme_override_constants/margin_right = 100
 theme_override_constants/margin_bottom = 100
 
 [node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=1880549727]
-custom_minimum_size = Vector2(700, 400)
+custom_minimum_size = Vector2(500, 0)
+custom_maximum_size = Vector2(500, -1)
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 6
 size_flags_vertical = 3
-color = Color(0.08792319, 6.4495207e-06, 0.50527394, 1)
+color = Color(0.117567204, 0.11930353, 0.3696389, 0.19215687)
 metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ColorRect" unique_id=1454360292]
@@ -42,12 +43,18 @@ size_flags_vertical = 3
 size_flags_stretch_ratio = 0.57
 
 [node name="Exit Settings" type="Button" parent="MarginContainer/ColorRect/VBoxContainer" unique_id=1803897488]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(300, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 text = "Exit Settings"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/ColorRect/VBoxContainer" unique_id=987745680]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_horizontal = 4
+size_flags_vertical = 6
 
 [node name="Label" type="Label" parent="MarginContainer/ColorRect/VBoxContainer/HBoxContainer" unique_id=231567530]
 layout_mode = 2
@@ -65,36 +72,35 @@ value = 10.0
 script = ExtResource("2_pfdp7")
 bus_name = "Master"
 
-[node name="Control2" type="Control" parent="MarginContainer/ColorRect/VBoxContainer" unique_id=2036555706]
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/ColorRect/VBoxContainer" unique_id=804224571]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Normal Difficulty" type="Button" parent="MarginContainer/ColorRect/VBoxContainer/Control2" unique_id=187028300]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -4.0
-offset_right = 8.0
-offset_bottom = 4.0
-grow_vertical = 2
-text = "Normal Difficulty
-Ship thruster Is Giga Powerful"
+[node name="Control" type="Control" parent="MarginContainer/ColorRect/VBoxContainer/HBoxContainer2" unique_id=1008825890]
+layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="Hard Difficulty" type="Button" parent="MarginContainer/ColorRect/VBoxContainer/Control2" unique_id=1605561900]
-layout_mode = 0
-offset_left = 765.0
-offset_top = 52.0
-offset_right = 952.0
-offset_bottom = 106.0
-grow_horizontal = 0
-grow_vertical = 2
+[node name="Normal Difficulty" type="Button" parent="MarginContainer/ColorRect/VBoxContainer/HBoxContainer2" unique_id=187028300]
+custom_maximum_size = Vector2(-1, 100)
+layout_mode = 2
+text = "Normal Difficulty
+Ship thruster is Giga Powerful"
+
+[node name="Hard Difficulty" type="Button" parent="MarginContainer/ColorRect/VBoxContainer/HBoxContainer2" unique_id=1605561900]
+custom_maximum_size = Vector2(-1, 100)
+layout_mode = 2
 text = "Hard Difficulty
 Ship thruster is realistic"
+
+[node name="Control2" type="Control" parent="MarginContainer/ColorRect/VBoxContainer/HBoxContainer2" unique_id=2036555706]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="Soundtrack1Edit" type="AudioStreamPlayer" parent="." unique_id=1868103391]
 stream = ExtResource("3_ji3vv")
 
 [connection signal="pressed" from="MarginContainer/ColorRect/VBoxContainer/Exit Settings" to="." method="_on_exit_settings_pressed"]
-[connection signal="pressed" from="MarginContainer/ColorRect/VBoxContainer/Control2/Normal Difficulty" to="." method="_on_normal_difficulty_pressed"]
-[connection signal="pressed" from="MarginContainer/ColorRect/VBoxContainer/Control2/Hard Difficulty" to="." method="_on_hard_difficulty_pressed"]
+[connection signal="pressed" from="MarginContainer/ColorRect/VBoxContainer/HBoxContainer2/Normal Difficulty" to="." method="_on_normal_difficulty_pressed"]
+[connection signal="pressed" from="MarginContainer/ColorRect/VBoxContainer/HBoxContainer2/Hard Difficulty" to="." method="_on_hard_difficulty_pressed"]
