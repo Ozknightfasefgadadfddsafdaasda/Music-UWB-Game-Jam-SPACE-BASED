@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://jwen43vtmisp"]
 
+[ext_resource type="Script" uid="uid://vkparyw6xdjr" path="res://settings_tab.gd" id="1_qajv2"]
 [ext_resource type="Script" uid="uid://c0kl1ogclrt0m" path="res://Volume.gd" id="1_x5sjh"]
 [ext_resource type="AudioStream" uid="uid://ce15ioo7kd8td" path="res://assets/soundtrack_1_edit.mp3" id="2_jc4sd"]
 
 [node name="SettingsTab" type="CanvasLayer" unique_id=1511979148]
+script = ExtResource("1_qajv2")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=121291572]
 anchors_preset = 15
@@ -39,6 +41,10 @@ layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.57
 
+[node name="Exit Settings" type="Button" parent="MarginContainer/ColorRect/VBoxContainer" unique_id=1803897488]
+layout_mode = 2
+text = "Exit Settings"
+
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/ColorRect/VBoxContainer" unique_id=987745680]
 layout_mode = 2
 size_flags_vertical = 3
@@ -65,4 +71,5 @@ size_flags_vertical = 3
 
 [node name="Soundtrack1Edit" type="AudioStreamPlayer" parent="." unique_id=1868103391]
 stream = ExtResource("2_jc4sd")
-autoplay = true
+
+[connection signal="pressed" from="MarginContainer/ColorRect/VBoxContainer/Exit Settings" to="." method="_on_exit_settings_pressed"]
