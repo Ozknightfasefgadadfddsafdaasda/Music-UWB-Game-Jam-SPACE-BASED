@@ -107,6 +107,9 @@ static func m_to_px(value_m : float) -> float:
 static func m_to_px_vec(value_m : Vector2):
 	return value_m / DISTANCE_SCALAR
 
+static func px_to_m_vec(value_px : Vector2):
+	return value_px * DISTANCE_SCALAR
+
 static func px_to_m(value_px : float) -> float:
 	return value_px * DISTANCE_SCALAR
 
@@ -120,6 +123,9 @@ func calc_grav_N(_displacement_px : Vector2) -> Vector2:
 
 static func n_to_gn(value_N : Vector2) -> Vector2: #godot N are mass(kg) * px/s², while real life N are mass(kg) * m/s²
 	return m_to_px_vec(value_N)
+
+static func gn_to_n(value_gn : Vector2) -> Vector2:
+	return px_to_m_vec(value_gn)
 	
 func calc_stable_tan_speed_m(orbit_rad_m : float) -> float:
 	return get_sim_orbital_speed_m(orbit_rad_m)

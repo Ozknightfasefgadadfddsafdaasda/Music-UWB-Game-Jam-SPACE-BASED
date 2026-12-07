@@ -9,6 +9,7 @@ signal new_ship_dir(new_dir : SHIP_GOAL_DIR)
 signal sas_toggle(state : bool)
 @warning_ignore("unused_signal")
 signal update_ship_info_display(throttle : int, speed_km : int)
+@warning_ignore("unused_signal")
 signal change_ship_difficulty(is_hard_mode : bool)
 
 var player_ship : OrbitalBody#set from the player on ready
@@ -31,7 +32,14 @@ const SONG_TIME = 3*60
 var time_mult = 0
 signal warp_mult_changed(to : int)
 
-var in_zero_g_game = false
+var space_pause : bool = false
+var settings_tab_visible : bool = false
+signal toggle_setting_visibility(to : bool)
+
+var in_zero_g_game := false
+
+var cam_zoom : float = 1.0
+signal cam_zoom_changed(to : float)
 
 #Pause Game function
 func _input(event: InputEvent) -> void:
@@ -39,12 +47,16 @@ func _input(event: InputEvent) -> void:
 		return
 	if(event.is_action_pressed("escape")):
 		toggle_pause_menu()
+		if(settings_tab_visible):
+			toggle_setting_visibility.emit(false)
 	if(event.is_action_pressed("hasten_time")):
 		edit_time(1)
 	if(event.is_action_pressed("slow_time")):
 		edit_time(-1)
 	if(event.is_action_pressed("pause") && not showing_pause):
+		space_pause = not space_pause
 		toggle_pause_time()
+		
 	if(event.is_action_pressed("interact_orbital")):
 		var dock_result = attempt_dock()
 		var msg = dock_result["msg"]
@@ -83,6 +95,8 @@ func toggle_pause_menu():
 	showing_pause = not showing_pause
 	if(showing_pause):
 		get_tree().paused = true
+	else:
+		get_tree().paused = space_pause
 	show_pause_menu.emit(showing_pause)
 #endregion
 

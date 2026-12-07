@@ -10,3 +10,4 @@ func _on_pause_menu_signal(status : bool):
 
 func _on_button_settings_pressed() -> void:
 	settings_tab.visible = true
+	GLOBAL.settings_tab_visible = true

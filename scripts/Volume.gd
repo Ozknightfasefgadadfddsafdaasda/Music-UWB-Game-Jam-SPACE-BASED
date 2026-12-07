@@ -13,9 +13,5 @@ func _ready() -> void:
 			AudioServer.get_bus_volume_db(bus_index)
 	)
 
-func _on_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_db(bus_index,linear_to_db(value))
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_value_changed(to: float) -> void:
+	AudioServer.set_bus_volume_db(bus_index,linear_to_db(to))

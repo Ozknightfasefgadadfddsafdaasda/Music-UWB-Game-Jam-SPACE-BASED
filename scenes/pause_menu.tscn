@@ -2,26 +2,12 @@
 
 [ext_resource type="Script" uid="uid://b521bqkw71wh1" path="res://scripts/pause_menu.gd" id="1_n87rw"]
 [ext_resource type="Shader" uid="uid://bosmhce4hqhbm" path="res://scripts/pause_menu.gdshader" id="2_myx47"]
-[ext_resource type="Script" uid="uid://8f8k5bu67u1r" path="res://scripts/v_box_container.gd" id="3_kukqi"]
 [ext_resource type="Script" uid="uid://dpsjq6h76xxsb" path="res://scripts/resume.gd" id="4_5d2l8"]
 [ext_resource type="PackedScene" uid="uid://jwen43vtmisp" path="res://scenes/settings_tab.tscn" id="5_7l7mv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
 shader = ExtResource("2_myx47")
 shader_parameter/lod = 0.8470000402325
-
-[sub_resource type="GDScript" id="GDScript_5d2l8"]
-script/source = "extends Button
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
 
 [sub_resource type="Animation" id="Animation_kukqi"]
 length = 0.001
@@ -98,7 +84,6 @@ theme_override_constants/margin_bottom = 20
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-script = ExtResource("3_kukqi")
 
 [node name="Resume" type="Button" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=1905730491]
 layout_mode = 2
@@ -115,7 +100,6 @@ size_flags_vertical = 6
 [node name="Settings" type="Button" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=442284491]
 layout_mode = 2
 text = "Settings"
-script = SubResource("GDScript_5d2l8")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect" unique_id=715204245]
 libraries/ = SubResource("AnimationLibrary_kukqi")

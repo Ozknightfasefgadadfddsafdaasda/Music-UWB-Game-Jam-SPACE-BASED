@@ -4,20 +4,6 @@
 [ext_resource type="Script" uid="uid://c0kl1ogclrt0m" path="res://scripts/Volume.gd" id="2_pfdp7"]
 [ext_resource type="AudioStream" uid="uid://ce15ioo7kd8td" path="res://assets/soundtrack_1_edit.mp3" id="3_ji3vv"]
 
-[sub_resource type="GDScript" id="GDScript_qajv2"]
-script/source = "extends Button
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
-
 [node name="SettingsTab" type="CanvasLayer" unique_id=1511979148]
 script = ExtResource("1_pfdp7")
 
@@ -94,7 +80,6 @@ offset_bottom = 4.0
 grow_vertical = 2
 text = "Normal Difficulty
 Ship thruster Is Giga Powerful"
-script = SubResource("GDScript_qajv2")
 
 [node name="Hard Difficulty" type="Button" parent="MarginContainer/ColorRect/VBoxContainer/Control2" unique_id=1605561900]
 layout_mode = 0

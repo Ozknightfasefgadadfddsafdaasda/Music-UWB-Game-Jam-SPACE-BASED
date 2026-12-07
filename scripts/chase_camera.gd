@@ -28,7 +28,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _zoom_camera(zoom_factor: float) -> void:
 	var new_zoom: Vector2 = zoom * zoom_factor
 	new_zoom = new_zoom.clamp(Vector2(zoom_min, zoom_min), Vector2(zoom_max, zoom_max))
-	
+	GLOBAL.cam_zoom = new_zoom.x #x and y are always equal ;-;
+	GLOBAL.cam_zoom_changed.emit(new_zoom.x)
 	if(chaseTarget):
 		zoom = new_zoom
 	else:

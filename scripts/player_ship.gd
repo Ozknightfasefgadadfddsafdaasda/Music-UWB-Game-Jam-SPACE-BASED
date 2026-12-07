@@ -8,6 +8,9 @@ var throttle = 0
 @export var max_throttle = 100
 var goal_dir : GLOBAL.SHIP_GOAL_DIR = GLOBAL.SHIP_GOAL_DIR.PRO
 var goal_status : bool = false
+const MAX_SHIP_THRUST_GN_EASY = 100
+const MAX_SHIP_THRUST_GN_HARD = 12
+var thrust_gn = MAX_SHIP_THRUST_GN_EASY
 
 func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint():
@@ -24,7 +27,8 @@ func _physics_process(_delta: float) -> void:
 	if goal_status:
 		self.apply_torque(calc_torque(calc_angle_error(goal_dir, local_direction, displacement_px.normalized()))) #angle_error_to_goal
 		
-	self.apply_central_force(throttle*global_front_dir)
+	self.apply_central_force((throttle/100.0)*thrust_gn*global_front_dir)
+	#print(OrbitalBody.gn_to_n(throttle*global_front_dir).length())
 
 func calc_angle_error(new_goal_dir : GLOBAL.SHIP_GOAL_DIR, global_front_dir, dir_toward_planet):
 	
@@ -76,6 +80,13 @@ func _ready() -> void:
 	GLOBAL.new_ship_dir.connect(_on_ship_dir_target_change)
 	GLOBAL.sas_toggle.connect(_on_sas_toggle)
 	self.find_child("ShipUI").ui_enabled = false
+	GLOBAL.change_ship_difficulty.connect(_on_diffiuclty_change)
+
+func _on_diffiuclty_change(to : bool):
+	if(to):
+		thrust_gn = MAX_SHIP_THRUST_GN_HARD
+	else:
+		thrust_gn = MAX_SHIP_THRUST_GN_EASY
 
 func _on_ship_dir_target_change(new_dir : GLOBAL.SHIP_GOAL_DIR) -> void:
 	goal_dir = new_dir

@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://yf4i8xn1vnld" path="res://scenes/orbit_ui.tscn" id="9_ioo17"]
 [ext_resource type="Script" uid="uid://cqpq382iq2mgm" path="res://scripts/music_player.gd" id="10_e3hyu"]
 [ext_resource type="AudioStream" uid="uid://ce15ioo7kd8td" path="res://assets/soundtrack_1_edit.mp3" id="10_w7kh3"]
-[ext_resource type="Script" uid="uid://dlpamu74itytu" path="res://scripts/orbit_line.gd" id="11_e3hyu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_036b0"]
 radius = 84.0
@@ -39,99 +38,99 @@ script = ExtResource("4_dwbse")
 [node name="Track" type="Node2D" parent="LineDrawer" unique_id=255538878]
 
 [node name="ship" parent="LineDrawer/Track" unique_id=1500435665 instance=ExtResource("2_tlwt5")]
-position = Vector2(14832, -38)
+position = Vector2(7806, -10183)
 inertia = 1.0
 linear_velocity = Vector2(-0.41999534, -163.93362)
 script = ExtResource("3_tlwt5")
-altitude_km = 643.2048828125
-sim_distance_km = 1483.2048828125
-sim_orbital_speed_km = 16.39341601707453
-altitude_m = 643204.8828125
-sim_distance_m = 1483204.8828125
-sim_orbital_speed_m = 16393.416017074527
-displacement_px = Vector2(-14832, 38)
-distance_px = 14832.049
-altitude_px = 6432.049
-sim_orbital_speed_px = 163.93416017074526
-acc_grav_px = 1.8119148
-sim_gravity_N = 181.19148
-sim_gravity_N_vec = Vector2(-181.19089, 0.4642161)
-sim_gravity_GN = 1.8119148
+altitude_km = 443.07099609375
+sim_distance_km = 1283.07099609375
+sim_orbital_speed_km = 17.62563163930752
+altitude_m = 443070.99609375
+sim_distance_m = 1283070.99609375
+sim_orbital_speed_m = 17625.63163930752
+displacement_px = Vector2(-7806, 10183)
+distance_px = 12830.71
+altitude_px = 4430.71
+sim_orbital_speed_px = 176.25631639307522
+acc_grav_px = 2.4212449
+sim_gravity_N = 242.1245
+sim_gravity_N_vec = Vector2(-147.30469, 192.16034)
+sim_gravity_GN = 2.4212449
 
 [node name="ship2" parent="LineDrawer/Track" unique_id=847452682 instance=ExtResource("2_tlwt5")]
-position = Vector2(17008, -38)
+position = Vector2(19852, -15309)
 inertia = 1.0
 linear_velocity = Vector2(-0.34202954, -153.08823)
 script = ExtResource("3_tlwt5")
-altitude_km = 860.804296875
-sim_distance_km = 1700.804296875
-sim_orbital_speed_km = 15.308860345163877
-altitude_m = 860804.296875
-sim_distance_m = 1700804.296875
-sim_orbital_speed_m = 15308.860345163877
-displacement_px = Vector2(-17008, 38)
-distance_px = 17008.043
-altitude_px = 8608.043
-sim_orbital_speed_px = 153.08860345163876
-acc_grav_px = 1.3779434
-sim_gravity_N = 137.79434
-sim_gravity_N_vec = Vector2(-137.79399, 0.30786523)
-sim_gravity_GN = 1.3779434
+altitude_km = 1666.9251953125
+sim_distance_km = 2506.9251953125
+sim_orbital_speed_km = 12.609542966681028
+altitude_m = 1666925.1953125
+sim_distance_m = 2506925.1953125
+sim_orbital_speed_m = 12609.542966681029
+displacement_px = Vector2(-19852, 15309)
+distance_px = 25069.252
+altitude_px = 16669.252
+sim_orbital_speed_px = 126.09542966681029
+acc_grav_px = 0.6342454
+sim_gravity_N = 63.424538
+sim_gravity_N_vec = Vector2(-50.22503, 38.73136)
+sim_gravity_GN = 0.6342454
 
 [node name="ship3" parent="LineDrawer/Track" unique_id=800427622 instance=ExtResource("2_tlwt5")]
-position = Vector2(13324, -38)
+position = Vector2(-12249, -94)
 inertia = 1.0
 linear_velocity = Vector2(-0.49327877, -172.96176)
 script = ExtResource("3_tlwt5")
-altitude_km = 492.40537109375
-sim_distance_km = 1332.40537109375
-sim_orbital_speed_km = 17.29624570298488
-altitude_m = 492405.37109375
-sim_distance_m = 1332405.37109375
-sim_orbital_speed_m = 17296.24570298488
-displacement_px = Vector2(-13324, 38)
-distance_px = 13324.054
-altitude_px = 4924.0537
-sim_orbital_speed_px = 172.96245702984882
-acc_grav_px = 2.2452633
-sim_gravity_N = 224.52635
-sim_gravity_N_vec = Vector2(-224.52544, 0.64034575)
-sim_gravity_GN = 2.2452633
+altitude_km = 384.93604
+sim_distance_km = 1224.936
+sim_orbital_speed_km = 18.03903611155522
+altitude_m = 384936.03515625
+sim_distance_m = 1224936.03515625
+sim_orbital_speed_m = 18039.03611155522
+displacement_px = Vector2(12249, 94)
+distance_px = 12249.36
+altitude_px = 3849.3604
+sim_orbital_speed_px = 180.3903611155522
+acc_grav_px = 2.656521
+sim_gravity_N = 265.65213
+sim_gravity_N_vec = Vector2(265.6443, 2.0385797)
+sim_gravity_GN = 2.656521
 
 [node name="ship4" parent="LineDrawer/Track" unique_id=286643570 instance=ExtResource("2_tlwt5")]
-position = Vector2(18802, -86)
+position = Vector2(14969, -457)
 inertia = 1.0
 linear_velocity = Vector2(-0.66596496, -145.59993)
 script = ExtResource("3_tlwt5")
-altitude_km = 1040.2197
-sim_distance_km = 1880.2197
-sim_orbital_speed_km = 14.56014603914246
-altitude_m = 1040219.7265625
-sim_distance_m = 1880219.7265625
-sim_orbital_speed_m = 14560.146039142459
-displacement_px = Vector2(-18802, 86)
-distance_px = 18802.197
-altitude_px = 10402.197
-sim_orbital_speed_px = 145.60146039142458
-acc_grav_px = 1.1275164
-sim_gravity_N = 112.75164
-sim_gravity_N_vec = Vector2(-112.75046, 0.51571846)
-sim_gravity_GN = 1.1275164
+altitude_km = 657.5974609375
+sim_distance_km = 1497.5974609375
+sim_orbital_speed_km = 16.31445182677929
+altitude_m = 657597.4609375
+sim_distance_m = 1497597.4609375
+sim_orbital_speed_m = 16314.451826779292
+displacement_px = Vector2(-14969, 457)
+distance_px = 14975.975
+altitude_px = 6575.9746
+sim_orbital_speed_px = 163.14451826779293
+acc_grav_px = 1.7772555
+sim_gravity_N = 177.72556
+sim_gravity_N_vec = Vector2(-177.64279, 5.423392)
+sim_gravity_GN = 1.7772555
 
 [node name="playership" parent="LineDrawer/Track" unique_id=1062083554 instance=ExtResource("2_tlwt5")]
 position = Vector2(14221, 2858)
 inertia = 1.0
 linear_velocity = Vector2(32.661816, -162.5205)
 script = ExtResource("6_dwbse")
-altitude_km = null
+altitude_km = 610.534375
 sim_distance_km = 1450.534375
 sim_orbital_speed_km = 16.577003180241583
-altitude_m = null
+altitude_m = 610534.4
 sim_distance_m = 1450534.4
 sim_orbital_speed_m = 16577.003180241583
 displacement_px = Vector2(-14221, -2858)
 distance_px = 14505.344
-altitude_px = null
+altitude_px = 6105.3438
 sim_orbital_speed_px = 165.77003180241584
 acc_grav_px = 1.8944538
 sim_gravity_N = 189.44537
@@ -149,8 +148,3 @@ script = ExtResource("10_e3hyu")
 [node name="Soundtrack1" type="AudioStreamPlayer" parent="MusicPlayer" unique_id=159248458]
 unique_name_in_owner = true
 stream = ExtResource("10_w7kh3")
-
-[node name="PlayerOrbitLine" type="Line2D" parent="." unique_id=872209866 node_paths=PackedStringArray("orbital_body")]
-points = PackedVector2Array(13223, 14)
-script = ExtResource("11_e3hyu")
-orbital_body = NodePath("../LineDrawer/Track/playership")

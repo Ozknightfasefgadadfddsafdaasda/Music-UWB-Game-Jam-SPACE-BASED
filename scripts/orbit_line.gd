@@ -2,13 +2,21 @@ class_name OrbitalLine extends Line2D
 @export var orbital_body : OrbitalBody
 const STEPS_PER_ORBIT := 720
 const MAX_STEPS := 2000
-const TIME_INTERVAL_S := 0.05
+const TIME_INTERVAL_S := 0.01 #0.05
 var time_elapsed_s := 0.0
 
 func _ready() -> void:
 	top_level = true
 	global_position = Vector2.ZERO
 	#makes sure points are global incase i instantiate this anywhere
+	GLOBAL.cam_zoom_changed.connect(_on_cam_zoom_changed)
+	self._on_cam_zoom_changed(1)
+
+func _init(body : OrbitalBody):
+	self.orbital_body = body
+
+func _on_cam_zoom_changed(to : float):
+	self.width = 1/to * 3
 
 func calc_orbit_px() -> PackedVector2Array:
 	var out := PackedVector2Array()
@@ -29,6 +37,9 @@ func calc_orbit_px() -> PackedVector2Array:
 		var sim_acc_px := OrbitalBody.n_to_gn(orbital_body.calc_grav_N(center_px - sim_pos_px)) / orbital_body.mass
 		sim_vel_px += sim_acc_px * dt_s
 		sim_pos_px += sim_vel_px * dt_s
+		#print((OrbitalBody.GRAV_LOC_PX-sim_pos_px).length()-OrbitalBody.PLANET_RADIUS_PX)
+		if((OrbitalBody.GRAV_LOC_PX -sim_pos_px).length()-OrbitalBody.PLANET_RADIUS_PX < 10):
+			return out
 		var theta := (sim_pos_px - center_px).angle()
 		total_angle += angle_difference(theta_prev, theta)
 		theta_prev = theta
