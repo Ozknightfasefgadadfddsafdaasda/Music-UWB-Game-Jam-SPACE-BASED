@@ -7,7 +7,7 @@ const GRAV = 6.67430 * pow(10,-11)
 const EARTH_MASS_KG : float = 5.9722 * pow(10,24)
 const GRAV_LOC_PX : Vector2 = Vector2(0,0)
 const GRAV_INFLUENCE = GRAV*EARTH_MASS_KG
-const PLANET_RADIUS_PX = 84*17
+const PLANET_RADIUS_PX = 84*100
 #endregion
 
 #region DEBUG
@@ -141,7 +141,7 @@ func _physics_process(_delta: float) -> void:
 
 func _process(_delta):
 	if Engine.is_editor_hint():
-		pass
+		return
 	if(debug):
 		queue_redraw()
 		

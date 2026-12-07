@@ -31,9 +31,14 @@ const SONG_TIME = 3*60
 #Pause Game function
 func _input(event: InputEvent) -> void:
 	if(event.is_action_pressed("escape")):
-		showing_pause = not showing_pause
-		show_pause_menu.emit(showing_pause)
-		#get_tree().paused = true
+		toggle_pause_menu()
+		pause_time_menu()
+	if(event.is_action_pressed("hasten_time")):
+		edit_time(1)
+	if(event.is_action_pressed("slow_time")):
+		edit_time(-1)
+	if(event.is_action_pressed("pause")):
+		pause_time_in_game()
 	if(event.is_action_pressed("interact_orbital")):
 		var dock_result = attempt_dock()
 		var msg = dock_result["msg"]
@@ -52,6 +57,21 @@ func _ready():
 func _process(_delta: float) -> void:
 	update_timer_text_display()
 	update_tracked_objects()
+
+#region TIMEWARP
+func pause_time_menu():
+	get_tree().paused = true
+
+func edit_time(by : int):
+	pass
+
+func pause_time_in_game():
+	get_tree().paused = true
+
+func toggle_pause_menu():
+	showing_pause = not showing_pause
+	show_pause_menu.emit(showing_pause)
+#endregion
 
 #region ZERO_G_GAME
 @warning_ignore("unused_parameter")

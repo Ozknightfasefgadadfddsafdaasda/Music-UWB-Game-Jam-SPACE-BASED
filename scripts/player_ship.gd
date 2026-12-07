@@ -12,8 +12,7 @@ var goal_status : bool = false
 func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
-	self.inertia = 1
-	apply_gravity()
+	super._physics_process(_delta)
 	var global_front_dir := global_transform.x.rotated(-PI/2).normalized()
 	
 	var local_direction = Vector2.UP.rotated(rotation)
@@ -72,6 +71,7 @@ func _process(_delta):
 	GLOBAL.update_ship_info_display.emit(throttle, self.get_linear_speed_km())
 
 func _ready() -> void:
+	super._ready()
 	GLOBAL.player_ship = self
 	GLOBAL.new_ship_dir.connect(_on_ship_dir_target_change)
 	GLOBAL.sas_toggle.connect(_on_sas_toggle)
@@ -82,10 +82,6 @@ func _on_ship_dir_target_change(new_dir : GLOBAL.SHIP_GOAL_DIR) -> void:
 
 func _on_sas_toggle(new_state : bool):
 	goal_status = new_state
-
-func _on_pause_menu_signal(status : bool):
-	self.visible = status
-
 
 func change_throttle(delta):
 	self.throttle = clamp(self.throttle + delta, 0, 100)

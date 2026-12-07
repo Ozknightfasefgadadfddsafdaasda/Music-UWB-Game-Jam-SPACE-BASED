@@ -1,12 +1,13 @@
 extends Button
 
+func _on_pressed() -> void:
+	unpause()
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-func _on_button_pressed() -> void:
+func _input(event: InputEvent) -> void:
+	if(get_tree().paused and event.is_action_pressed("escape")):
+		get_viewport().set_input_as_handled()
+		unpause()
+	
+func unpause():
 	get_tree().paused = false
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	GLOBAL.toggle_pause_menu()

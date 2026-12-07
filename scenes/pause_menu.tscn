@@ -47,6 +47,7 @@ _data = {
 }
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=184727786]
+process_mode = 3
 script = ExtResource("1_n87rw")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1979762276]
@@ -99,3 +100,5 @@ text = "Settings"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect" unique_id=715204245]
 libraries/ = SubResource("AnimationLibrary_kukqi")
+
+[connection signal="pressed" from="ColorRect/MarginContainer/VBoxContainer/Resume" to="ColorRect/MarginContainer/VBoxContainer/Resume" method="_on_pressed"]
