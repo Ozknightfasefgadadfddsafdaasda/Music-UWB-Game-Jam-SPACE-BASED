@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://dbcj850gl5fpy"]
 
-[ext_resource type="Script" uid="uid://bu41p8eum43eh" path="res://scripts/zero_g_scripts/moving_platform.gd" id="1_238di"]
 [ext_resource type="Texture2D" uid="uid://7fwb8nqc1ryg" path="res://assets/zero_g_sprites/zero_g_tileset1.png" id="1_fdurs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_238di"]
@@ -10,14 +9,11 @@ size = Vector2(1, 1)
 texture_filter = 1
 collision_layer = 48
 collision_mask = 0
-script = ExtResource("1_238di")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2000289507]
-unique_name_in_owner = true
 shape = SubResource("RectangleShape2D_238di")
 
 [node name="PlatformSprite" type="NinePatchRect" parent="." unique_id=1590855357]
-unique_name_in_owner = true
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -37,3 +33,4 @@ patch_margin_right = 4
 patch_margin_bottom = 4
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
+metadata/_edit_use_anchors_ = true

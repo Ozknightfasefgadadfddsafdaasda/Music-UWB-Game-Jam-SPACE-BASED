@@ -1,14 +1,143 @@
 [gd_scene format=4 uid="uid://c78viceurdvsr"]
 
 [ext_resource type="TileSet" uid="uid://bms71omvenceu" path="res://assets/zero_g_sprites/zero_g_tileset1.tres" id="1_skby4"]
+[ext_resource type="Texture2D" uid="uid://7fwb8nqc1ryg" path="res://assets/zero_g_sprites/zero_g_tileset1.png" id="2_6fwyj"]
 [ext_resource type="PackedScene" uid="uid://cvmrjf4ea5c3o" path="res://scenes/zero_g_scenes/zero_g_player.tscn" id="2_skby4"]
-[ext_resource type="PackedScene" uid="uid://dbcj850gl5fpy" path="res://scenes/zero_g_scenes/moving_platform.tscn" id="3_6fwyj"]
+[ext_resource type="Texture2D" uid="uid://wpfaddpqhoud" path="res://assets/zero_g_sprites/wire_tileset.png" id="3_re24h"]
+[ext_resource type="PackedScene" uid="uid://b40fmg1t36o1e" path="res://scenes/zero_g_scenes/interaction_button.tscn" id="4_mquds"]
+[ext_resource type="PackedScene" uid="uid://11xb4dbtrrt5" path="res://scenes/zero_g_scenes/door.tscn" id="6_x0ym4"]
 
-[sub_resource type="Curve2D" id="Curve2D_mquds"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, -16, 0, 0, 0, 0, 30, 7, 0, 0, 0, 0, 10, 18, 0, 0, 0, 0, 0, 0)
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x0ym4"]
+texture = ExtResource("3_re24h")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrain = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrain = 0
+1:0/0/terrains_peering_bit/bottom_side = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrain = 0
+2:0/0/terrains_peering_bit/left_side = 0
+3:0/0 = 0
+3:0/0/terrain_set = 0
+3:0/0/terrain = 0
+3:0/0/terrains_peering_bit/right_side = 0
+3:0/0/terrains_peering_bit/bottom_side = 0
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrain = 0
+0:1/0/terrains_peering_bit/right_side = 0
+0:1/0/terrains_peering_bit/bottom_side = 0
+0:1/0/terrains_peering_bit/left_side = 0
+0:1/0/terrains_peering_bit/top_side = 0
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrain = 0
+1:1/0/terrains_peering_bit/top_side = 0
+2:1/0 = 0
+2:1/0/terrain_set = 0
+2:1/0/terrain = 0
+2:1/0/terrains_peering_bit/right_side = 0
+3:1/0 = 0
+3:1/0/terrain_set = 0
+3:1/0/terrain = 0
+3:1/0/terrains_peering_bit/right_side = 0
+3:1/0/terrains_peering_bit/top_side = 0
+4:1/0 = 0
+4:1/0/terrain_set = 0
+4:1/0/terrain = 0
+4:1/0/terrains_peering_bit/left_side = 0
+4:1/0/terrains_peering_bit/top_side = 0
+5:1/0 = 0
+5:1/0/terrain_set = 0
+5:1/0/terrain = 0
+5:1/0/terrains_peering_bit/right_side = 0
+5:1/0/terrains_peering_bit/left_side = 0
+6:1/0 = 0
+6:1/0/terrain_set = 0
+6:1/0/terrain = 0
+6:1/0/terrains_peering_bit/bottom_side = 0
+6:1/0/terrains_peering_bit/left_side = 0
+6:1/0/terrains_peering_bit/top_side = 0
+7:1/0 = 0
+7:1/0/terrain_set = 0
+7:1/0/terrain = 0
+7:1/0/terrains_peering_bit/right_side = 0
+7:1/0/terrains_peering_bit/bottom_side = 0
+7:1/0/terrains_peering_bit/left_side = 0
+7:0/0 = 0
+7:0/0/terrain_set = 0
+7:0/0/terrain = 0
+7:0/0/terrains_peering_bit/right_side = 0
+7:0/0/terrains_peering_bit/bottom_side = 0
+7:0/0/terrains_peering_bit/top_side = 0
+6:0/0 = 0
+6:0/0/terrain_set = 0
+6:0/0/terrain = 0
+6:0/0/terrains_peering_bit/right_side = 0
+6:0/0/terrains_peering_bit/left_side = 0
+6:0/0/terrains_peering_bit/top_side = 0
+5:0/0 = 0
+5:0/0/terrain_set = 0
+5:0/0/terrain = 0
+5:0/0/terrains_peering_bit/bottom_side = 0
+5:0/0/terrains_peering_bit/top_side = 0
+4:0/0 = 0
+4:0/0/terrain_set = 0
+4:0/0/terrain = 0
+4:0/0/terrains_peering_bit/bottom_side = 0
+4:0/0/terrains_peering_bit/left_side = 0
+
+[sub_resource type="TileSet" id="TileSet_t4m5e"]
+tile_size = Vector2i(8, 8)
+terrain_set_0/mode = 2
+terrain_set_0/terrain_0/name = "wire"
+terrain_set_0/terrain_0/color = Color(0.58914095, 0.218243, 0.50515646, 1)
+sources/0 = SubResource("TileSetAtlasSource_x0ym4")
+
+[sub_resource type="Animation" id="Animation_re24h"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Platform1/PlatformCollider1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
 }
-point_count = 5
+
+[sub_resource type="Animation" id="Animation_x0ym4"]
+resource_name = "platmove1"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Platform1/PlatformCollider1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(30, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ku3ga"]
+_data = {
+&"RESET": SubResource("Animation_re24h"),
+&"platmove1": SubResource("Animation_x0ym4")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yrfyy"]
+size = Vector2(8, 8)
 
 [node name="ZeroGRoomTemplate" type="Node2D" unique_id=548039682]
 texture_filter = 1
@@ -28,15 +157,56 @@ position = Vector2(-12, 20)
 tile_map_data = PackedByteArray("AAAEAPn/AQAEAAUAAAAFAPn/AQAEAAUAAAAGAPn/AQACAAUAAAADAPn/AQAEAAUAAAACAPn/AQABAAUAAAACAPj/AQABAAQAAAADAPj/AQADAAQAAAAEAPj/AQADAAQAAAAFAPj/AQADAAQAAAAGAPj/AQACAAQAAAD0//7/AQABAAQAAAD1//7/AQACAAQAAAD2////AQACAAQAAAD2/wAAAQACAAUAAAD1/wAAAQABAAUAAAD1////AQAAAAUAAAD0////AQABAAUAAAD5/wIAAQAAAAQAAAD8//r/AQABAAQAAAD9//r/AQACAAQAAAD9//v/AQACAAUAAAD8//v/AQABAAUAAAD9//3/AQAFAAQAAAD9//7/AQAHAAQAAAD8////AQAFAAUAAAD9////AQACAAUAAAA=")
 tile_set = ExtResource("1_skby4")
 
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2003701089]
+tile_map_data = PackedByteArray("AAADAAUAAAAFAAAAAAADAAYAAAADAAEAAAAEAAYAAAAFAAEAAAAFAAYAAAAFAAEAAAAGAAYAAAAFAAEAAAAIAAYAAAAFAAEAAAAJAAYAAAAEAAEAAAAHAAYAAAAFAAEAAAAJAAUAAAAFAAAAAAAJAAQAAAAFAAAAAAAJAAMAAAAFAAAAAAAJAAIAAAAFAAAAAAAJAAEAAAAFAAAAAAAJAAAAAAAEAAAAAAAIAAAAAAAFAAEAAAAHAAAAAAACAAEAAAA=")
+tile_set = SubResource("TileSet_t4m5e")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1670652188]
 zoom = Vector2(4, 4)
 
-[node name="PlatformCollider" parent="." unique_id=222763824 node_paths=PackedStringArray("path") instance=ExtResource("3_6fwyj")]
-position = Vector2(16, -15)
-path = NodePath("../Path2D")
-speed = 20.0
-platform_size = Vector2(40, 40)
+[node name="RoomObjects" type="Node2D" parent="." unique_id=868020298]
 
-[node name="Path2D" type="Path2D" parent="." unique_id=1013156396]
-position = Vector2(16, -15)
-curve = SubResource("Curve2D_mquds")
+[node name="Platform1" type="Node2D" parent="RoomObjects" unique_id=456976476]
+physics_interpolation_mode = 1
+position = Vector2(24, -13)
+
+[node name="AnimationPlayer1" type="AnimationPlayer" parent="RoomObjects/Platform1" unique_id=311425474]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_ku3ga")
+autoplay = &"platmove1"
+
+[node name="PlatformCollider1" type="AnimatableBody2D" parent="RoomObjects/Platform1" unique_id=222763824]
+texture_filter = 1
+collision_layer = 48
+collision_mask = 0
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="RoomObjects/Platform1/PlatformCollider1" unique_id=2134732956]
+shape = SubResource("RectangleShape2D_yrfyy")
+
+[node name="PlatformSprite1" type="NinePatchRect" parent="RoomObjects/Platform1/PlatformCollider1" unique_id=537080394]
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+texture = ExtResource("2_6fwyj")
+region_rect = Rect2(8, 0, 16, 16)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="InteractionButton" parent="RoomObjects" unique_id=189439 instance=ExtResource("4_mquds")]
+position = Vector2(28, 36)
+button_cooldown_time = 2.0
+pulse_length_out = 1.0
+
+[node name="Door" parent="RoomObjects" unique_id=1808798515 instance=ExtResource("6_x0ym4")]
+position = Vector2(44, 16)
+
+[node name="Door2" parent="RoomObjects" unique_id=332306716 instance=ExtResource("6_x0ym4")]
+position = Vector2(10, -4)
+
+[connection signal="triggered" from="RoomObjects/InteractionButton" to="RoomObjects/Door" method="on_triggered_receiver"]

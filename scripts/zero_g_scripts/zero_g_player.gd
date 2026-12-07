@@ -7,7 +7,11 @@ extends CharacterBody2D
 @onready var player_sprite_2d: Sprite2D = %PlayerSprite2D
 
 @onready var grabbable_detector: Area2D = %GrabbableDetector
-@onready var hazard_detector: Area2D = %HazardDetector#not implemented yet
+@onready var hazard_detector: Area2D = %HazardDetector
+@onready var stuck_detector: Area2D = %StuckDetector
+
+@onready var interaction_collider: CollisionShape2D = %InteractionCollider
+@onready var interaction_timer: Timer = %InteractionTimer
 
 @onready var last_player_collision_debug: Sprite2D = %LastPlayerCollisionDebug
 
@@ -15,6 +19,7 @@ extends CharacterBody2D
 
 func _ready() -> void:
 	GLOBAL.in_zero_g_game = true
+
 
 func _physics_process(delta: float) -> void:
 	
@@ -36,12 +41,26 @@ func _physics_process(delta: float) -> void:
 			last_player_collision_debug.global_position = collision.get_position()
 			can_grab_wall = true
 	
-	var can_grab: bool = grabbable_detector.has_overlapping_areas() or can_grab_wall
+	var can_grab: bool = grabbable_detector.has_overlapping_areas() or grabbable_detector.has_overlapping_bodies() or can_grab_wall
 	
 	var overlapping_hazard: bool = hazard_detector.has_overlapping_areas() or hazard_detector.has_overlapping_bodies()
 	
+	var is_stuck_in_wall: bool = stuck_detector.has_overlapping_bodies()
 	
-	if Input.is_action_just_pressed("zero_g_grab") and can_grab:
+	
+	if overlapping_hazard:
+		print("zero g debug: ded")
+	if is_stuck_in_wall:
+		print("zero g debug: stuck in wall detected!!")
+	
+	if Input.is_action_just_pressed("zero_g_interact"):
+		interaction_timer.start()
+		interaction_collider.set_deferred("disabled", false)
+	if not interaction_collider.disabled and interaction_timer.is_stopped():
+		interaction_collider.set_deferred("disabled", true)
+		
+	
+	if Input.is_action_pressed("zero_g_grab") and can_grab:
 		velocity = Vector2.ZERO
 		
 	elif Input.is_action_just_released("zero_g_grab") and can_grab:
