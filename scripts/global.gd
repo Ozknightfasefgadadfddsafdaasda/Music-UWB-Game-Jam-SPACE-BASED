@@ -59,6 +59,7 @@ signal play_soundtrack()
 signal change_timer_text(newtext : String)
 var total_timer: Timer
 var song_start_timer: Timer
+var line_timer: Timer
 const TOTAL_TIME = 8*60
 const SONG_TIME = 3*60
 var time_mult = 0
@@ -218,6 +219,8 @@ func create_all_timers():
 	total_timer.timeout.connect(_on_timer_timeout)
 	song_start_timer = create_timer(TOTAL_TIME - SONG_TIME)
 	song_start_timer.timeout.connect(_on_song_timer_timeout)
+	line_timer = create_timer(radio_msg.length / 10)
+	
 
 func create_timer(time : float):
 	var timer: Timer = Timer.new()
@@ -243,4 +246,5 @@ func _on_timer_timeout():
 func _on_song_timer_timeout():
 	print("start song")
 	play_soundtrack.emit()
+
 #endregion
