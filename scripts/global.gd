@@ -16,6 +16,9 @@ const DOCK_DISTANCE_MAX_PX = 600
 const DOCK_REL_SPEED_MAX_PX = 100
 signal docking_display(msg : String, clr : Color, fadeout_time : float)
 var dock_count = 0
+const DOCK_GOOD_COLOR = Color.SPRING_GREEN
+const DOCK_BAD_COLOR = Color.ORANGE_RED
+
 var radio_msg : RichTextLabel
 
 signal play_soundtrack()
@@ -30,18 +33,18 @@ func _input(event: InputEvent) -> void:
 	if(event.is_action_pressed("escape")):
 		showing_pause = not showing_pause
 		show_pause_menu.emit(showing_pause)
-		get_tree().paused = true
+		#get_tree().paused = true
 	if(event.is_action_pressed("interact_orbital")):
 		var dock_result = attempt_dock()
 		var msg = dock_result["msg"]
 		print(msg)
 		if(msg=="Successful dock!"):
-			docking_display.emit(msg,Color.GREEN,0.5)
+			docking_display.emit(msg,DOCK_GOOD_COLOR,0.5)
 			dock_count += 1
 			var docked_obj = dock_result["docked_obj"]
 			load_zero_g_game(dock_count, docked_obj)
 		else:
-			docking_display.emit(msg,Color.DARK_RED,0.5)
+			docking_display.emit(msg,DOCK_BAD_COLOR,0.5)
 
 func _ready():
 	create_all_timers()
@@ -87,7 +90,6 @@ func attempt_dock() -> Dictionary:
 				out["msg"] =  "Successful dock!"
 			else:
 				out["msg"] = "Too fast or Too far!"
-				#out["msg"] =  "Too far away from target by %02d km, and going too fast relative to target by %02d km/s" % [OrbitalBody.px_to_km(rel_distance_px-DOCK_DISTANCE_MAX_PX),OrbitalBody.px_to_km(rel_speed_px-DOCK_REL_SPEED_MAX_PX)]
 		out.get_or_add("msg","Untracked target mid dock!")
 	elif(trackedObjects.keys().size() > 1):
 		out["msg"] =  "Too many targets selected!"

@@ -122,10 +122,10 @@ sim_gravity_N = 1068.1423
 sim_gravity_N_vec = Vector2(-944.0326, -499.73053)
 sim_gravity_GN = 10.681424
 
+[node name="OrbitUi" parent="." unique_id=999697578 instance=ExtResource("9_ioo17")]
+
 [node name="PauseMenu" parent="." unique_id=2113582021 instance=ExtResource("7_pkg7o")]
 visible = false
-
-[node name="OrbitUi" parent="." unique_id=999697578 instance=ExtResource("9_ioo17")]
 
 [node name="MusicPlayer" type="Node" parent="." unique_id=1390904629]
 script = ExtResource("10_e3hyu")
