@@ -63,6 +63,7 @@ const TOTAL_TIME = 8*60
 const SONG_TIME = 3*60
 var time_mult = 0
 signal warp_mult_changed(to : int)
+signal lock_ship_rotation(to : bool)
 
 var space_pause : bool = false
 var settings_tab_visible : bool = false
@@ -126,8 +127,13 @@ func edit_time(by : int):
 	warp_mult_changed.emit(time_mult)
 	if(time_mult == 0):
 		Engine.time_scale = 1
+		lock_ship_rotation.emit(false)
 	else:
 		Engine.time_scale = 2 * time_mult
+		if time_mult > 3:
+			lock_ship_rotation.emit(true)
+		else:
+			lock_ship_rotation.emit(false)
 
 func toggle_pause_menu():
 	showing_pause = not showing_pause
@@ -209,6 +215,7 @@ func create_all_timers():
 
 func create_timer(time : float):
 	var timer: Timer = Timer.new()
+	timer.ignore_time_scale = true
 	timer.wait_time = time
 	timer.one_shot = true
 	add_child(timer)

@@ -81,6 +81,10 @@ func _ready() -> void:
 	GLOBAL.sas_toggle.connect(_on_sas_toggle)
 	self.find_child("ShipUI").ui_enabled = false
 	GLOBAL.change_ship_difficulty.connect(_on_diffiuclty_change)
+	GLOBAL.lock_ship_rotation.connect(_on_lock_ship_rotation)
+
+func _on_lock_ship_rotation(to :bool):
+	self.lock_rotation = to
 
 func _on_diffiuclty_change(to : bool):
 	if(to):

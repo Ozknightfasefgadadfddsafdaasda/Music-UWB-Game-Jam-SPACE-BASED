@@ -119,7 +119,7 @@ sim_gravity_GN = 1.7772555
 
 [node name="PlayerShip" parent="LineDrawer/Track" unique_id=1525662691 instance=ExtResource("6_w7kh3")]
 position = Vector2(14221, 2858)
-inertia = 1.0
+linear_velocity = Vector2(32.661816, -162.5205)
 altitude_km = 550.534375
 sim_distance_km = 1450.534375
 sim_orbital_speed_km = 16.577003180241583
