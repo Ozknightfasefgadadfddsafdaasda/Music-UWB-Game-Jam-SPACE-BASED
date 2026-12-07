@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://bmisi1emp1d2l" path="res://scripts/track.gd" id="4_dwbse"]
 [ext_resource type="Script" uid="uid://datcfrdqlr0to" path="res://scripts/player_ship.gd" id="6_dwbse"]
 [ext_resource type="PackedScene" uid="uid://haadkcrk56wg" path="res://scenes/pause_menu.tscn" id="7_pkg7o"]
-[ext_resource type="Script" uid="uid://b521bqkw71wh1" path="res://scripts/pause_menu.gd" id="8_gbfbk"]
 [ext_resource type="PackedScene" uid="uid://yf4i8xn1vnld" path="res://scenes/orbit_ui.tscn" id="9_ioo17"]
 [ext_resource type="Script" uid="uid://cqpq382iq2mgm" path="res://scripts/music_player.gd" id="10_e3hyu"]
 [ext_resource type="AudioStream" uid="uid://ce15ioo7kd8td" path="res://assets/soundtrack_1_edit.mp3" id="10_w7kh3"]
@@ -125,7 +124,6 @@ sim_gravity_GN = 10.681424
 
 [node name="PauseMenu" parent="." unique_id=2113582021 instance=ExtResource("7_pkg7o")]
 visible = false
-script = ExtResource("8_gbfbk")
 
 [node name="OrbitUi" parent="." unique_id=999697578 instance=ExtResource("9_ioo17")]
 

@@ -126,6 +126,18 @@ icon = ExtResource("4_m6xo2")
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="RadioTextDisplay" type="RichTextLabel" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer/Radio" unique_id=103388769]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+scroll_following = true
+vertical_alignment = 2
+script = ExtResource("7_3ob2f")
+
 [node name="Ship stats" type="MarginContainer" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=379309679]
 layout_mode = 2
 
@@ -135,13 +147,3 @@ text = "Throttle: 00 %
 Speed: 00 km/s
 "
 script = ExtResource("6_pas1b")
-
-[node name="VBoxContainer_Panel_MarginContainer_HBoxContainer_Control#EarthRadioMsg" type="RichTextLabel" parent="." unique_id=103388769]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-scroll_following = true
-vertical_alignment = 2
-script = ExtResource("7_3ob2f")
