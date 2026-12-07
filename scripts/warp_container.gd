@@ -6,4 +6,3 @@ func _ready() -> void:
 func _on_time_mult_changed(to : int):
 	for i in range(0,self.get_child_count(false)):
 		self.get_child(i).modulate.a = 1 if to > i else 0
-	print(to)
