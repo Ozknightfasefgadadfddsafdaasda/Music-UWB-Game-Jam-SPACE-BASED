@@ -38,12 +38,11 @@ func _input(event: InputEvent) -> void:
 		return
 	if(event.is_action_pressed("escape")):
 		toggle_pause_menu()
-		toggle_pause_time()
 	if(event.is_action_pressed("hasten_time")):
 		edit_time(1)
 	if(event.is_action_pressed("slow_time")):
 		edit_time(-1)
-	if(event.is_action_pressed("pause")):
+	if(event.is_action_pressed("pause") && not showing_pause):
 		toggle_pause_time()
 	if(event.is_action_pressed("interact_orbital")):
 		var dock_result = attempt_dock()
@@ -81,6 +80,8 @@ func edit_time(by : int):
 
 func toggle_pause_menu():
 	showing_pause = not showing_pause
+	if(showing_pause):
+		get_tree().paused = true
 	show_pause_menu.emit(showing_pause)
 #endregion
 
