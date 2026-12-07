@@ -42,7 +42,7 @@ offset_right = 0.4239502
 offset_bottom = -0.088005066
 grow_horizontal = 2
 theme_override_font_sizes/normal_font_size = 67
-text = "Orbit fall
+text = "Orbitfall
 "
 
 [connection signal="pressed" from="StartGame" to="StartGame" method="_on_pressed"]
