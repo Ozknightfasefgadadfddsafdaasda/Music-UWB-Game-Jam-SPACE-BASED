@@ -79,7 +79,8 @@ func _ready() -> void:
 	GLOBAL.player_ship = self
 	GLOBAL.new_ship_dir.connect(_on_ship_dir_target_change)
 	GLOBAL.sas_toggle.connect(_on_sas_toggle)
-	self.find_child("ShipUI").ui_enabled = false
+	self.find_child("ShipUI").setup_main_ship()
+	
 	GLOBAL.change_ship_difficulty.connect(_on_diffiuclty_change)
 	GLOBAL.lock_ship_rotation.connect(_on_lock_ship_rotation)
 
