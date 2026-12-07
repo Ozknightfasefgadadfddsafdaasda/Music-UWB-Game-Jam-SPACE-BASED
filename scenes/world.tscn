@@ -12,17 +12,17 @@
 [ext_resource type="AudioStream" uid="uid://ce15ioo7kd8td" path="res://assets/soundtrack_1_edit.mp3" id="10_w7kh3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_036b0"]
-radius = 84.0
+radius = 9000.0
 
 [node name="World" type="Node2D" unique_id=180386370]
 
-[node name="Planet" type="Sprite2D" parent="." unique_id=1064481494]
-scale = Vector2(100, 100)
+[node name="Planet2" type="StaticBody2D" parent="." unique_id=1490444623]
+
+[node name="Planet" type="Sprite2D" parent="Planet2" unique_id=1064481494]
+scale = Vector2(5.335, 5.335)
 texture = ExtResource("1_fj7yv")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Planet" unique_id=1490444623]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet/StaticBody2D" unique_id=1791877557]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet2" unique_id=1791877557]
 shape = SubResource("CircleShape2D_036b0")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=889572057 node_paths=PackedStringArray("chaseTarget")]
@@ -42,15 +42,15 @@ position = Vector2(7806, -10183)
 inertia = 1.0
 linear_velocity = Vector2(-0.41999534, -163.93362)
 script = ExtResource("3_tlwt5")
-altitude_km = 443.07099609375
+altitude_km = 383.07099609375
 sim_distance_km = 1283.07099609375
 sim_orbital_speed_km = 17.62563163930752
-altitude_m = 443070.99609375
+altitude_m = 383070.99609375
 sim_distance_m = 1283070.99609375
 sim_orbital_speed_m = 17625.63163930752
 displacement_px = Vector2(-7806, 10183)
 distance_px = 12830.71
-altitude_px = 4430.71
+altitude_px = 3830.71
 sim_orbital_speed_px = 176.25631639307522
 acc_grav_px = 2.4212449
 sim_gravity_N = 242.1245
@@ -62,15 +62,15 @@ position = Vector2(19852, -15309)
 inertia = 1.0
 linear_velocity = Vector2(-0.34202954, -153.08823)
 script = ExtResource("3_tlwt5")
-altitude_km = 1666.9251953125
+altitude_km = 1606.9251953125
 sim_distance_km = 2506.9251953125
 sim_orbital_speed_km = 12.609542966681028
-altitude_m = 1666925.1953125
+altitude_m = 1606925.1953125
 sim_distance_m = 2506925.1953125
 sim_orbital_speed_m = 12609.542966681029
 displacement_px = Vector2(-19852, 15309)
 distance_px = 25069.252
-altitude_px = 16669.252
+altitude_px = 16069.252
 sim_orbital_speed_px = 126.09542966681029
 acc_grav_px = 0.6342454
 sim_gravity_N = 63.424538
@@ -82,15 +82,15 @@ position = Vector2(-12249, -94)
 inertia = 1.0
 linear_velocity = Vector2(-0.49327877, -172.96176)
 script = ExtResource("3_tlwt5")
-altitude_km = 384.93604
+altitude_km = 324.93604
 sim_distance_km = 1224.936
 sim_orbital_speed_km = 18.03903611155522
-altitude_m = 384936.03515625
+altitude_m = 324936.03515625
 sim_distance_m = 1224936.03515625
 sim_orbital_speed_m = 18039.03611155522
 displacement_px = Vector2(12249, 94)
 distance_px = 12249.36
-altitude_px = 3849.3604
+altitude_px = 3249.3604
 sim_orbital_speed_px = 180.3903611155522
 acc_grav_px = 2.656521
 sim_gravity_N = 265.65213
@@ -102,15 +102,15 @@ position = Vector2(14969, -457)
 inertia = 1.0
 linear_velocity = Vector2(-0.66596496, -145.59993)
 script = ExtResource("3_tlwt5")
-altitude_km = 657.5974609375
+altitude_km = 597.5974609375
 sim_distance_km = 1497.5974609375
 sim_orbital_speed_km = 16.31445182677929
-altitude_m = 657597.4609375
+altitude_m = 597597.4609375
 sim_distance_m = 1497597.4609375
 sim_orbital_speed_m = 16314.451826779292
 displacement_px = Vector2(-14969, 457)
 distance_px = 14975.975
-altitude_px = 6575.9746
+altitude_px = 5975.9746
 sim_orbital_speed_px = 163.14451826779293
 acc_grav_px = 1.7772555
 sim_gravity_N = 177.72556
@@ -122,15 +122,15 @@ position = Vector2(14221, 2858)
 inertia = 1.0
 linear_velocity = Vector2(32.661816, -162.5205)
 script = ExtResource("6_dwbse")
-altitude_km = 610.534375
+altitude_km = 550.534375
 sim_distance_km = 1450.534375
 sim_orbital_speed_km = 16.577003180241583
-altitude_m = 610534.4
+altitude_m = 550534.4
 sim_distance_m = 1450534.4
 sim_orbital_speed_m = 16577.003180241583
 displacement_px = Vector2(-14221, -2858)
 distance_px = 14505.344
-altitude_px = 6105.3438
+altitude_px = 5505.3438
 sim_orbital_speed_px = 165.77003180241584
 acc_grav_px = 1.8944538
 sim_gravity_N = 189.44537

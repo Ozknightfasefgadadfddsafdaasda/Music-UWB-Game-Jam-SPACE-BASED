@@ -7,7 +7,7 @@ const GRAV = 6.67430 * pow(10,-11)
 const EARTH_MASS_KG : float = 5.9722 * pow(10,24)
 const GRAV_LOC_PX : Vector2 = Vector2(0,0)
 const GRAV_INFLUENCE = GRAV*EARTH_MASS_KG
-const PLANET_RADIUS_PX = 84*100
+const PLANET_RADIUS_PX = 9000.0
 #endregion
 
 #region DEBUG
