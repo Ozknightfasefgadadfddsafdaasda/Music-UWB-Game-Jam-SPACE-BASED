@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://d3o3gj5p6or86" path="res://assets/radial_out.svg" id="3_vbuyp"]
 [ext_resource type="Texture2D" uid="uid://ofo4q3no4w75" path="res://assets/radial_in.svg" id="4_m6xo2"]
 [ext_resource type="Script" uid="uid://bqg6fygv2yacy" path="res://scripts/acceleration_speed.gd" id="6_pas1b"]
-[ext_resource type="Script" uid="uid://cmg7687lxthgf" path="res://scenes/earth_radio_msg.gd" id="7_3ob2f"]
+[ext_resource type="Script" uid="uid://cmg7687lxthgf" path="res://scripts/earth_radio_msg.gd" id="7_3ob2f"]
 
 [node name="OrbitUi" type="CanvasLayer" unique_id=999697578]
 script = ExtResource("1_0p0rl")
@@ -126,17 +126,6 @@ icon = ExtResource("4_m6xo2")
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="EarthRadioMsg" type="RichTextLabel" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer/Control" unique_id=103388769]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-scroll_following = true
-vertical_alignment = 2
-script = ExtResource("7_3ob2f")
-
 [node name="Ship stats" type="MarginContainer" parent="VBoxContainer/Panel/MarginContainer/HBoxContainer" unique_id=379309679]
 layout_mode = 2
 
@@ -146,3 +135,13 @@ text = "Throttle: 00 %
 Speed: 00 km/s
 "
 script = ExtResource("6_pas1b")
+
+[node name="VBoxContainer_Panel_MarginContainer_HBoxContainer_Control#EarthRadioMsg" type="RichTextLabel" parent="." unique_id=103388769]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scroll_following = true
+vertical_alignment = 2
+script = ExtResource("7_3ob2f")

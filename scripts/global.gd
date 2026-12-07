@@ -25,10 +25,12 @@ var song_start_timer: Timer
 const TOTAL_TIME = 8*60
 const SONG_TIME = 3*60
 
+#Pause Game function
 func _input(event: InputEvent) -> void:
 	if(event.is_action_pressed("escape")):
 		showing_pause = not showing_pause
 		show_pause_menu.emit(showing_pause)
+		get_tree().paused = true
 	if(event.is_action_pressed("interact_orbital")):
 		var dock_result = attempt_dock()
 		var msg = dock_result["msg"]
