@@ -5,7 +5,10 @@ const room_1: PackedScene = preload("res://scenes/zero_g_scenes/levels/zero_g_ro
 
 @onready var reload_timer: Timer = %ReloadTimer
 
-var scene_index: int = 1
+@export var starting_scene_index: int = 1
+@export var debug_instaload_scene: bool = false
+
+var scene_index: int = -1
 
 func _ready() -> void:
 	GLOBAL.zero_g_load_next_ordered_scene.connect(load_next_ordered_scene)
@@ -13,11 +16,13 @@ func _ready() -> void:
 	GLOBAL.zero_g_unload_current_scene.connect(unload_current_scene)
 	GLOBAL.zero_g_reload_current_scene_delayed.connect(start_reload_delay)
 	
-	load_scene()#DEBUG!!
-	print("hello this is zero g debug it currently force loads a hardcoded scene i hope thats okay!!")
+	scene_index = starting_scene_index - 1
+	if debug_instaload_scene:
+		load_next_ordered_scene()#DEBUG!!
+		print("hello this is zero g debug it currently force loads a hardcoded scene i hope thats okay!!")
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("debug_reload_scene"):
+	if GLOBAL.in_zero_g_game and Input.is_action_just_pressed("debug_reload_scene"):
 		reload_current_scene()
 
 func load_packed_scene(scene: PackedScene):
