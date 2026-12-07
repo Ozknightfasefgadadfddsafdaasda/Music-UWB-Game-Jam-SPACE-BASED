@@ -40,6 +40,7 @@ shape = SubResource("RectangleShape2D_1nhsu")
 
 [node name="LastPlayerCollisionDebug" type="Sprite2D" parent="." unique_id=954506023]
 unique_name_in_owner = true
+visible = false
 texture = ExtResource("3_gh3ub")
 
 [node name="PlayerSprite2D" type="Sprite2D" parent="." unique_id=2054807629]

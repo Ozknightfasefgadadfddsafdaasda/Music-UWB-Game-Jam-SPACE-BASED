@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://4v3ykbt145wq"]
+
+[ext_resource type="Texture2D" uid="uid://bb2g0he6e1kp4" path="res://assets/zero_g_sprites/metal_bar.png" id="1_ng82w"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_t4m5e"]
+a = Vector2(0, -4)
+b = Vector2(0, 4)
+
+[node name="MetalBar" type="Sprite2D" unique_id=602658610]
+texture_filter = 1
+scale = Vector2(1, 2)
+texture = ExtResource("1_ng82w")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=369913639]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=817863620]
+shape = SubResource("SegmentShape2D_t4m5e")
