@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bfx6bp2mwbiba"]
+
+[ext_resource type="Script" uid="uid://d1ytqlgdd7imw" path="res://scripts/zero_g_scripts/wire_output.gd" id="1_73pdp"]
+[ext_resource type="Texture2D" uid="uid://c5j8dqnlrkh6p" path="res://assets/zero_g_sprites/wire_output.png" id="1_eww40"]
+
+[node name="WireOutput" type="Node2D" unique_id=1583417540]
+texture_filter = 1
+script = ExtResource("1_73pdp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=176183084]
+texture = ExtResource("1_eww40")
