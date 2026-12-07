@@ -207,6 +207,7 @@ script = ExtResource("2_4508n")
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.18
+mouse_filter = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Panel" unique_id=1433415704]
 layout_mode = 1
