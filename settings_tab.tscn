@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://jwen43vtmisp"]
+
+[ext_resource type="Script" uid="uid://c0kl1ogclrt0m" path="res://Volume.gd" id="1_x5sjh"]
+[ext_resource type="AudioStream" uid="uid://ce15ioo7kd8td" path="res://assets/soundtrack_1_edit.mp3" id="2_jc4sd"]
+
+[node name="SettingsTab" type="CanvasLayer" unique_id=1511979148]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=121291572]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=1880549727]
+custom_minimum_size = Vector2(700, 400)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.08792319, 6.4495207e-06, 0.50527394, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ColorRect" unique_id=1454360292]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Control" type="Control" parent="MarginContainer/ColorRect/VBoxContainer" unique_id=1101658356]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.57
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/ColorRect/VBoxContainer" unique_id=987745680]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="MarginContainer/ColorRect/VBoxContainer/HBoxContainer" unique_id=231567530]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Master Volume"
+horizontal_alignment = 2
+
+[node name="Master" type="HSlider" parent="MarginContainer/ColorRect/VBoxContainer/HBoxContainer" unique_id=194649735]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 10.0
+step = 0.001
+value = 10.0
+script = ExtResource("1_x5sjh")
+bus_name = "Master"
+
+[node name="Control2" type="Control" parent="MarginContainer/ColorRect/VBoxContainer" unique_id=2036555706]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Soundtrack1Edit" type="AudioStreamPlayer" parent="." unique_id=1868103391]
+stream = ExtResource("2_jc4sd")
+autoplay = true
