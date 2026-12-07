@@ -134,6 +134,7 @@ debug_reload_scene={
 2d_physics/layer_6="zero_g_grabbable"
 2d_physics/layer_7="zero_g_hazard"
 2d_physics/layer_8="zero_g_interact"
+2d_physics/layer_9="zero_g_win_detect"
 
 [physics]
 

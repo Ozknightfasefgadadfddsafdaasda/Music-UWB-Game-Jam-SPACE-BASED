@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b40fmg1t36o1e" path="res://scenes/zero_g_scenes/interaction_button.tscn" id="4_mquds"]
 [ext_resource type="PackedScene" uid="uid://11xb4dbtrrt5" path="res://scenes/zero_g_scenes/door.tscn" id="6_x0ym4"]
 [ext_resource type="PackedScene" uid="uid://chu0edr6dy5a6" path="res://scenes/zero_g_scenes/spark.tscn" id="7_ku3ga"]
+[ext_resource type="PackedScene" uid="uid://qy8yuw4bi38t" path="res://scenes/zero_g_scenes/win_zone.tscn" id="8_yrfyy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x0ym4"]
 texture = ExtResource("3_re24h")
@@ -227,6 +228,9 @@ curve = SubResource("Curve2D_yrfyy")
 [node name="Spark" parent="RoomObjects/Path2D" unique_id=1760755575 instance=ExtResource("7_ku3ga")]
 position = Vector2(28, 40)
 time_to_follow = 3.0
+
+[node name="WinZone" parent="." unique_id=1466085919 instance=ExtResource("8_yrfyy")]
+position = Vector2(-2, -5)
 
 [connection signal="triggered" from="RoomObjects/InteractionButton" to="RoomObjects/Path2D/Spark" method="on_triggered_receiver"]
 [connection signal="triggered" from="RoomObjects/Path2D/Spark" to="RoomObjects/Door" method="on_triggered_receiver"]
