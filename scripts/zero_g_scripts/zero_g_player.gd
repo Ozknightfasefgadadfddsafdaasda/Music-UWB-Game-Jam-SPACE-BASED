@@ -13,13 +13,15 @@ extends CharacterBody2D
 
 @onready var grab_phys_layer_mask: int = 1 << 5 # layer 6 "zero_g_grabbable"
 
+func _ready() -> void:
+	GLOBAL.in_zero_g_game = true
 
 func _physics_process(delta: float) -> void:
 	
 	var mouse_direction: Vector2 = get_local_mouse_position().normalized()
 	
 	player_sprite_2d.look_at(get_global_mouse_position())
-	player_sprite_2d.rotate(PI/2)
+	#player_sprite_2d.rotate(PI/2)
 	
 	
 	var can_grab_wall: bool = false
@@ -35,6 +37,8 @@ func _physics_process(delta: float) -> void:
 			can_grab_wall = true
 	
 	var can_grab: bool = grabbable_detector.has_overlapping_areas() or can_grab_wall
+	
+	var overlapping_hazard: bool = hazard_detector.has_overlapping_areas() or hazard_detector.has_overlapping_bodies()
 	
 	
 	if Input.is_action_just_pressed("zero_g_grab") and can_grab:
