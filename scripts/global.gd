@@ -2,6 +2,37 @@ extends Node
 signal show_pause_menu(status: bool)
 var showing_pause = false
 
+
+
+#Array for the Log
+var RadioIntro = [
+	"Mission Control: Temis GET UP!!",
+	"It seems that the starx sattelites (No correlation) are beginning to create the problem we feared most",
+	"KESSLER SYNDROME!",
+	"Your sector is about to be hit by a group of floating debris that launched 30 years ago that just collided together",
+	"Radio connection has been cutoff to the space stations",
+	"You're the only ship in the sector",
+	"Go get the others in the space stations",
+	"Go to the Cockpit and get as many survivors out of there as you can!"
+]
+var RadioMidGame = [
+	"It seems that many sectors have had the same problems with sattelites exploding",
+	"You can see far out in the distance all the sattelites coming down like stars",
+	"We thought this couldve happened but we thought we had a few years before Full Kessler",
+	"Something sped up this process we dont know what yet we are trying to figure it out",
+	"Get as many as you can on your ship than deploy the launch module",
+	"Your ship wont survive reentry without detatching the boosters",
+	"We'll keep you posted go do your job",
+]
+var RadioEndGame = [
+	"Temis To Mission Control: My Launch Module Computer is damaged.",
+	"...",
+	"Someone has to stay on the main docking module and manually detatch it",
+	"Mission Control to Temis: Goodbye Temis, you did well",
+	"Temis out...",
+	"*Static*"
+]
+
 enum SHIP_GOAL_DIR { PRO, RET, RAD_IN, RAD_OUT }
 @warning_ignore("unused_signal")
 signal new_ship_dir(new_dir : SHIP_GOAL_DIR)
