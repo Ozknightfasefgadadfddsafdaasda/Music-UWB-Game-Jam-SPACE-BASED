@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b2mlflmfqar3q" path="res://scripts/start_game.gd" id="1_i26rj"]
 [ext_resource type="Script" uid="uid://bahchkks866kn" path="res://scripts/main_menu_settings.gd" id="2_0ykhv"]
 [ext_resource type="PackedScene" uid="uid://da8a2dcy6junc" path="res://scenes/settings_canvas.tscn" id="3_2wh52"]
+[ext_resource type="AudioStream" uid="uid://ce15ioo7kd8td" path="res://assets/soundtrack_1_edit.mp3" id="4_ow34m"]
 
 [node name="Main Menu" type="MarginContainer" unique_id=276587540]
 anchors_preset = 15
@@ -56,6 +57,10 @@ size_flags_vertical = 3
 
 [node name="Settings_Canvas" parent="." unique_id=216176343 instance=ExtResource("3_2wh52")]
 visible = false
+
+[node name="Soundtrack1Edit" type="AudioStreamPlayer" parent="." unique_id=1821584407]
+stream = ExtResource("4_ow34m")
+autoplay = true
 
 [connection signal="pressed" from="VBoxContainer/StartGame" to="VBoxContainer/StartGame" method="_on_pressed"]
 [connection signal="pressed" from="VBoxContainer/Settings" to="VBoxContainer/Settings" method="_on_pressed"]
