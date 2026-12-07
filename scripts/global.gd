@@ -30,7 +30,6 @@ func _input(event: InputEvent) -> void:
 	if(event.is_action_pressed("escape")):
 		showing_pause = not showing_pause
 		show_pause_menu.emit(showing_pause)
-		get_tree().paused = true
 	if(event.is_action_pressed("interact_orbital")):
 		var dock_result = attempt_dock()
 		var msg = dock_result["msg"]
