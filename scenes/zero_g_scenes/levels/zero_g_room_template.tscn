@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://chu0edr6dy5a6" path="res://scenes/zero_g_scenes/spark.tscn" id="7_ku3ga"]
 [ext_resource type="PackedScene" uid="uid://qy8yuw4bi38t" path="res://scenes/zero_g_scenes/win_zone.tscn" id="8_yrfyy"]
 [ext_resource type="PackedScene" uid="uid://bfx6bp2mwbiba" path="res://scenes/zero_g_scenes/wire_output.tscn" id="9_0udg0"]
+[ext_resource type="PackedScene" uid="uid://4v3ykbt145wq" path="res://scenes/zero_g_scenes/metal_bar.tscn" id="10_v7jw5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x0ym4"]
 texture = ExtResource("3_re24h")
@@ -307,6 +308,13 @@ position = Vector2(-20, 28)
 rotation = -3.1415925
 anim_player = NodePath("../Platform2/AnimationPlayer1")
 anim_name = "platmove_2_oneshot"
+
+[node name="MetalBar" parent="RoomObjects" unique_id=602658610 instance=ExtResource("10_v7jw5")]
+position = Vector2(-36, 4)
+
+[node name="MetalBar2" parent="RoomObjects" unique_id=254928065 instance=ExtResource("10_v7jw5")]
+position = Vector2(-28, -4)
+rotation = 1.5707964
 
 [connection signal="triggered" from="RoomObjects/InteractionButton" to="RoomObjects/Path2D/Spark" method="on_triggered_receiver"]
 [connection signal="triggered" from="RoomObjects/Path2D/Spark" to="RoomObjects/Door" method="on_triggered_receiver"]
