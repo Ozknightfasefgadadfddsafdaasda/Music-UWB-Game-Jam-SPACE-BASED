@@ -17,9 +17,6 @@ extends CharacterBody2D
 
 @onready var grab_phys_layer_mask: int = 1 << 5 # layer 6 "zero_g_grabbable"
 
-func _ready() -> void:
-	GLOBAL.in_zero_g_game = true
-
 
 func _physics_process(delta: float) -> void:
 	
@@ -49,9 +46,9 @@ func _physics_process(delta: float) -> void:
 	
 	
 	if overlapping_hazard:
-		print("zero g debug: ded")
+		ded_but_wait_a_bit_lol(1)#print("zero g debug: ded")
 	if is_stuck_in_wall:
-		print("zero g debug: stuck in wall detected!!")
+		ded_but_wait_a_bit_lol(0.2)#print("zero g debug: stuck in wall detected!!")
 	
 	if Input.is_action_just_pressed("zero_g_interact"):
 		interaction_timer.start()
@@ -76,3 +73,8 @@ func _physics_process(delta: float) -> void:
 	
 	if velocity.length() > min_velo:
 		velocity = velocity.move_toward(velocity.normalized() * min_velo, slowdown_friction * delta)
+
+
+func ded_but_wait_a_bit_lol(delay_time: float):
+	GLOBAL.zero_g_reload_current_scene_delayed.emit(delay_time)
+	queue_free()

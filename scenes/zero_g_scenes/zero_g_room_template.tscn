@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://wpfaddpqhoud" path="res://assets/zero_g_sprites/wire_tileset.png" id="3_re24h"]
 [ext_resource type="PackedScene" uid="uid://b40fmg1t36o1e" path="res://scenes/zero_g_scenes/interaction_button.tscn" id="4_mquds"]
 [ext_resource type="PackedScene" uid="uid://11xb4dbtrrt5" path="res://scenes/zero_g_scenes/door.tscn" id="6_x0ym4"]
+[ext_resource type="PackedScene" uid="uid://chu0edr6dy5a6" path="res://scenes/zero_g_scenes/spark.tscn" id="7_ku3ga"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x0ym4"]
 texture = ExtResource("3_re24h")
@@ -139,6 +140,12 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yrfyy"]
 size = Vector2(8, 8)
 
+[sub_resource type="Curve2D" id="Curve2D_yrfyy"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 28, 40, 0, 0, 0, 0, 28, 52, 0, 0, 0, 0, 76, 52, 0, 0, 0, 0, 76, 4, 0, 0, 0, 0, 60, 4, 0, 0, 0, 0, 60, -12, 0, 0, 0, 0, 44, -12, 0, 0, 0, 0, 44, 0)
+}
+point_count = 8
+
 [node name="ZeroGRoomTemplate" type="Node2D" unique_id=548039682]
 texture_filter = 1
 
@@ -157,8 +164,8 @@ position = Vector2(-12, 20)
 tile_map_data = PackedByteArray("AAAEAPn/AQAEAAUAAAAFAPn/AQAEAAUAAAAGAPn/AQACAAUAAAADAPn/AQAEAAUAAAACAPn/AQABAAUAAAACAPj/AQABAAQAAAADAPj/AQADAAQAAAAEAPj/AQADAAQAAAAFAPj/AQADAAQAAAAGAPj/AQACAAQAAAD0//7/AQABAAQAAAD1//7/AQACAAQAAAD2////AQACAAQAAAD2/wAAAQACAAUAAAD1/wAAAQABAAUAAAD1////AQAAAAUAAAD0////AQABAAUAAAD5/wIAAQAAAAQAAAD8//r/AQABAAQAAAD9//r/AQACAAQAAAD9//v/AQACAAUAAAD8//v/AQABAAUAAAD9//3/AQAFAAQAAAD9//7/AQAHAAQAAAD8////AQAFAAUAAAD9////AQACAAUAAAA=")
 tile_set = ExtResource("1_skby4")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2003701089]
-tile_map_data = PackedByteArray("AAADAAUAAAAFAAAAAAADAAYAAAADAAEAAAAEAAYAAAAFAAEAAAAFAAYAAAAFAAEAAAAGAAYAAAAFAAEAAAAIAAYAAAAFAAEAAAAJAAYAAAAEAAEAAAAHAAYAAAAFAAEAAAAJAAUAAAAFAAAAAAAJAAQAAAAFAAAAAAAJAAMAAAAFAAAAAAAJAAIAAAAFAAAAAAAJAAEAAAAFAAAAAAAJAAAAAAAEAAAAAAAIAAAAAAAFAAEAAAAHAAAAAAACAAEAAAA=")
+[node name="Wires" type="TileMapLayer" parent="." unique_id=2003701089]
+tile_map_data = PackedByteArray("AAADAAUAAAAFAAAAAAADAAYAAAADAAEAAAAEAAYAAAAFAAEAAAAFAAYAAAAFAAEAAAAGAAYAAAAFAAEAAAAIAAYAAAAFAAEAAAAJAAYAAAAEAAEAAAAHAAYAAAAFAAEAAAAJAAUAAAAFAAAAAAAJAAQAAAAFAAAAAAAJAAMAAAAFAAAAAAAJAAIAAAAFAAAAAAAJAAEAAAAFAAAAAAAJAAAAAAAEAAAAAAAIAAAAAAAFAAEAAAAHAAAAAAADAAEAAAAHAP//AAAFAAAAAAAHAP7/AAAEAAAAAAAGAP7/AAAFAAEAAAAFAP7/AAADAAAAAAAFAP//AAAFAAAAAAA=")
 tile_set = SubResource("TileSet_t4m5e")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1670652188]
@@ -209,4 +216,12 @@ position = Vector2(44, 16)
 [node name="Door2" parent="RoomObjects" unique_id=332306716 instance=ExtResource("6_x0ym4")]
 position = Vector2(10, -4)
 
-[connection signal="triggered" from="RoomObjects/InteractionButton" to="RoomObjects/Door" method="on_triggered_receiver"]
+[node name="Path2D" type="Path2D" parent="RoomObjects" unique_id=90271552]
+curve = SubResource("Curve2D_yrfyy")
+
+[node name="Spark" parent="RoomObjects/Path2D" unique_id=1760755575 instance=ExtResource("7_ku3ga")]
+position = Vector2(28, 40)
+time_to_follow = 3.0
+
+[connection signal="triggered" from="RoomObjects/InteractionButton" to="RoomObjects/Path2D/Spark" method="on_triggered_receiver"]
+[connection signal="triggered" from="RoomObjects/Path2D/Spark" to="RoomObjects/Door" method="on_triggered_receiver"]

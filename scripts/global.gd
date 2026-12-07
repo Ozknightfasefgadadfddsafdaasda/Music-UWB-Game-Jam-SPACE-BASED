@@ -73,6 +73,12 @@ var in_zero_g_game := false
 var cam_zoom : float = 1.0
 signal cam_zoom_changed(to : float)
 
+enum ZERO_G_SCENE { TEMP }
+signal zero_g_load_scene(scene: ZERO_G_SCENE)
+signal zero_g_reload_current_scene
+signal zero_g_reload_current_scene_delayed(delay_time: float)
+signal zero_g_unload_current_scene
+
 #Pause Game function
 func _input(event: InputEvent) -> void:
 	if in_zero_g_game:

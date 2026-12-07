@@ -4,3 +4,9 @@
 
 [node name="SceneReloader" type="Node2D" unique_id=923100268]
 script = ExtResource("1_xnbop")
+
+[node name="ReloadTimer" type="Timer" parent="." unique_id=1776459946]
+unique_name_in_owner = true
+one_shot = true
+
+[connection signal="timeout" from="ReloadTimer" to="." method="reload_current_scene"]

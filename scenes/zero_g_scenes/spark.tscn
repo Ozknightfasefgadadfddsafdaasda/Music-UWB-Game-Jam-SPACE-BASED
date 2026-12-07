@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://chu0edr6dy5a6"]
+
+[ext_resource type="Texture2D" uid="uid://bb053snvtof57" path="res://assets/zero_g_sprites/wire_signal.png" id="1_ah185"]
+[ext_resource type="Script" uid="uid://dbxpss7n2v8sm" path="res://scripts/zero_g_scripts/spark.gd" id="1_f3hji"]
+
+[node name="Spark" type="PathFollow2D" unique_id=1760755575]
+texture_filter = 1
+rotates = false
+loop = false
+script = ExtResource("1_f3hji")
+
+[node name="SparkSprite" type="Sprite2D" parent="." unique_id=1160629478]
+unique_name_in_owner = true
+texture = ExtResource("1_ah185")
+
+[node name="SparkTimer" type="Timer" parent="." unique_id=476776360]
+unique_name_in_owner = true
+one_shot = true
