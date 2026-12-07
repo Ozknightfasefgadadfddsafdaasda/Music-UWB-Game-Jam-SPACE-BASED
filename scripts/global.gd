@@ -32,13 +32,13 @@ const SONG_TIME = 3*60
 func _input(event: InputEvent) -> void:
 	if(event.is_action_pressed("escape")):
 		toggle_pause_menu()
-		pause_time_menu()
+		toggle_pause_time()
 	if(event.is_action_pressed("hasten_time")):
 		edit_time(1)
 	if(event.is_action_pressed("slow_time")):
 		edit_time(-1)
 	if(event.is_action_pressed("pause")):
-		pause_time_in_game()
+		toggle_pause_time()
 	if(event.is_action_pressed("interact_orbital")):
 		var dock_result = attempt_dock()
 		var msg = dock_result["msg"]
@@ -52,6 +52,7 @@ func _input(event: InputEvent) -> void:
 			docking_display.emit(msg,DOCK_BAD_COLOR,0.5)
 
 func _ready():
+	self.process_mode = Node.PROCESS_MODE_ALWAYS
 	create_all_timers()
 
 func _process(_delta: float) -> void:
@@ -59,14 +60,11 @@ func _process(_delta: float) -> void:
 	update_tracked_objects()
 
 #region TIMEWARP
-func pause_time_menu():
-	get_tree().paused = true
+func toggle_pause_time():
+	get_tree().paused = not get_tree().paused
 
 func edit_time(by : int):
 	pass
-
-func pause_time_in_game():
-	get_tree().paused = true
 
 func toggle_pause_menu():
 	showing_pause = not showing_pause
@@ -129,6 +127,7 @@ func update_timer_text_display():
 
 func create_all_timers():
 	total_timer = create_timer(TOTAL_TIME)
+	total_timer.process_mode = Node.PROCESS_MODE_PAUSABLE
 	total_timer.timeout.connect(_on_timer_timeout)
 	song_start_timer = create_timer(TOTAL_TIME - SONG_TIME)
 	song_start_timer.timeout.connect(_on_song_timer_timeout)
