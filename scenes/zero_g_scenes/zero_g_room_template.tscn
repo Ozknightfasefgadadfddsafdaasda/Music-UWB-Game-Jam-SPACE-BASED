@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://11xb4dbtrrt5" path="res://scenes/zero_g_scenes/door.tscn" id="6_x0ym4"]
 [ext_resource type="PackedScene" uid="uid://chu0edr6dy5a6" path="res://scenes/zero_g_scenes/spark.tscn" id="7_ku3ga"]
 [ext_resource type="PackedScene" uid="uid://qy8yuw4bi38t" path="res://scenes/zero_g_scenes/win_zone.tscn" id="8_yrfyy"]
+[ext_resource type="PackedScene" uid="uid://bfx6bp2mwbiba" path="res://scenes/zero_g_scenes/wire_output.tscn" id="9_0udg0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x0ym4"]
 texture = ExtResource("3_re24h")
@@ -114,6 +115,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(0, 0)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Platform2/PlatformCollider1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_x0ym4"]
 resource_name = "platmove1"
@@ -132,14 +145,34 @@ tracks/0/keys = {
 "values": [Vector2(0, 0), Vector2(30, 0), Vector2(0, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_v7jw5"]
+resource_name = "platmove_2_oneshot"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Platform2/PlatformCollider1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -32)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ku3ga"]
 _data = {
 &"RESET": SubResource("Animation_re24h"),
-&"platmove1": SubResource("Animation_x0ym4")
+&"platmove1": SubResource("Animation_x0ym4"),
+&"platmove_2_oneshot": SubResource("Animation_v7jw5")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yrfyy"]
 size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lwcwg"]
+size = Vector2(8, 16)
 
 [sub_resource type="Curve2D" id="Curve2D_yrfyy"]
 _data = {
@@ -167,7 +200,7 @@ tile_set = ExtResource("1_skby4")
 position = Vector2(-12, 20)
 
 [node name="Spikes" type="TileMapLayer" parent="." unique_id=1283483596]
-tile_map_data = PackedByteArray("AAAEAPn/AQAEAAUAAAAFAPn/AQAEAAUAAAAGAPn/AQACAAUAAAADAPn/AQAEAAUAAAACAPn/AQABAAUAAAACAPj/AQABAAQAAAADAPj/AQADAAQAAAAEAPj/AQADAAQAAAAFAPj/AQADAAQAAAAGAPj/AQACAAQAAAD0//7/AQABAAQAAAD1//7/AQACAAQAAAD2////AQACAAQAAAD2/wAAAQACAAUAAAD1/wAAAQABAAUAAAD1////AQAAAAUAAAD0////AQABAAUAAAD5/wIAAQAAAAQAAAD8//r/AQABAAQAAAD9//r/AQACAAQAAAD9//v/AQACAAUAAAD8//v/AQABAAUAAAD9//3/AQAFAAQAAAD9//7/AQAHAAQAAAD8////AQAFAAUAAAD9////AQACAAUAAAA=")
+tile_map_data = PackedByteArray("AAAEAPn/AQAEAAUAAAAFAPn/AQAEAAUAAAAGAPn/AQACAAUAAAADAPn/AQAEAAUAAAACAPn/AQABAAUAAAACAPj/AQABAAQAAAADAPj/AQADAAQAAAAEAPj/AQADAAQAAAAFAPj/AQADAAQAAAAGAPj/AQACAAQAAAD0//7/AQABAAQAAAD1//7/AQACAAQAAAD2////AQACAAQAAAD2/wAAAQACAAUAAAD1/wAAAQABAAUAAAD1////AQAAAAUAAAD0////AQABAAUAAAD8//r/AQABAAQAAAD9//r/AQACAAQAAAD9//v/AQACAAUAAAD8//v/AQABAAUAAAD5/wIAAQAAAAQAAAA=")
 tile_set = ExtResource("1_skby4")
 
 [node name="Wires" type="TileMapLayer" parent="." unique_id=2003701089]
@@ -211,6 +244,38 @@ axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 metadata/_edit_use_anchors_ = true
 
+[node name="Platform2" type="Node2D" parent="RoomObjects" unique_id=25854022]
+physics_interpolation_mode = 1
+position = Vector2(-36, 32)
+
+[node name="AnimationPlayer1" type="AnimationPlayer" parent="RoomObjects/Platform2" unique_id=978006742]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_ku3ga")
+autoplay = &"platmove1"
+
+[node name="PlatformCollider1" type="AnimatableBody2D" parent="RoomObjects/Platform2" unique_id=1616443311]
+texture_filter = 1
+collision_layer = 48
+collision_mask = 0
+
+[node name="CollisionShape2D1" type="CollisionShape2D" parent="RoomObjects/Platform2/PlatformCollider1" unique_id=387585343]
+shape = SubResource("RectangleShape2D_lwcwg")
+
+[node name="PlatformSprite1" type="NinePatchRect" parent="RoomObjects/Platform2/PlatformCollider1" unique_id=1856330725]
+offset_left = -4.0
+offset_top = -8.0
+offset_right = 4.0
+offset_bottom = 8.0
+texture = ExtResource("2_6fwyj")
+region_rect = Rect2(8, 0, 16, 16)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+metadata/_edit_use_anchors_ = true
+
 [node name="InteractionButton" parent="RoomObjects" unique_id=189439 instance=ExtResource("4_mquds")]
 position = Vector2(28, 36)
 button_cooldown_time = 2.0
@@ -229,8 +294,20 @@ curve = SubResource("Curve2D_yrfyy")
 position = Vector2(28, 40)
 time_to_follow = 3.0
 
-[node name="WinZone" parent="." unique_id=1466085919 instance=ExtResource("8_yrfyy")]
+[node name="WinZone" parent="RoomObjects" unique_id=1466085919 instance=ExtResource("8_yrfyy")]
 position = Vector2(-2, -5)
+
+[node name="InteractionButton2" parent="RoomObjects" unique_id=187058454 instance=ExtResource("4_mquds")]
+position = Vector2(-20, 20)
+button_cooldown_time = 1.0
+pulse_length_out = 1.0
+
+[node name="WireOutput" parent="RoomObjects" unique_id=1583417540 node_paths=PackedStringArray("anim_player") instance=ExtResource("9_0udg0")]
+position = Vector2(-20, 28)
+rotation = -3.1415925
+anim_player = NodePath("../Platform2/AnimationPlayer1")
+anim_name = "platmove_2_oneshot"
 
 [connection signal="triggered" from="RoomObjects/InteractionButton" to="RoomObjects/Path2D/Spark" method="on_triggered_receiver"]
 [connection signal="triggered" from="RoomObjects/Path2D/Spark" to="RoomObjects/Door" method="on_triggered_receiver"]
+[connection signal="triggered" from="RoomObjects/InteractionButton2" to="RoomObjects/WireOutput" method="on_triggered_receiver"]
