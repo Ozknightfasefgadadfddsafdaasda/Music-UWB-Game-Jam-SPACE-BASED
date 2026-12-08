@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/soundtrack_1_edit.mp3-746c6b2266f94452e377955
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

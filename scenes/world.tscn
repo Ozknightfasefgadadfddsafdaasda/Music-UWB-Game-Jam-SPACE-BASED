@@ -10,8 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://pk6c6ayrh1t0" path="res://scenes/player_ship2.tscn" id="6_w7kh3"]
 [ext_resource type="PackedScene" uid="uid://haadkcrk56wg" path="res://scenes/pause_menu.tscn" id="7_pkg7o"]
 [ext_resource type="PackedScene" uid="uid://yf4i8xn1vnld" path="res://scenes/orbit_ui.tscn" id="9_ioo17"]
-[ext_resource type="Script" uid="uid://cqpq382iq2mgm" path="res://scripts/music_player.gd" id="10_e3hyu"]
-[ext_resource type="AudioStream" uid="uid://ce15ioo7kd8td" path="res://assets/soundtrack_1_edit.mp3" id="10_w7kh3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_036b0"]
 radius = 9000.0
@@ -172,13 +170,6 @@ sim_gravity_GN = 1.83777
 
 [node name="PauseMenu" parent="." unique_id=2113582021 instance=ExtResource("7_pkg7o")]
 visible = false
-
-[node name="MusicPlayer" type="Node" parent="." unique_id=1390904629]
-script = ExtResource("10_e3hyu")
-
-[node name="Soundtrack1" type="AudioStreamPlayer" parent="MusicPlayer" unique_id=159248458]
-unique_name_in_owner = true
-stream = ExtResource("10_w7kh3")
 
 [connection signal="body_entered" from="Planet2/Atmosphere" to="Planet2/Atmosphere" method="_on_body_entered"]
 [connection signal="body_exited" from="Planet2/Atmosphere" to="Planet2/Atmosphere" method="_on_body_exited"]

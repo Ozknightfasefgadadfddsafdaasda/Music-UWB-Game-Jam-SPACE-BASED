@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://csvurvt1860sv" path="res://scenes/world.tscn" id="1_tjjxi"]
 [ext_resource type="Script" uid="uid://bynn0w5jav84m" path="res://scripts/world.gd" id="2_2diqr"]
 [ext_resource type="PackedScene" uid="uid://cbs3h4l5v0xaa" path="res://scenes/zero_g_scenes/scene_reloader.tscn" id="2_kiokp"]
+[ext_resource type="AudioStream" uid="uid://ce15ioo7kd8td" path="res://assets/soundtrack_1_edit.mp3" id="4_axyqp"]
 
 [node name="world2" type="Node2D" unique_id=783954532]
 
@@ -11,3 +12,8 @@ script = ExtResource("2_2diqr")
 
 [node name="SceneReloader" parent="." unique_id=923100268 instance=ExtResource("2_kiokp")]
 process_mode = 3
+
+[node name="Soundtrack1" type="AudioStreamPlayer" parent="." unique_id=689420321]
+unique_name_in_owner = true
+stream = ExtResource("4_axyqp")
+autoplay = true
