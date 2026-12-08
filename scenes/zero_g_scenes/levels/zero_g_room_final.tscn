@@ -171,14 +171,6 @@ tile_set = ExtResource("1_oow2q")
 tile_map_data = PackedByteArray("AAD2/wgAAAAFAAAAAAD2/wcAAAAHAAEAAAD3/wgAAAAFAAAAAAD3/wcAAAAHAAEAAAD4/wgAAAAFAAAAAAD4/wcAAAAEAAAAAAA=")
 tile_set = SubResource("TileSet_t4m5e")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1670652188]
-zoom = Vector2(4, 4)
-limit_enabled = false
-limit_left = -10000
-limit_top = -81
-limit_right = 144
-limit_bottom = 81
-
 [node name="StartDoor" type="Sprite2D" parent="." unique_id=1105280578]
 position = Vector2(80, -28)
 rotation = 1.5707964
@@ -356,3 +348,11 @@ patch_margin_bottom = 4
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="." unique_id=27807363]
+offset_left = 103.0
+offset_top = 72.0
+offset_right = 265.0
+offset_bottom = 121.0
+scale = Vector2(0.3, 0.3)
+text = "[ctrl+R] - reset"

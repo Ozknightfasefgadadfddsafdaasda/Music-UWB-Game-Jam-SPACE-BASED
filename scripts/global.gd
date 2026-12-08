@@ -83,8 +83,9 @@ signal cam_zoom_changed(to : float)
 signal zero_g_reload_current_scene
 signal zero_g_reload_current_scene_delayed(delay_time: float)
 
+signal zero_g_load_final_scene
 signal zero_g_load_next_ordered_scene
-signal zero_g_level_finished
+signal zero_g_level_finished(is_final_win: bool)
 signal zero_g_unload_current_scene
 signal hide_world(to:bool)
 signal pause_world(to:bool)
@@ -174,7 +175,7 @@ func load_zero_g_game(count : int, docked_obj : TrackedObject):
 		i.paused = true
 	zero_g_load_next_ordered_scene.emit()
 	pass
-func _on_zero_g_done():
+func _on_zero_g_done(is_final_win: bool):
 	for i in timerarray:
 		i.paused = false
 	hide_world.emit(false)

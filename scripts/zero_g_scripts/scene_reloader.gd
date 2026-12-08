@@ -6,6 +6,7 @@ const room_final: PackedScene = preload("res://scenes/zero_g_scenes/levels/zero_
 
 @onready var reload_timer: Timer = %ReloadTimer
 @onready var intro_timer: Timer = %IntroTimer
+@onready var intro_sprite: Sprite2D = %IntroSprite
 
 @export var starting_scene_index: int = 1
 @export var debug_instaload_scene: bool = false
@@ -21,6 +22,7 @@ func _ready() -> void:
 	GLOBAL.zero_g_reload_current_scene.connect(reload_current_scene)
 	GLOBAL.zero_g_unload_current_scene.connect(unload_current_scene)
 	GLOBAL.zero_g_reload_current_scene_delayed.connect(start_reload_delay)
+	GLOBAL.zero_g_load_final_scene.connect(load_final_scene)
 	
 	scene_index = starting_scene_index - 1
 	if debug_instaload_scene:
@@ -38,18 +40,22 @@ func load_packed_scene(scene: PackedScene):
 
 func load_next_ordered_scene():
 	scene_index += 1
-	if scene_index > NORMAL_ROOM_COUNT:
-		scene_index = 100
+	load_scene()
+
+func load_final_scene():
+	scene_index = 100
 	load_scene()
 
 func load_scene():
 	if not already_first_loaded.has(scene_index):
 		already_first_loaded[scene_index] = "meow"
 		intro_timer.start()
+		intro_sprite.visible = true
 	else:
 		actually_load_scene()
 
 func actually_load_scene():
+	intro_sprite.visible = false
 	match scene_index:
 		0:
 			load_packed_scene(room_temp)
@@ -58,7 +64,7 @@ func actually_load_scene():
 		100:
 			load_packed_scene(room_final)
 		_:
-			printerr("zero g scene reloader: failed to load scene from enum")
+			printerr("zero g scene reloader: failed to load scene of index: ", scene_index)
 			load_packed_scene(room_1)
 
 func start_reload_delay(delay_time: float):
@@ -70,7 +76,7 @@ func reload_current_scene():
 
 func unload_current_scene():
 	for child in get_children():
-		if child.name != "ReloadTimer" and child.name != "IntroTimer":
+		if child.name != "ReloadTimer" and child.name != "IntroTimer" and child.name != "IntroSprite" and child.name != "Camera2D":
 			child.queue_free()
 	GLOBAL.in_zero_g_game = false
 	

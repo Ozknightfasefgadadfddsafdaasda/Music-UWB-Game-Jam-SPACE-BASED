@@ -135,9 +135,6 @@ tile_set = ExtResource("1_pn7qy")
 tile_map_data = PackedByteArray("AAAOAPv/AAAEAAAAAAAOAP3/AAAFAAAAAAAOAPz/AAAFAAAAAAA=")
 tile_set = SubResource("TileSet_t4m5e")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1670652188]
-zoom = Vector2(4, 4)
-
 [node name="Door" parent="." unique_id=94022114 instance=ExtResource("6_dsiss")]
 position = Vector2(116, 0)
 
@@ -177,6 +174,30 @@ position = Vector2(139.00002, 8.000002)
 rotation = 3.328343
 scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("10_pn7qy")
+
+[node name="Label" type="Label" parent="." unique_id=103751708]
+offset_left = -120.0
+offset_top = -64.0
+offset_right = 42.0
+offset_bottom = -15.0
+scale = Vector2(0.3, 0.3)
+text = "[hold space] - cling
+[release space] - leap"
+
+[node name="Label2" type="Label" parent="." unique_id=573998766]
+offset_left = 103.0
+offset_top = 72.0
+offset_right = 265.0
+offset_bottom = 121.0
+scale = Vector2(0.3, 0.3)
+text = "[ctrl+R] - reset"
+
+[node name="Label3" type="Label" parent="." unique_id=1990603496]
+offset_left = 103.0
+offset_top = -49.0
+offset_right = 265.0
+scale = Vector2(0.3, 0.3)
+text = "[F] - press"
 
 [connection signal="triggered" from="InteractionButton" to="Path2D/Spark" method="on_triggered_receiver"]
 [connection signal="triggered" from="Path2D/Spark" to="Door" method="on_triggered_receiver"]
