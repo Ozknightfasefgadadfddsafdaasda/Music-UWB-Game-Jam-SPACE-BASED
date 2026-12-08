@@ -5,6 +5,7 @@ const UNHOOK_CAM_SPEED = 5000
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	GLOBAL.zero_g_load_next_ordered_scene.connect(disable_self)
+	GLOBAL.zero_g_load_final_scene.connect(disable_self)
 	GLOBAL.zero_g_level_finished.connect(enable_self)
 
 func disable_self():
