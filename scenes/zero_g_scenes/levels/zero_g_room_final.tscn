@@ -360,3 +360,22 @@ text = "[ctrl+R] - reset"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1755416053]
 zoom = Vector2(4, 4)
+
+[node name="Label3" type="Label" parent="." unique_id=1679900648]
+offset_left = -77.0
+offset_top = 46.0
+offset_right = 128.0
+offset_bottom = 121.0
+scale = Vector2(0.2, 0.2)
+text = "someone must emergency
+release the escape pod!"
+
+[node name="Label4" type="Label" parent="." unique_id=1996313610]
+offset_left = 100.0
+offset_top = 43.0
+offset_right = 305.0
+offset_bottom = 118.0
+scale = Vector2(0.2, 0.2)
+text = "the escape pod is stuck.
+you decide to go outside
+and release it manually."
