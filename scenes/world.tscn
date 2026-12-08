@@ -151,22 +151,22 @@ sim_gravity_N_vec = Vector2(-177.64279, 5.423392)
 sim_gravity_GN = 1.7772555
 
 [node name="PlayerShip" parent="LineDrawer/Track" unique_id=1525662691 instance=ExtResource("6_w7kh3")]
-position = Vector2(14221, 2858)
+position = Vector2(14726, -199)
 linear_velocity = Vector2(32.661816, -162.5205)
-altitude_km = 550.534375
-sim_distance_km = 1450.534375
-sim_orbital_speed_km = 16.577003180241583
-altitude_m = 550534.4
-sim_distance_m = 1450534.4
-sim_orbital_speed_m = 16577.003180241583
-displacement_px = Vector2(-14221, -2858)
-distance_px = 14505.344
-altitude_px = 5505.3438
-sim_orbital_speed_px = 165.77003180241584
-acc_grav_px = 1.8944538
-sim_gravity_N = 189.44537
-sim_gravity_N_vec = Vector2(-185.73174, -37.32658)
-sim_gravity_GN = 1.8944538
+altitude_km = 572.73447265625
+sim_distance_km = 1472.73447265625
+sim_orbital_speed_km = 16.45158732811642
+altitude_m = 572734.47265625
+sim_distance_m = 1472734.47265625
+sim_orbital_speed_m = 16451.58732811642
+displacement_px = Vector2(-14726, 199)
+distance_px = 14727.345
+altitude_px = 5727.3447
+sim_orbital_speed_px = 164.5158732811642
+acc_grav_px = 1.83777
+sim_gravity_N = 183.77701
+sim_gravity_N_vec = Vector2(-183.76022, 2.4832463)
+sim_gravity_GN = 1.83777
 
 [node name="OrbitUi" parent="." unique_id=999697578 instance=ExtResource("9_ioo17")]
 

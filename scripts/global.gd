@@ -87,7 +87,8 @@ signal zero_g_load_next_ordered_scene
 signal zero_g_level_finished
 signal zero_g_unload_current_scene
 signal hide_world(to:bool)
-
+signal pause_world(to:bool)
+var timerarray = Array()
 var thrust_total_kmss : float = 0
 
 #Pause Game function
@@ -166,13 +167,19 @@ func load_zero_g_game(count : int, docked_obj : TrackedObject):
 	print("try loading succesful docking game")
 	clear_all_tracks()
 	docked_obj.orbital_body.queue_free()
-	get_tree().paused = true
+	pause_world.emit(true)
 	hide_world.emit(true)
+	edit_time(-1000)
+	for i in timerarray:
+		i.paused = true
 	zero_g_load_next_ordered_scene.emit()
 	pass
 func _on_zero_g_done():
+	for i in timerarray:
+		i.paused = false
 	hide_world.emit(false)
-	get_tree().paused = false
+	zero_g_unload_current_scene.emit()
+	pause_world.emit(false)
 #endregion
 
 #region RADIO
@@ -239,8 +246,10 @@ func create_all_timers():
 	total_timer = create_timer(TOTAL_TIME)
 	total_timer.process_mode = Node.PROCESS_MODE_PAUSABLE
 	total_timer.timeout.connect(_on_timer_timeout)
+	timerarray.append(total_timer)
 	song_start_timer = create_timer(TOTAL_TIME - SONG_TIME)
 	song_start_timer.timeout.connect(_on_song_timer_timeout)
+	timerarray.append(song_start_timer)
 	#line_timer = create_timer(radio_msg.length() / 10)
 	
 

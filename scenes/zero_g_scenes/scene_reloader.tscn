@@ -4,7 +4,6 @@
 
 [node name="SceneReloader" type="Node2D" unique_id=923100268]
 script = ExtResource("1_xnbop")
-debug_instaload_scene = true
 
 [node name="ReloadTimer" type="Timer" parent="." unique_id=1776459946]
 unique_name_in_owner = true
