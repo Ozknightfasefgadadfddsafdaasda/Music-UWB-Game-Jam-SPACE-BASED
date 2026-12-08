@@ -12,11 +12,9 @@ script/source = "extends MarginContainer
 
 func _on_settings_pressed() -> void:
 	settings_tab.visible = true
-	self.visible = false
 
 func _on_exit_settings_pressed() -> void:
 	settings_tab.visible = false
-	self.visible = true
 "
 
 [node name="Main Menu" type="MarginContainer" unique_id=276587540]
