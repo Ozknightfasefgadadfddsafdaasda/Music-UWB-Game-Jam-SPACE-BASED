@@ -13,6 +13,14 @@ func _ready() -> void:
 	radialin.pressed.connect(_radial_in_pressed)
 	sas_stop.pressed.connect(_sas_stop)
 	GLOBAL.change_timer_text.connect(_on_change_timer_text)
+	GLOBAL.zero_g_load_next_ordered_scene.connect(disable_self)
+	GLOBAL.zero_g_level_finished.connect(enable_self)
+
+func disable_self():
+	self.visible = false
+
+func enable_self():
+	self.visible = true
 
 func _prograde_pressed():
 	GLOBAL.sas_toggle.emit(true)
