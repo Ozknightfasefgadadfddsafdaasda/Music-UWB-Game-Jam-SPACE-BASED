@@ -4,8 +4,14 @@ extends Camera2D
 const UNHOOK_CAM_SPEED = 5000
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	GLOBAL.zero_g_load_next_ordered_scene.connect(disable_self)
+	GLOBAL.zero_g_level_finished.connect(enable_self)
 
+func disable_self():
+	self.enabled = false
+
+func enable_self():
+	self.enabled = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

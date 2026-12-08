@@ -10,3 +10,4 @@
 script = ExtResource("2_2diqr")
 
 [node name="SceneReloader" parent="." unique_id=923100268 instance=ExtResource("2_kiokp")]
+process_mode = 3
