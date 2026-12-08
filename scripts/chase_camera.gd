@@ -10,7 +10,7 @@ func _ready() -> void:
 func disable_self():
 	self.enabled = false
 
-func enable_self():
+func enable_self(_to : bool):
 	self.enabled = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

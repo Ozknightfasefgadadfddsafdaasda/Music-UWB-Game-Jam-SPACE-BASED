@@ -19,7 +19,7 @@ func _ready() -> void:
 func disable_self():
 	self.visible = false
 
-func enable_self():
+func enable_self(_to : bool):
 	self.visible = true
 
 func _prograde_pressed():
