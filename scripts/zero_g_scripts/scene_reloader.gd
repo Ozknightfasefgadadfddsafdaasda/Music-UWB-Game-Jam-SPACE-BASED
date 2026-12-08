@@ -23,6 +23,7 @@ func _ready() -> void:
 	GLOBAL.zero_g_unload_current_scene.connect(unload_current_scene)
 	GLOBAL.zero_g_reload_current_scene_delayed.connect(start_reload_delay)
 	GLOBAL.zero_g_load_final_scene.connect(load_final_scene)
+	GLOBAL.zero_g_level_finished.connect(finish_receiver)
 	
 	scene_index = starting_scene_index - 1
 	if debug_instaload_scene:
@@ -75,7 +76,10 @@ func reload_current_scene():
 
 func unload_current_scene():
 	for child in get_children():
-		if child.name != "ReloadTimer" and child.name != "IntroTimer" and child.name != "IntroSprite" and child.name != "Camera2D":
+		if child.name != "ReloadTimer" and child.name != "IntroTimer" and child.name != "IntroSprite":
 			child.queue_free()
 	GLOBAL.in_zero_g_game = false
 	
+func finish_receiver(is_final_win: bool):
+	if is_final_win:
+		get_tree().change_scene_to_file("res://scenes/end_screen_win.tscn")
