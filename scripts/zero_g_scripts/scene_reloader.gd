@@ -2,6 +2,7 @@ extends Node2D
 
 const room_temp: PackedScene = preload("res://scenes/zero_g_scenes/levels/zero_g_room_template.tscn")
 const room_1: PackedScene = preload("res://scenes/zero_g_scenes/levels/zero_g_room_1.tscn")
+const room_final: PackedScene = preload("res://scenes/zero_g_scenes/levels/zero_g_room_final.tscn")
 
 @onready var reload_timer: Timer = %ReloadTimer
 
@@ -9,6 +10,8 @@ const room_1: PackedScene = preload("res://scenes/zero_g_scenes/levels/zero_g_ro
 @export var debug_instaload_scene: bool = false
 
 var scene_index: int = -1
+
+const NORMAL_ROOM_COUNT: int = 1
 
 func _ready() -> void:
 	GLOBAL.zero_g_load_next_ordered_scene.connect(load_next_ordered_scene)
@@ -32,6 +35,8 @@ func load_packed_scene(scene: PackedScene):
 
 func load_next_ordered_scene():
 	scene_index += 1
+	if scene_index > NORMAL_ROOM_COUNT:
+		scene_index = 100
 	load_scene()
 
 func load_scene():
@@ -40,9 +45,11 @@ func load_scene():
 			load_packed_scene(room_temp)
 		1:
 			load_packed_scene(room_1)
+		100:
+			load_packed_scene(room_final)
 		_:
 			printerr("zero g scene reloader: failed to load scene from enum")
-			load_packed_scene(room_temp)
+			load_packed_scene(room_1)
 
 func start_reload_delay(delay_time: float):
 	reload_timer.wait_time = delay_time
