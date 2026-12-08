@@ -305,6 +305,7 @@ pulse_length_out = 1.0
 
 [node name="WinZone" parent="." unique_id=1466085919 instance=ExtResource("9_4j56i")]
 position = Vector2(-78, 66)
+is_final_win = true
 
 [node name="Sprite2D6" type="Sprite2D" parent="." unique_id=882503536]
 position = Vector2(-76, 88)
