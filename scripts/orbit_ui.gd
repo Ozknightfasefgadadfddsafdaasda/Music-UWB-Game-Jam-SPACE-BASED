@@ -14,12 +14,13 @@ func _ready() -> void:
 	sas_stop.pressed.connect(_sas_stop)
 	GLOBAL.change_timer_text.connect(_on_change_timer_text)
 	GLOBAL.zero_g_load_next_ordered_scene.connect(disable_self)
+	GLOBAL.zero_g_load_final_scene.connect(disable_self)
 	GLOBAL.zero_g_level_finished.connect(enable_self)
 
 func disable_self():
 	self.visible = false
 
-func enable_self():
+func enable_self(_to : bool):
 	self.visible = true
 
 func _prograde_pressed():

@@ -104,6 +104,8 @@ func _input(event: InputEvent) -> void:
 		edit_time(1)
 	if(event.is_action_pressed("slow_time")):
 		edit_time(-1)
+	if(event.is_action_pressed("skip_to_final")):
+		zero_g_load_final_scene.emit()
 	if(event.is_action_pressed("pause") && not showing_pause):
 		space_pause = not space_pause
 		toggle_pause_time()
@@ -116,7 +118,10 @@ func _input(event: InputEvent) -> void:
 			docking_display.emit(msg,DOCK_GOOD_COLOR,0.5)
 			dock_count += 1
 			var docked_obj = dock_result["docked_obj"]
-			load_zero_g_game(dock_count, docked_obj)
+			if dock_count < 3:
+				load_zero_g_game(dock_count, docked_obj)
+			else:
+				zero_g_load_final_scene.emit()
 		else:
 			docking_display.emit(msg,DOCK_BAD_COLOR,0.5)
 
@@ -175,7 +180,8 @@ func load_zero_g_game(count : int, docked_obj : TrackedObject):
 		i.paused = true
 	zero_g_load_next_ordered_scene.emit()
 	pass
-func _on_zero_g_done(is_final_win: bool):
+
+func _on_zero_g_done(_is_final_win: bool):
 	for i in timerarray:
 		i.paused = false
 	hide_world.emit(false)
@@ -275,7 +281,9 @@ func format_time(total_seconds: float) -> String:
 func _on_timer_timeout():
 	print("your dead")
 	clear_all_tracks()
-	get_tree().change_scene_to_file("res://scenes/end_screen_timeout.tscn")
+	zero_g_load_final_scene.emit()
+	#get_tree().change_scene_to_file("res://scenes/end_screen_timeout.tscn")
+	
 
 func _on_song_timer_timeout():
 	print("start song")
