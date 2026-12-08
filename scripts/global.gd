@@ -70,11 +70,13 @@ signal lock_ship_rotation(to : bool)
 var space_pause : bool = false
 var settings_tab_visible : bool = false
 signal toggle_setting_visibility(to : bool)
+@warning_ignore("unused_signal")
 signal atmo_state_changed(inside : bool)
 
 var in_zero_g_game := false
 
 var cam_zoom : float = 1.0
+@warning_ignore("unused_signal")
 signal cam_zoom_changed(to : float)
 
 # zero g room loading (USE "zero_g_load_next_ordered_scene"!!!)
@@ -84,6 +86,7 @@ signal zero_g_reload_current_scene_delayed(delay_time: float)
 signal zero_g_load_next_ordered_scene
 signal zero_g_level_finished
 signal zero_g_unload_current_scene
+signal hide_world(to:bool)
 
 var thrust_total_kmss : float = 0
 
@@ -118,6 +121,7 @@ func _input(event: InputEvent) -> void:
 func _ready():
 	self.process_mode = Node.PROCESS_MODE_ALWAYS
 	create_all_timers()
+	self.zero_g_level_finished.connect(_on_zero_g_done)
 
 func _process(_delta: float) -> void:
 	if in_zero_g_game:
@@ -161,7 +165,14 @@ func toggle_pause_menu():
 func load_zero_g_game(count : int, docked_obj : TrackedObject):
 	print("try loading succesful docking game")
 	clear_all_tracks()
+	docked_obj.orbital_body.queue_free()
+	get_tree().paused = true
+	hide_world.emit(true)
+	zero_g_load_next_ordered_scene.emit()
 	pass
+func _on_zero_g_done():
+	hide_world.emit(false)
+	get_tree().paused = false
 #endregion
 
 #region RADIO
@@ -230,7 +241,7 @@ func create_all_timers():
 	total_timer.timeout.connect(_on_timer_timeout)
 	song_start_timer = create_timer(TOTAL_TIME - SONG_TIME)
 	song_start_timer.timeout.connect(_on_song_timer_timeout)
-	line_timer = create_timer(radio_msg.length / 10)
+	#line_timer = create_timer(radio_msg.length() / 10)
 	
 
 func create_timer(time : float):

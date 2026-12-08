@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bt567n3pdh20u"]
+
+[ext_resource type="PackedScene" uid="uid://csvurvt1860sv" path="res://scenes/world.tscn" id="1_tjjxi"]
+[ext_resource type="Script" uid="uid://bynn0w5jav84m" path="res://scenes/world.gd" id="2_2diqr"]
+[ext_resource type="PackedScene" uid="uid://cbs3h4l5v0xaa" path="res://scenes/zero_g_scenes/scene_reloader.tscn" id="2_kiokp"]
+
+[node name="world2" type="Node2D" unique_id=783954532]
+
+[node name="World" parent="." unique_id=180386370 instance=ExtResource("1_tjjxi")]
+script = ExtResource("2_2diqr")
+
+[node name="SceneReloader" parent="." unique_id=923100268 instance=ExtResource("2_kiokp")]

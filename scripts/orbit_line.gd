@@ -20,6 +20,8 @@ func _on_cam_zoom_changed(to : float):
 
 func calc_orbit_px() -> PackedVector2Array:
 	var out := PackedVector2Array()
+	if(not orbital_body):
+		return out
 	var center_px := OrbitalBody.GRAV_LOC_PX
 	var sim_pos_px := orbital_body.global_position
 	var sim_vel_px := orbital_body.linear_velocity
@@ -49,7 +51,7 @@ func calc_orbit_px() -> PackedVector2Array:
 
 func _process(delta: float) -> void:
 	if not orbital_body:
-		return
+		self.queue_free()
 	time_elapsed_s += delta
 	if time_elapsed_s >= TIME_INTERVAL_S:
 		time_elapsed_s = 0.0
