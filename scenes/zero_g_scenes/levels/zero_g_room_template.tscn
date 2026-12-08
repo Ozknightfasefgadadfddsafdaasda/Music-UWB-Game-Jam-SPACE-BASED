@@ -313,6 +313,9 @@ position = Vector2(-36, 4)
 position = Vector2(-28, -4)
 rotation = 1.5707964
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1144319867]
+zoom = Vector2(4, 4)
+
 [connection signal="triggered" from="RoomObjects/InteractionButton" to="RoomObjects/Path2D/Spark" method="on_triggered_receiver"]
 [connection signal="triggered" from="RoomObjects/Path2D/Spark" to="RoomObjects/Door" method="on_triggered_receiver"]
 [connection signal="triggered" from="RoomObjects/InteractionButton2" to="RoomObjects/WireOutput" method="on_triggered_receiver"]

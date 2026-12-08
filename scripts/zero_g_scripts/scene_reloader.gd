@@ -51,11 +51,7 @@ func load_scene():
 		already_first_loaded[scene_index] = "meow"
 		intro_timer.start()
 		intro_sprite.visible = true
-	else:
-		actually_load_scene()
-
-func actually_load_scene():
-	intro_sprite.visible = false
+	
 	match scene_index:
 		0:
 			load_packed_scene(room_temp)
@@ -66,6 +62,9 @@ func actually_load_scene():
 		_:
 			printerr("zero g scene reloader: failed to load scene of index: ", scene_index)
 			load_packed_scene(room_1)
+
+func intro_timer_over():
+	intro_sprite.visible = false
 
 func start_reload_delay(delay_time: float):
 	reload_timer.wait_time = delay_time

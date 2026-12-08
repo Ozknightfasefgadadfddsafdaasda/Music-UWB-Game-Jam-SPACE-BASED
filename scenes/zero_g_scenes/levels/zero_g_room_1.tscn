@@ -199,5 +199,8 @@ offset_right = 265.0
 scale = Vector2(0.3, 0.3)
 text = "[F] - press"
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1790737822]
+zoom = Vector2(4, 4)
+
 [connection signal="triggered" from="InteractionButton" to="Path2D/Spark" method="on_triggered_receiver"]
 [connection signal="triggered" from="Path2D/Spark" to="Door" method="on_triggered_receiver"]
