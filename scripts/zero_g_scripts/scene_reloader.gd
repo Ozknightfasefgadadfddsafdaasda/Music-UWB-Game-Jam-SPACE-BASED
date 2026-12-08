@@ -5,6 +5,7 @@ const room_1: PackedScene = preload("res://scenes/zero_g_scenes/levels/zero_g_ro
 const room_final: PackedScene = preload("res://scenes/zero_g_scenes/levels/zero_g_room_final.tscn")
 
 @onready var reload_timer: Timer = %ReloadTimer
+@onready var intro_timer: Timer = %IntroTimer
 
 @export var starting_scene_index: int = 1
 @export var debug_instaload_scene: bool = false
@@ -12,6 +13,8 @@ const room_final: PackedScene = preload("res://scenes/zero_g_scenes/levels/zero_
 var scene_index: int = -1
 
 const NORMAL_ROOM_COUNT: int = 1
+
+var already_first_loaded: Dictionary = {}
 
 func _ready() -> void:
 	GLOBAL.zero_g_load_next_ordered_scene.connect(load_next_ordered_scene)
@@ -40,6 +43,13 @@ func load_next_ordered_scene():
 	load_scene()
 
 func load_scene():
+	if not already_first_loaded.has(scene_index):
+		already_first_loaded[scene_index] = "meow"
+		intro_timer.start()
+	else:
+		actually_load_scene()
+
+func actually_load_scene():
 	match scene_index:
 		0:
 			load_packed_scene(room_temp)
@@ -60,7 +70,7 @@ func reload_current_scene():
 
 func unload_current_scene():
 	for child in get_children():
-		if child.name != "ReloadTimer":
+		if child.name != "ReloadTimer" and child.name != "IntroTimer":
 			child.queue_free()
 	GLOBAL.in_zero_g_game = false
 	
